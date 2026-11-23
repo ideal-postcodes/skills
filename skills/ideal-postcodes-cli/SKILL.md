@@ -133,3 +133,5 @@ idpc keys configs update web --allowed-urls https://example.com,https://www.exam
 ## Full documentation
 
 The full Ideal Postcodes documentation — every guide, API reference, and integration — is available as a single file at [llms.txt](https://docs.ideal-postcodes.co.uk/llms.txt). Point your agent there for anything this skill doesn't cover.
+
+An agent that needs address, email or phone lookups while it works, rather than a shell command, can connect to the MCP server at `https://api.ideal-postcodes.co.uk/mcp` instead. The `ideal-postcodes-api-integration` skill covers it, as does <https://docs.ideal-postcodes.co.uk/docs/guides/mcp>.

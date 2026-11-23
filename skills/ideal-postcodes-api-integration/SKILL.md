@@ -6,7 +6,9 @@ description: |
   (postcodes, autocomplete find and resolve, places, cleanse), key/licensee/config
   admin, the Address and AddressListItem models with their `dataset` and
   `native` (raw dataset record) fields, the `context` country parameter, error
-  codes, rate limits, and common gotchas around allowed URLs.
+  codes, rate limits, and common gotchas around allowed URLs. Also covers the
+  MCP server at api.ideal-postcodes.co.uk/mcp, which gives an agent address,
+  email and phone tools directly.
 license: SEE LICENSE IN LICENSE
 metadata:
   author: ideal-postcodes
@@ -25,6 +27,7 @@ inputs:
     required: true
 references:
   - authentication.md
+  - mcp.md
   - error-codes.md
   - endpoints/
   - data/
@@ -87,6 +90,19 @@ console.log(data.result); // AddressListItem[]
 
 See [`endpoints/`](./references/endpoints/) for one reference per operation.
 
+## MCP Server
+
+`POST https://api.ideal-postcodes.co.uk/mcp` exposes the API as seven MCP tools: `cleanse_address`, `suggest_address`, `resolve_address`, `lookup_postcode`, `lookup_uprn`, `validate_email` and `validate_phone`. Use it when a model needs addresses, emails or phone numbers checked while it works; use HTTP when you are writing application code.
+
+- `cleanse_address` is the primary tool: it verifies a full address. `suggest_address` searches speculatively when the address is partial, mistyped or corrupt, then `resolve_address` returns the one chosen
+
+- MCP protocol revision `2026-07-28` only. Older clients are refused
+- `Authorization: Bearer <key>` on every request, never the query string. A licensee sends `Bearer sl_...`
+- A backend key: a key with Allowed URLs is refused with `4011`
+- Each tool bills as the endpoint it mirrors. Refusals come back as tool results with `isError` and the API's error code
+
+See [`mcp.md`](./references/mcp.md) for tool arguments, errors and a raw request.
+
 ## Address Shapes
 
 - **`Address`** - returned by resolve, cleanse and every other single-address endpoint. Always carries `native`. See [`data/address.md`](./references/data/address.md)
@@ -109,6 +125,7 @@ See [`endpoints/`](./references/endpoints/) for one reference per operation.
 ## Reference Layout
 
 - [`authentication.md`](./references/authentication.md) - header and query auth, key restrictions
+- [`mcp.md`](./references/mcp.md) - MCP server: requirements, tools, billing, errors
 - [`error-codes.md`](./references/error-codes.md) - error code catalogue with fixes
 - [`endpoints/`](./references/endpoints/) - one reference per API operation: parameters, request body, request samples in curl, JavaScript, Python, Ruby and PHP, response schema, response example, status codes
 - [`data/`](./references/data/) - one reference per data model (`Address`, `AddressListItem`, the cleanse match, every `native` dataset record, suggestions, key admin) with field tables, an example and "used by" cross-links
