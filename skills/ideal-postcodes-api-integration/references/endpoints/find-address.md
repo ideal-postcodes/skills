@@ -160,14 +160,11 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 
 ```php
 <?php
-$response = file_get_contents(
-  "https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses?" .
-  http_build_query([
-    "api_key" => "ak_test",
-    "query" => "10 downing",
-  ])
-);
-$result = json_decode($response, true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->findAddress(['query' => '10 downing'])->result;
 ```
 
 ## Response Schema (200)

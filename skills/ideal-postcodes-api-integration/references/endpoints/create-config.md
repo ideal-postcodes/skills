@@ -90,17 +90,14 @@ result = JSON.parse(response.body)["result"]
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/configs?user_token=uk_secret");
-curl_setopt_array($ch, [
-  CURLOPT_POST => true,
-  CURLOPT_HTTPHEADER => ["Content-Type: application/json"],
-  CURLOPT_POSTFIELDS => json_encode([
-    "name" => "woocommerce",
-    "payload" => '{"removeOrganisation": false}',
-  ]),
-  CURLOPT_RETURNTRANSFER => true,
-]);
-$result = json_decode(curl_exec($ch), true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test', 'uk_secret');
+$result = $client->createConfig('ak_test', [
+    'name' => 'woocommerce',
+    'payload' => '{"removeOrganisation": false}',
+])->result;
 ```
 
 ## Response Schema (200)

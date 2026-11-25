@@ -24,7 +24,7 @@ Each request decrements your lookup balance. An unknown ID returns `404`.
 **curl**
 
 ```bash
-curl -G 'https://api.ideal-postcodes.co.uk/v1/places/geonames_5353' \
+curl -G 'https://api.ideal-postcodes.co.uk/v1/places/geonames_2643743' \
   -d 'api_key=ak_test'
 ```
 
@@ -37,7 +37,7 @@ const client = createIdpcClient({ apiKey: 'ak_test' });
 
 const { data } = await resolvePlace({
   client,
-  path: { place: 'geonames_5353' },
+  path: { place: 'geonames_2643743' },
 });
 ```
 
@@ -48,7 +48,7 @@ const { data } = await resolvePlace({
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    result = client.resolve_place("geonames_5353")
+    result = client.resolve_place("geonames_2643743")
 ```
 
 **Ruby**
@@ -57,7 +57,7 @@ with IdealPostcodes("ak_test") as client:
 require "net/http"
 require "json"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/places/geonames_5353")
+uri = URI("https://api.ideal-postcodes.co.uk/v1/places/geonames_2643743")
 uri.query = URI.encode_www_form(api_key: "ak_test")
 result = JSON.parse(Net::HTTP.get(uri))["result"]
 ```
@@ -66,13 +66,11 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 
 ```php
 <?php
-$response = file_get_contents(
-  "https://api.ideal-postcodes.co.uk/v1/places/geonames_5353?" .
-  http_build_query([
-    "api_key" => "ak_test",
-  ])
-);
-$result = json_decode($response, true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->resolvePlace('geonames_2643743')->result;
 ```
 
 ## Response Schema (200)

@@ -12,17 +12,9 @@ A cleanse that returns a match costs a lookup. A no-match response is free.
 
 ## Countries
 
-Cleanse defaults to the UK. Pass `context` with an ISO 3166-1 alpha-3 country
-code to cleanse an address elsewhere, e.g. `context=USA` or `context=FRA`. The
-address datasets your key is licensed for decide which countries it can
-cleanse.
+Cleanse defaults to the UK. Pass `context` with an ISO 3166-1 alpha-3 country code to cleanse an address elsewhere, e.g. `context=USA` or `context=FRA`. The address datasets your key is licensed for decide which countries it can cleanse.
 
-The response shape is the same for every country: a standardised address in
-`match`, the raw source record in `match.native`, and the same confidence,
-fit and Match Level indicators. The Match Levels and confidence score are at
-their most discriminating for the UK, where cleanse runs against
-purpose-built indexes; elsewhere they are computed from the country's address
-dataset.
+The response shape is the same for every country: a standardised address in `match`, the raw source record in `match.native` and the same confidence, fit and Match Level indicators. The Match Levels and confidence score are at their most discriminating for the UK, where cleanse runs against purpose-built indexes; elsewhere they are computed from the country's address dataset.
 
 ## Confidence Score
 
@@ -44,6 +36,7 @@ Depending on your business goals, you can also use the Match Levels to determine
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
 | `tags` | query | no | string | A comma separated list of tags to query over. |
+| `remove_organisation` | query | no | `true` | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | query | no | string | Identify the country of the address to cleanse. Defaults to UK (GBR) |
 
 ## Request Body
@@ -113,16 +106,13 @@ result = JSON.parse(response.body)["result"]
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/cleanse/addresses");
-curl_setopt_array($ch, [
-  CURLOPT_POST => true,
-  CURLOPT_HTTPHEADER => ['Authorization: api_key="ak_test"', "Content-Type: application/json"],
-  CURLOPT_POSTFIELDS => json_encode([
-    "query" => "10 downing street sw1a",
-  ]),
-  CURLOPT_RETURNTRANSFER => true,
-]);
-$result = json_decode(curl_exec($ch), true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->addressCleanse([
+    'query' => '10 downing street sw1a',
+])->result;
 ```
 
 ## Response Schema (200)

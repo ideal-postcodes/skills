@@ -204,7 +204,7 @@ The search backend rejected the query. On `/v1/emails` it means `query` was not 
 
 **HTTP 400.** Message: `It is not possible to paginate beyond the first 10,000 results. Please contact support if you need to extract an exhaustive list of addresses`
 
-On `/v1/addresses` and `/v1/postcodes/:postcode`, `page` multiplied by `limit` reached 10,000. Narrow the query with filters, or contact support for a bulk extract.
+On `/v1/addresses` and `/v1/postcodes/:postcode`, `page` multiplied by `limit` reached 10,000. `/v1/autocomplete/addresses` returns it when `page` asks for results past the first 10,000. Narrow the query with filters, or contact support for a bulk extract.
 
 ### 40013 - Too Many Biases {#40013}
 

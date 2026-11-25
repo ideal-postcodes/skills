@@ -62,12 +62,11 @@ end
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/licensees/sl_ijoiqsxeQgXW2gkiE0X94?user_token=uk_secret");
-curl_setopt_array($ch, [
-  CURLOPT_CUSTOMREQUEST => "DELETE",
-  CURLOPT_RETURNTRANSFER => true,
-]);
-curl_exec($ch);
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test', 'uk_secret');
+$result = $client->deleteLicensee('ak_test', 'sl_ijoiqsxeQgXW2gkiE0X94')->result;
 ```
 
 ## Response Schema (200)

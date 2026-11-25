@@ -20,6 +20,7 @@ Or configure a plugin manually in your Claude Code settings.
 | [`ideal-postcodes-api-integration`](./skills/ideal-postcodes-api-integration) | Direct API integration - auth, `/postcodes`, `/autocomplete` find and resolve, `/cleanse`, `/places`, key admin, the `Address` model and its `native` dataset records, error handling |
 | [`ideal-postcodes-js-sdk`](./skills/ideal-postcodes-js-sdk) | Fetch-based TypeScript SDK - typed API calls, autocomplete, error handling and React or Preact Query adapters (`@ideal-postcodes/sdk`) |
 | [`ideal-postcodes-python-sdk`](./skills/ideal-postcodes-python-sdk) | Python SDK - typed methods and Pydantic models for every API operation: postcode and UPRN lookup, cleanse, email and phone validation, keys and licensees (`ideal-postcodes` on PyPI) |
+| [`ideal-postcodes-php-sdk`](./skills/ideal-postcodes-php-sdk) | PHP SDK - typed resource methods and read-only models for every API operation: postcode and UPRN lookup, autocomplete, cleanse, email and phone validation, keys and licensees, with a Symfony bundle and a Laravel package (`ideal-postcodes/sdk` on Packagist) |
 | [`ideal-postcodes-cli`](./skills/ideal-postcodes-cli) | Drive the API from the terminal — manage keys, cleanse addresses, resolve from partial queries via the `idpc` CLI |
 
 Each skill includes quickstarts, critical gotchas, and reference documentation tailored for agents. For comprehensive API reference, see [docs.ideal-postcodes.co.uk](https://docs.ideal-postcodes.co.uk).

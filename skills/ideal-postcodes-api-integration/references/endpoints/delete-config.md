@@ -62,12 +62,11 @@ end
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/configs/woocommerce?user_token=uk_secret");
-curl_setopt_array($ch, [
-  CURLOPT_CUSTOMREQUEST => "DELETE",
-  CURLOPT_RETURNTRANSFER => true,
-]);
-curl_exec($ch);
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test', 'uk_secret');
+$result = $client->deleteConfig('ak_test', 'woocommerce')->result;
 ```
 
 ## Response Schema (200)

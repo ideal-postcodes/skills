@@ -20,6 +20,7 @@ An ID that matches no address returns `404`.
 |---|---|---|---|---|
 | `address` | path | yes | string | ID of address suggestion provided by the API to fully resolve. |
 | `tags` | query | no | string | A comma separated list of tags to query over. |
+| `remove_organisation` | query | no | `true` | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Request Samples
 
@@ -85,13 +86,11 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 
 ```php
 <?php
-$response = file_get_contents(
-  "https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses/paf_23747771/gbr?" .
-  http_build_query([
-    "api_key" => "ak_test",
-  ])
-);
-$result = json_decode($response, true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->resolveAddress('paf_23747771')->result;
 ```
 
 ## Response Schema (200)

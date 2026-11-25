@@ -68,14 +68,11 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 
 ```php
 <?php
-$response = file_get_contents(
-  "https://api.ideal-postcodes.co.uk/v1/phone_numbers?" .
-  http_build_query([
-    "api_key" => "ak_test",
-    "query" => "02071128019",
-  ])
-);
-$result = json_decode($response, true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->phoneNumberValidation(['query' => '02071128019'])->result;
 ```
 
 ## Response Schema (200)

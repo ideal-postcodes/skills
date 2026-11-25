@@ -62,13 +62,11 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 
 ```php
 <?php
-$response = file_get_contents(
-  "https://api.ideal-postcodes.co.uk/v1/keys/ak_test/configs/woocommerce?" .
-  http_build_query([
-    "user_token" => "uk_secret",
-  ])
-);
-$result = json_decode($response, true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->retrieveConfig('ak_test', 'woocommerce')->result;
 ```
 
 ## Response Schema (200)

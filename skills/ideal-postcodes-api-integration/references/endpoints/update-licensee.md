@@ -95,18 +95,13 @@ result = JSON.parse(response.body)["result"]
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/licensees/sl_ijoiqsxeQgXW2gkiE0X94?user_token=uk_secret");
-curl_setopt_array($ch, [
-  CURLOPT_CUSTOMREQUEST => "POST",
-  CURLOPT_HTTPHEADER => ["Content-Type: application/json"],
-  CURLOPT_POSTFIELDS => json_encode([
-    "daily" => [
-      "limit" => 20000,
-    ],
-  ]),
-  CURLOPT_RETURNTRANSFER => true,
-]);
-$result = json_decode(curl_exec($ch), true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test', 'uk_secret');
+$result = $client->updateLicensee('ak_test', 'sl_ijoiqsxeQgXW2gkiE0X94', [
+    'daily' => ['limit' => 20000],
+])->result;
 ```
 
 ## Response Schema (200)

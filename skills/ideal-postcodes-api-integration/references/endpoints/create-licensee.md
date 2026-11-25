@@ -109,22 +109,17 @@ result = JSON.parse(response.body)["result"]
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/licensees?user_token=uk_secret");
-curl_setopt_array($ch, [
-  CURLOPT_POST => true,
-  CURLOPT_HTTPHEADER => ["Content-Type: application/json"],
-  CURLOPT_POSTFIELDS => json_encode([
-    "name" => "Qwerty Widgets Limited",
-    "address" => "12 High Street, Manchester",
-    "postcode" => "BR8 7RE",
-    "whitelist" => [],
-    "daily" => [
-      "limit" => 10000,
-    ],
-  ]),
-  CURLOPT_RETURNTRANSFER => true,
-]);
-$result = json_decode(curl_exec($ch), true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test', 'uk_secret');
+$result = $client->createLicensee('ak_test', [
+    'name' => 'Qwerty Widgets Limited',
+    'address' => '12 High Street, Manchester',
+    'postcode' => 'BR8 7RE',
+    'whitelist' => [],
+    'daily' => ['limit' => 10000],
+])->result;
 ```
 
 ## Response Schema (200)

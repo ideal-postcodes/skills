@@ -111,22 +111,15 @@ result = JSON.parse(response.body)["result"]
 
 ```php
 <?php
-$ch = curl_init("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/details?user_token=uk_secret");
-curl_setopt_array($ch, [
-  CURLOPT_CUSTOMREQUEST => "PUT",
-  CURLOPT_HTTPHEADER => ["Content-Type: application/json"],
-  CURLOPT_POSTFIELDS => json_encode([
-    "name" => "My Updated Key",
-    "daily_limit" => [
-      "limit" => 1000,
-    ],
-    "notifications" => [
-      "enabled" => true,
-    ],
-  ]),
-  CURLOPT_RETURNTRANSFER => true,
-]);
-$result = json_decode(curl_exec($ch), true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test', 'uk_secret');
+$result = $client->updateKeyDetails('ak_test', [
+    'name' => 'My Updated Key',
+    'daily_limit' => ['limit' => 1000],
+    'notifications' => ['enabled' => true],
+])->result;
 ```
 
 ## Response Schema (200)

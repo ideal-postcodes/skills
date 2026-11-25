@@ -50,6 +50,7 @@ A small number of postcodes return more than 100 premises. The API returns 100 a
 | `filter` | query | no | string | Comma separated whitelist of address elements to return. |
 | `page` | query | no | integer | 0 indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. |
 | `tags` | query | no | string | A comma separated list of tags to query over. |
+| `remove_organisation` | query | no | `true` | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `dataset` | query | no | array | Comma-separated list of datasets to search within. |
 | `context` | query | no | string | Limits search results, typically within a country. |
 
@@ -100,13 +101,11 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 
 ```php
 <?php
-$response = file_get_contents(
-  "https://api.ideal-postcodes.co.uk/v1/postcodes/SW1A2AA?" .
-  http_build_query([
-    "api_key" => "ak_test",
-  ])
-);
-$result = json_decode($response, true)["result"];
+// composer require ideal-postcodes/sdk
+use IdealPostcodes\IdealPostcodes;
+
+$client = IdealPostcodes::client('ak_test');
+$result = $client->postcodes('SW1A2AA')->result;
 ```
 
 ## Response Schema (200)
