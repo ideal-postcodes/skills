@@ -32,7 +32,7 @@ The source IP column carries the address forwarded in the `IDPC-Source-IP` heade
 
 ## Data Redaction
 
-We redact Personally Identifiable Data (PII) in your usage log (including IP, source IP, search term and URL data) weekly.
+We redact Personally Identifiable Information (PII) in your usage log (including IP, source IP, search term and URL data) weekly.
 
 By default we redact PII older than 28 days. You can change this period from your dashboard.
 

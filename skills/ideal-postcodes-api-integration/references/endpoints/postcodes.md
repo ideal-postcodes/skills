@@ -10,7 +10,7 @@ Returns the complete list of addresses for a postcode. Postcode searches are spa
 
 Each request looks up one postcode. To extract the addresses for several postcodes, send one request per postcode.
 
-Use it to power postcode driven address searches, like [Postcode Lookup](/docs/postcode-lookup/).
+Use it to power postcode driven address searches, like [Postcode Lookup](https://docs.ideal-postcodes.co.uk/docs/postcode-lookup).
 
 Postcode lookup covers the United Kingdom, the Republic of Ireland, the Netherlands and Singapore. The API detects the format of the postcode you submit. UK and Irish postcodes are searched by default. For a Dutch or Singapore postcode, set `context` to `NLD` or `SGP`, or to `GLOBAL` to accept any supported format.
 
