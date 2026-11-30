@@ -39,7 +39,6 @@ The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-cod
 | `TransporterException` | The PSR-18 client could not complete the request: DNS, connection, TLS or timeout failure. The client's own exception is `getPrevious()` |
 | `UnserializableResponse` | A success response whose body is not a JSON object |
 | `MissingManagementKey` | A key, licensee or configuration operation on a client with no Management Key. Thrown before any request is sent |
-| `MissingResponseField` | A success response without a field the SDK requires. `getMessage()` names the field and `$type` the class. Report it to support: the API and the SDK disagree |
 
 ## Catch every SDK error
 Catch `IdealPostcodesException`. It is an interface every SDK exception implements, so one catch covers API errors, transport failures and configuration mistakes.

@@ -101,6 +101,8 @@ Returns the resolved address as `result`, in UK format for addresses in any coun
 
 ## Agent pattern
 
+Check the top suggestion before you resolve it. When there is no exact match, `suggestions[0]` can be a different premise whose number starts with yours, such as unit 2905 for house 290. Compare the house number, or narrow with `--filter`, so you don't spend a lookup on the wrong address.
+
 ```bash
 # Narrow to a postcode, then resolve the top hit
 ID=$(idpc find "9 malyons" --filter postcode=BR87RE | jq -r '.suggestions[0].id')
