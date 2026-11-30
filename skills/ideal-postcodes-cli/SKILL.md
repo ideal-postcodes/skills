@@ -3,11 +3,11 @@ name: ideal-postcodes-cli
 description: >
   Drive api.ideal-postcodes.co.uk from the terminal — manage API keys
   (balance, usage, allowed-URL configs, lookup logs), cleanse messy addresses,
-  validate email addresses and phone numbers, and resolve specific addresses
-  from partial queries via the `idpc` CLI.
+  list the addresses at a postcode, validate email addresses and phone
+  numbers, and find specific addresses from partial queries via the `idpc` CLI.
   Use when the user wants to inspect or update an Ideal Postcodes account,
-  cleanse addresses in bulk, validate emails or phone numbers, or pin down a
-  specific address from a partial query. Always load this skill before running
+  cleanse addresses in bulk, list a postcode, validate emails or phone
+  numbers, or pin down a specific address from a partial query. Always load this skill before running
   `idpc` — it defines the
   non-interactive flag contract and output shape that keep agent runs
   deterministic.
@@ -28,6 +28,7 @@ references:
   - cleanse.md
   - email.md
   - phone.md
+  - postcode.md
   - find.md
 ---
 
@@ -89,7 +90,8 @@ Missing api_key → error code `missing_api_key`. Missing user_token on a comman
 | `idpc cleanse` | Cleanse one address, a file, or stdin |
 | `idpc email` | Validate one email, a file, or stdin |
 | `idpc phone` | Validate one phone number, a file, or stdin |
-| `idpc find` / `resolve` | Autocomplete then resolve a suggestion id to a full address (paired; see `find.md`) |
+| `idpc postcode` | List every address at a postcode (see `postcode.md`) |
+| `idpc find` / `resolve` | Autocomplete with `--filter`, `--bias` and `--limit`, then resolve a suggestion id to a full address (paired; see `find.md`) |
 | `idpc doctor` | Env + connectivity check |
 
 Read the matching reference file for flags and example output.
@@ -97,9 +99,12 @@ Read the matching reference file for flags and example output.
 ## Common Pitfalls
 
 - **`user_token` is separate from `api_key`.** `keys details`, `keys usage`, `keys logs`, `keys update`, and all `configs` writes require both.
-- **`cleanse`, `email`, and `phone` cost paid lookups.**
+- **`cleanse`, `email`, `phone`, `postcode` and `resolve` cost paid lookups.** An unknown postcode costs nothing. `find` spends no lookup, but keys that autocomplete repeatedly without resolving are rate limited, then suspended: narrow with `--filter` rather than firing many queries.
+- **To list a postcode, use `idpc postcode`, not `find`.** An unknown postcode exits `0` with `addresses: []` and the closest postcodes in `suggestions`.
+- **`find` suggestions end at the outward code** (`BR8`). Filter with `--filter postcode=...` or `resolve` to pin the full postcode.
+- **`--filter` / `--bias` keys are the API parameter names**, bias keys without `bias_`. An unknown key fails with `invalid_input` and lists the allowed keys in `details.allowed`.
 - **`cleanse` / `email` / `phone` batch mode emits CSV** unless `--json` is passed; a single query always emits JSON.
-- **`find` without a query in non-TTY errors.** Always pass a query when scripting.
+- **Parse errors are JSON.** A missing argument (`idpc find` with no query) returns `missing_argument`; an unknown option or command returns `invalid_input`.
 - **`keys logs` emits raw CSV**, not JSON, and rejects `--json` / `-q` with `invalid_input`. Redirect to a file or pipe into your CSV tooling.
 - **Credentials file is `0600`.** If your umask is unusual, `idpc auth login` may fail with `write_failed`.
 
@@ -119,9 +124,15 @@ idpc phone "+442071128019" --carrier
 # Batch validate emails to a CSV
 cat emails.txt | idpc email --stdin > emails.csv
 
-# Find a specific address and resolve it
-ID=$(idpc find "10 downing" | jq -r '.suggestions[0].id')
+# List the addresses at a postcode
+idpc postcode "BR8 7RE"
+
+# Find a specific address within a postcode and resolve it
+ID=$(idpc find "9 malyons" --filter postcode=BR87RE | jq -r '.suggestions[0].id')
 idpc resolve "$ID"
+
+# Search an area, favouring one town
+idpc find "high street" --filter postcode_area=BR --bias post_town=Swanley --limit 20
 
 # Inspect a key
 idpc keys details
