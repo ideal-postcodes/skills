@@ -174,7 +174,7 @@ If you need a fully custom UI (your own dropdown, your own suggestion rendering)
 
 ## Linking out
 
-- Component source: `packages/react-ideal/` in the [`ideal-postcodes/atlas`](https://github.com/ideal-postcodes/atlas) repo
+- Package: [`@ideal-postcodes/react`](https://www.npmjs.com/package/@ideal-postcodes/react) on npm; React guide: [docs.ideal-postcodes.co.uk/docs/address-finder/react](https://docs.ideal-postcodes.co.uk/docs/address-finder/react)
 - Vanilla library skill: [`../ideal-postcodes-address-finder`](../ideal-postcodes-address-finder) — read this for the full options reference, filters, biases, and styling
 - Live API docs: [docs.ideal-postcodes.co.uk](https://docs.ideal-postcodes.co.uk)
 - Address types: [UK address data guide](https://docs.ideal-postcodes.co.uk/docs/data/paf)

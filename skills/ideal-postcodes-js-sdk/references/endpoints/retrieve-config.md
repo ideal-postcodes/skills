@@ -1,7 +1,5 @@
 # `retrieveConfig`
 
-Retrieve
-
 Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
@@ -20,8 +18,8 @@ import { retrieveConfig } from "@ideal-postcodes/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
-| `config` | `string` | yes | **Configuration Name** User-provided configuration object name. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `config` | `string` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 

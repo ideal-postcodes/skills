@@ -1,7 +1,5 @@
 # `client.create_config`
 
-Create
-
 Creates a named configuration on a key and returns it.
 
 ## Endpoint
@@ -22,7 +20,7 @@ def create_config(key, name:, payload:)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `keywords` | `keyword arguments` | yes | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -51,7 +49,7 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="create-config.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
 payload = JSON.generate(removeOrganisation: false)
 response = client.create_config("ak_test", name: "woocommerce", payload: payload)

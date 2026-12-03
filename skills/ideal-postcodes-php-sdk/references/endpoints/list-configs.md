@@ -1,7 +1,5 @@
 # `$client->listConfigs()`
 
-List
-
 Returns every configuration stored against a key, oldest first.
 
 ## Endpoint
@@ -22,7 +20,7 @@ public function listConfigs(string $key): ConfigsResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -47,7 +45,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->listConfigs('ak_test');
 

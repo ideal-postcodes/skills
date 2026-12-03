@@ -131,3 +131,6 @@ func main() {
 ```
 
 Set `Licensee` in the same params to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/go/licensees) usage.
+
+## Saved configs
+A config is a named JSON string stored against your key, such as the settings for a WooCommerce or Magento plugin. `ListConfigs()`, `CreateConfig()`, `UpdateConfig()` and `DeleteConfig()` need the Management Key. `RetrieveConfig()` needs no credentials, so an integration can read its own config at runtime. See [`CreateConfig()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/create-config) for the body.

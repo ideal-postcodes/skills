@@ -1,7 +1,5 @@
 # `client.find_place`
 
-Find Place
-
 Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats.
 
 ## Implementing Place Autocomplete
@@ -44,10 +42,10 @@ Pass these as keyword arguments.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `String` | no | Specifies the place to query. Can be shortened to `q=` |
-| `country_iso` | `String, Array<String>` | no | Filter by Country |
-| `bias_country_iso` | `String, Array<String>` | no | Bias by Country Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
-| `bias_lonlat` | `String` | no | Bias by Geolocation |
-| `bias_ip` | `String` | no | Bias by Geolocation of IP |
+| `country_iso` | `String, Array<String>` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
+| `bias_country_iso` | `String, Array<String>` | no | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
+| `bias_lonlat` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
+| `bias_ip` | `String` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Response
 

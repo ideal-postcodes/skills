@@ -1,7 +1,5 @@
 # `client.update_licensee`
 
-Update
-
 Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
 
 ## Endpoint
@@ -30,8 +28,8 @@ def update_licensee(
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `licensee` | `String` | yes | Licensee Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `String` | yes | Uniquely identifies a licensee. |
 | `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -63,9 +61,9 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="update-licensee.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
-response = client.update_licensee("ak_test", "56a11209ebe230380bf104c3", name: "Acme Limited")
+response = client.update_licensee("ak_test", "YOUR_LICENSEE_ID", name: "Acme Limited")
 
 puts response.result.name
 ```

@@ -72,15 +72,15 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/configs/woocommerce?user_token=uk_secret")
-body = {
-  payload: '{"removeOrganisation": true}',
-}
-response = Net::HTTP.post(uri, body.to_json, "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.update_config(
+  "ak_test",
+  "woocommerce",
+  payload: '{"removeOrganisation": true}'
+).result
 ```
 
 **PHP**
@@ -94,6 +94,32 @@ $client = IdealPostcodes::client('ak_test', 'uk_secret');
 $result = $client->updateConfig('ak_test', 'woocommerce', [
     'payload' => '{"removeOrganisation": true}',
 ])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
+	res, err := client.UpdateConfig(context.Background(), "ak_test", "woocommerce", idealpostcodes.UpdateConfigBody{
+		Payload: new(`{"removeOrganisation": true}`),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

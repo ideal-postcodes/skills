@@ -1,7 +1,5 @@
 # `updateConfig`
 
-Update
-
 Replaces a configuration's payload and returns the updated configuration. The name is fixed at creation.
 
 ## Endpoint
@@ -22,8 +20,8 @@ import { updateConfig } from "@ideal-postcodes/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
-| `config` | `string` | yes | **Configuration Name** User-provided configuration object name. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `config` | `string` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 
@@ -57,7 +55,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createIdpcClient, updateConfig } from "@ideal-postcodes/sdk";
 
 export const example = async () => {
-  const client = createIdpcClient({ userToken: "uk_example" });
+  const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await updateConfig({
     client,
     path: { key: "ak_test", config: "checkout" },

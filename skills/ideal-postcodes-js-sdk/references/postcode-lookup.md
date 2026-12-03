@@ -14,14 +14,26 @@ const { addresses } = await lookupPostcode({ client, postcode: "BR8 7RE" });
 console.log(addresses);
 ```
 
+Each address is an `AddressListItem`. The fields most forms need:
+
+| Field | Type | Notes |
+|---|---|---|
+| `line_1`, `line_2`, `line_3` | `string` | Address lines, empty strings when unused |
+| `post_town` | `string` | Royal Mail post town, a routing instruction rather than the nearest town |
+| `postcode` | `string` | Formatted postcode, e.g. `BR8 7RE` |
+| `uprn` | `string` | Unique Property Reference Number. A string, since 12 digits can exceed `Number.MAX_SAFE_INTEGER`. Empty when unavailable |
+| `udprn` | `number \| ""` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK |
+
+The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
+
 ## Unknown postcodes
 
-`addresses` is empty and `suggestions` carries up to 5 of the closest matching postcodes. If there are fewer than 3, the right postcode is likely among them. An unknown postcode costs no lookup.
+`addresses` is empty and `suggestions` carries the closest matching postcodes. If there are fewer than 3, the right postcode is likely among them. An unknown postcode costs no lookup.
 
 ```ts
 const { addresses, suggestions } = await lookupPostcode({
   client,
-  postcode: "BR8 7RX",
+  postcode: "BR8 7RV",
 });
 if (addresses.length === 0) console.log("Did you mean", suggestions);
 ```
@@ -34,15 +46,22 @@ A postcode that returns addresses costs one lookup. Your key needs one of PAF, M
 
 ## Pagination
 
-The API returns 100 addresses per page. `total` counts the addresses across every page. Pages start at `0`. Only a small number of postcodes need it.
+The API returns 100 addresses per page, from page `0`. `total` counts the addresses across every page. Only a few large Multiple Residence postcodes need more than one page.
+
+`lookupPostcode` takes `page`, so the loop never throws for an unknown postcode: `total` is `0` and the loop does not run.
 
 ```ts
+const postcode = "CV4 7AL";
 const { addresses, total } = await lookupPostcode({ client, postcode });
 for (let page = 1; page < Math.ceil(total / 100); page++) {
   const next = await lookupPostcode({ client, postcode, page });
   addresses.push(...next.addresses);
 }
 ```
+
+Stop once you hold `total` addresses. A page past the end returns no addresses and the same `total`, without an error. The API pages through the first 10,000 addresses only: page `100` and above throw an `ApiError` with code `40012`.
+
+Each page that returns addresses costs one lookup. A page past the end costs nothing. CV4 7AL holds about 5,900 addresses, so the loop makes 59 requests and spends 59 lookups. `ak_test` allows 5 lookups a day, so run it with your own key.
 
 ## Non-UK postcodes
 

@@ -54,11 +54,11 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test")
+result = client.key_availability("ak_test").result
 ```
 
 **PHP**
@@ -70,6 +70,30 @@ use IdealPostcodes\IdealPostcodes;
 
 $client = IdealPostcodes::client('ak_test');
 $result = $client->keyAvailability('ak_test')->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test")
+	res, err := client.KeyAvailability(context.Background(), "ak_test")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

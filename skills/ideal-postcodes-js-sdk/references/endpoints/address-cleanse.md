@@ -1,7 +1,5 @@
 # `addressCleanse`
 
-Cleanse Address
-
 Returns the closest matching address for a freeform address input, with Match Level indicators describing how closely each element of the suggested address matches the input. The more impaired the input address, the harder it is to cleanse.
 
 A cleanse that returns a match costs a lookup. A no-match response is free.
@@ -14,7 +12,7 @@ The response shape is the same for every country: a standardised address in `mat
 
 ## Confidence Score
 
-Each incorrect, missing or misspelled element subtracts from the overall confidence score.
+Each incorrect, missing or misspelt element subtracts from the overall confidence score.
 
 ### Deciding on an Acceptable Confidence Score Threshold
 
@@ -47,9 +45,9 @@ _None._
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `api_key` | `string` | no | **API Key** Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
-| `tags` | `string` | no | **Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
-| `remove_organisation` | `"true"` | no | **Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set `remove_organisation=true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, SW1A 1AA`), they are kept and the lines are returned unchanged. Building and farm names (e.g. `hofname`, `adressetilleggsnavn`, `bdg_name`) are not removed. |
+| `api_key` | `string` | no | Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
+| `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `remove_organisation` | `"true"` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set `remove_organisation=true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, SW1A 1AA`), they are kept and the lines are returned unchanged. Building and farm names (e.g. `hofname`, `adressetilleggsnavn`, `bdg_name`) are not removed. |
 | `context` | `string` | no | Identify the country of the address to cleanse. Defaults to UK (GBR) |
 
 ## Request Body

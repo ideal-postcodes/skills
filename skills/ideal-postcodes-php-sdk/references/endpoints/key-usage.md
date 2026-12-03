@@ -1,7 +1,5 @@
 # `$client->keyUsage()`
 
-Usage Stats
-
 Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
 
 The range defaults to the last 21 days. `start` and `end` take UNIX timestamps in milliseconds, and `end` defaults to the current time. The maximum range is 90 days.
@@ -26,7 +24,7 @@ public function keyUsage(string $key, array $params = []): ApiKeyUsageResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -35,10 +33,10 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `int` | no | Start Timestamp |
-| `end` | `int` | no | End Timestamp |
-| `tags` | `string\|list<string>` | no | Tags |
-| `licensee` | `string` | no | Licensee Key |
+| `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -59,7 +57,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->keyUsage('ak_test', [
     'start' => strtotime('-7 days') * 1000,

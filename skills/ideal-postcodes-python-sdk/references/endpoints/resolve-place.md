@@ -1,7 +1,5 @@
 # `resolve_place`
 
-Resolve Place
-
 Returns the full place for a place ID taken from a `/places` suggestion.
 
 On top of the fields carried by the suggestion, the response adds coordinates, language and the underlying dataset record.
@@ -32,13 +30,15 @@ Call `resolve_place` on the `IdealPostcodes` client. Path parameters are positio
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `str` | no | **Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 
 ## Response Type
 
 ```python
 from ideal_postcodes.types import ResolvePlaceResult
 ```
+
+`ResolvePlaceResult` is an alias of `Place`, from the same module.
 
 ## Errors
 

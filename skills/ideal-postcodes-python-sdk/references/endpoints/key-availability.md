@@ -1,7 +1,5 @@
 # `key_availability`
 
-Availability
-
 Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`).
 
 The endpoint accepts API Keys (beginning `ak_`) and sub-licensed keys (beginning `sl_`), and needs no Management Key.
@@ -28,7 +26,7 @@ Call `key_availability` on the `IdealPostcodes` client. Path parameters are posi
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -39,6 +37,8 @@ _None._
 ```python
 from ideal_postcodes.types import KeyAvailabilityResult
 ```
+
+`KeyAvailabilityResult` is an alias of `ApiKey`, from the same module.
 
 ## Errors
 

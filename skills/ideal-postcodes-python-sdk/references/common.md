@@ -34,7 +34,7 @@ def not_found(request: httpx.Request) -> httpx.Response:
 def test_unknown_postcode() -> None:
     with IdealPostcodes("ak_test", transport=httpx.MockTransport(not_found)) as client:
         with pytest.raises(NotFoundError) as error:
-            client.postcodes("BR8 7RX")
+            client.postcodes("BR8 7RV")
     assert error.value.suggestions == ["BR8 7RE"]
 ```
 

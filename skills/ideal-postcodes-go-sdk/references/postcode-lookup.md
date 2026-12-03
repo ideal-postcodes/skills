@@ -45,10 +45,24 @@ A `*PostcodeResponse`.
 | `Total` | Addresses at the postcode across all pages |
 | `Page` and `Limit` | This page's number, from 0, and its size |
 
-An unfound postcode costs no lookup. Up to five suggestions come back in the error body, or none when the input is too far from a valid postcode. Other errors, such as an invalid key or an empty balance, also return `*APIError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+Each address is an `AddressListItem`. The fields most forms need:
+
+| Field | Type | Notes |
+|---|---|---|
+| `Line1`, `Line2`, `Line3` | `string` | Address lines, empty strings when unused |
+| `PostTown` | `string` | Royal Mail post town, a routing instruction rather than the nearest town |
+| `Postcode` | `string` | Formatted postcode, e.g. `BR8 7RE` |
+| `UPRN` | `string` | Unique Property Reference Number. A string, since 12 digits need 64 bits. Empty when unavailable |
+| `UDPRN` | `Scalar` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. Read it with `String()` or `Int64()`, see [strings or numbers](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses#strings-or-numbers) |
+
+The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
+
+An unfound postcode costs no lookup. The closest matching postcodes come back in the error body, or none when the input is too far from a valid postcode. Other errors, such as an invalid key or an empty balance, also return `*APIError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
 
 ## Multiple Residence pagination
-A small number of postcodes return more than 100 premises. The API returns 100 addresses per page, so set `Page` until you have `Total` addresses.
+The API returns 100 addresses per page, from page `0`. Only a few large Multiple Residence postcodes need more than one page.
+
+The Go SDK has no separate lookup method. `Postcodes()` takes `Page` and returns that page's addresses. It returns an `*APIError` with code `4040` for an unknown postcode, so handle that as above before you loop.
 
 ```go title="pages.go"
 package main
@@ -77,6 +91,10 @@ func main() {
 	fmt.Println(len(addresses), "addresses")
 }
 ```
+
+Stop once you hold `Total` addresses. A page past the end returns no addresses and the same `Total`, without an error. The API pages through the first 10,000 addresses only: page `100` and above return an `*APIError` with code `40012`.
+
+Each page that returns addresses costs one lookup. A page past the end costs nothing. CV4 7AL holds about 5,900 addresses, so the loop makes 59 requests and spends 59 lookups. `ak_test` allows 5 lookups a day, so run it with your own key.
 
 ## Field selection
 Set `Filter` to the fields you need, as a comma-separated list of API field names. Fields left out of the response stay at their zero value, such as `""`.

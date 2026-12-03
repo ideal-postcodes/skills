@@ -1,8 +1,8 @@
 {
   "name": "ideal-postcodes",
   "displayName": "Ideal Postcodes",
-  "description": "Skills for integrating Ideal Postcodes APIs and widgets — address autocomplete, postcode lookup, React address components, direct API integration, the TypeScript, Python, PHP and Go SDKs, and the CLI.",
-  "version": "2.7.0",
+  "description": "Skills for integrating Ideal Postcodes APIs and widgets — address autocomplete, postcode lookup, React address components, direct API integration, the TypeScript, Python, PHP, Go and .NET SDKs, and the CLI.",
+  "version": "2.8.0",
   "skills": "./skills/",
   "author": {
     "name": "Ideal Postcodes",

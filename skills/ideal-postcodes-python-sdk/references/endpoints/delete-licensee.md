@@ -1,7 +1,5 @@
 # `delete_licensee`
 
-Cancel
-
 Cancels a licensee. Its key stops working and it drops out of the licensee list. Contact us to reverse it.
 
 ## Endpoint
@@ -24,8 +22,8 @@ Call `delete_licensee` on the `IdealPostcodes` client. Path parameters are posit
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
-| `licensee` | `str` | yes | **Licensee Key** Uniquely identifies a licensee. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `str` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -44,8 +42,12 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="delete_licensee.py"
+import os
+
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    result = client.delete_licensee("ak_test", "sl_example", user_token="uk_example")
+    result = client.delete_licensee(
+        "ak_test", "YOUR_LICENSEE_ID", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"]
+    )
 ```

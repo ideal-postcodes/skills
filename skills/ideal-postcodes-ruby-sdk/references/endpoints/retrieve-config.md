@@ -1,7 +1,5 @@
 # `client.retrieve_config`
 
-Retrieve
-
 Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
@@ -20,8 +18,8 @@ def retrieve_config(key, config)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `config` | `String` | yes | Configuration Name |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `config` | `String` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 

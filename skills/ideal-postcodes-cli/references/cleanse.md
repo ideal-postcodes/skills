@@ -21,40 +21,85 @@ Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 
 ## Output
 
-**Single input:**
+**Single input** (always JSON). `response.result` is one object, not an array. Trimmed output:
 
 ```json
 {
-  "query": "10 downing street",
-  "response": {  }
+  "query": "9 malyons rd, swanley br8 7re",
+  "response": {
+    "result": {
+      "query": "9 malyons rd, swanley br8 7re",
+      "count": 1,
+      "fit": 0.91304348,
+      "confidence": 0.94545455,
+      "organisation_match": "NA",
+      "premise_match": "FULL",
+      "postcode_match": "FULL",
+      "thoroughfare_match": "PARTIAL",
+      "locality_match": "FULL",
+      "post_town_match": "FULL",
+      "match": {
+        "line_1": "9 Malyons Road",
+        "line_2": "Hextable",
+        "line_3": "",
+        "post_town": "Swanley",
+        "postcode": "BR8 7RE",
+        "udprn": 2670849,
+        "uprn": "50002012147",
+        "id": "paf_2670849",
+        "country_iso": "GBR"
+      }
+    },
+    "code": 2000,
+    "message": "Success"
+  }
 }
 ```
 
-**Multiple inputs** (file or stdin):
+| Field | Meaning |
+|---|---|
+| `match` | The closest address, in full. `null` when nothing matched |
+| `count` | Addresses that matched the input, 0 to 10. `match` is the closest |
+| `confidence` | 0 to 1. `1` is a full match, `0` means no element matched completely |
+| `fit` | 0 to 1. Compares only the elements present in the input, so a partial address can score `1` |
+| `*_match` | One indicator each for organisation, premise, postcode, thoroughfare, locality and post town |
 
-```json
-{
-  "count": 3,
-  "results": [
-    { "query": "...", "response": {} },
-    { "query": "...", "response": {} },
-    { "query": "...", "response": {} }
-  ]
-}
+Match indicators:
+
+| Value | Meaning |
+|---|---|
+| `FULL` | Exact match |
+| `PARTIAL` | Close but not exact |
+| `INCORRECT` | The input and the matched address disagree |
+| `MISSING` | The input lacks this element and the matched address has it |
+| `NA` | The matched address does not use this element |
+
+**Multiple inputs** (file or stdin) emit CSV by default; pass `--json` for the `{ count, results: [{ query, response }] }` shape. Rows keep the order of the input, so join results back to other columns by position. CSV columns:
+
+```
+query,status,full_address,confidence,fit,line_1,line_2,line_3,post_town,postcode,postcode_match,premise_match,thoroughfare_match,locality_match,post_town_match,organisation_match,latitude,longitude,uprn,udprn,id,language,country_iso,country_iso_2,organisation_name,department_name,po_box,premise,building_name,building_number,sub_building_name,county
 ```
 
-Each `response` includes the cleanse `result` array and the confidence score. There is no absolute confidence threshold, so decide per your dataset.
+A row that fails its lookup doesn't abort the batch: in CSV its `status` becomes `Error: <message>`; in JSON its entry is `{ query, error: { code, message } }`. The batch still exits `0`. Auth/permission failures (`auth_failed`, `forbidden`) are the exception: they abort the whole run.
 
-Multiple inputs emit CSV by default; pass `--json` for the shape above. A row that fails its lookup doesn't abort the batch: in CSV its `status` becomes `Error: <message>`; in JSON its entry is `{ query, error: { code, message } }`. The batch still exits `0`. Auth/permission failures (`auth_failed`, `forbidden`) are the exception: they abort the whole run.
+## Unmatched addresses
+
+An address that does not match is not an error. The response is still code `2000` and the row's `status` is `Success`, and the API often returns its nearest guess. `asdf qwerty` returns a real address in `match` with `confidence` 0, `fit` 0 and every indicator `MISSING`.
+
+Treat a row as unmatched when `match` is `null` or `confidence` is `0`. Above that there is no absolute threshold: sort by `confidence`, inspect the rows around your cut-off. The indicators show which element of each row disagrees.
 
 ## Agent patterns
 
 ```bash
-# Single
-idpc cleanse "10 downing street, london" | jq .response.result[0]
+# Single: the matched address
+idpc cleanse "9 malyons rd, swanley br8 7re" | jq .response.result.match
 
-# Batch
-cat messy.txt | idpc cleanse --stdin > clean.json
+# Batch to CSV
+cat messy.txt | idpc cleanse --stdin > clean.csv
+
+# Batch to JSON, keep confident matches
+cat messy.txt | idpc cleanse --stdin --json \
+  | jq '[.results[] | select(.response.result.confidence >= 0.9)]'
 ```
 
 ## Error codes

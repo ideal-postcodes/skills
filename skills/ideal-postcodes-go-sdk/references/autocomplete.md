@@ -72,11 +72,9 @@ func main() {
 		fmt.Println(country.Emoji, country.Description, country.ISO3)
 	}
 
-	iso3 := key.Result.Context.String()
-	if iso3 == "" && len(key.Result.Contexts) > 0 {
-		iso3 = key.Result.Contexts[0].ISO3
-	}
-	find, err := client.FindAddress(ctx, &idealpostcodes.FindAddressParams{Query: "1 Main Street", Context: iso3})
+	// Context follows your server's IP address, so search the user's choice, defaulting to the UK.
+	iso3 := "GBR"
+	find, err := client.FindAddress(ctx, &idealpostcodes.FindAddressParams{Query: "9 Malyons Road", Context: iso3})
 	if err != nil {
 		log.Fatal(err)
 	}

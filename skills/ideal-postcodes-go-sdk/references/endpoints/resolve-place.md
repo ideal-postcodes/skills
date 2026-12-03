@@ -1,7 +1,5 @@
 # `client.ResolvePlace()`
 
-Resolve Place
-
 Returns the full place for a place ID taken from a `/places` suggestion.
 
 On top of the fields carried by the suggestion, the response adds coordinates, language and the underlying dataset record.
@@ -34,7 +32,7 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `string` | no | Tags |
+| `tags` | `string` | no | A comma separated list of tags to query over. |
 
 ## Response
 

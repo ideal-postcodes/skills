@@ -1,7 +1,5 @@
 # `$client->phoneNumberValidation()`
 
-Phone Number Validation
-
 Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
 
 Requires an API Key licensed for phone validation.
@@ -34,7 +32,7 @@ Pass these as keys of `$params`.
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `current_carrier` | `'true'` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
-| `tags` | `string\|list<string>` | no | Tags |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
 
 ## Response
 

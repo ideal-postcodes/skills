@@ -1,7 +1,5 @@
 # `create_licensee`
 
-Create
-
 Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sublicensing.
 
 ## Endpoint
@@ -24,7 +22,7 @@ Call `create_licensee` on the `IdealPostcodes` client. Path parameters are posit
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -53,6 +51,8 @@ class CreateLicenseeDaily(TypedDict):
 from ideal_postcodes.types import CreateLicenseeResult
 ```
 
+`CreateLicenseeResult` is an alias of `Licensee`, from the same module.
+
 ## Errors
 
 Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
@@ -60,8 +60,12 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="create_licensee.py"
+import os
+
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    licensee = client.create_licensee("ak_test", user_token="uk_example", name="Example Company")
+    licensee = client.create_licensee(
+        "ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"], name="Example Company"
+    )
 ```

@@ -1,7 +1,5 @@
 # `client.RetrieveConfig()`
 
-Retrieve
-
 Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
@@ -21,8 +19,8 @@ func (c *Client) RetrieveConfig(ctx context.Context, key string, config string) 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `config` | `string` | yes | Configuration Name |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `config` | `string` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 

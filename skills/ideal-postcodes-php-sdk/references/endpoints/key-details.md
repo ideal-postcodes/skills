@@ -1,7 +1,5 @@
 # `$client->keyDetails()`
 
-Details
-
 Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
 
 ## Endpoint
@@ -22,7 +20,7 @@ public function keyDetails(string $key): ApiKeyDetailsResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -47,7 +45,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->keyDetails('ak_test');
 

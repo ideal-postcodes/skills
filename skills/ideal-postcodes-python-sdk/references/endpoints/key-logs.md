@@ -1,7 +1,5 @@
 # `key_logs`
 
-Logs (CSV)
-
 Returns a CSV of the paid lookups made on a key, with the information recorded against each one.
 
 This method requires your Management Key, which can be found on your [accounts page](https://account.ideal-postcodes.co.uk/account).
@@ -54,15 +52,15 @@ Call `key_logs` on the `IdealPostcodes` client. Path parameters are positional; 
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `int` | no | **Start Timestamp** A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `int` | no | **End Timestamp** An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
-| `licensee` | `str` | no | **Licensee Key** Uniquely identifies a licensee. |
+| `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `licensee` | `str` | no | Uniquely identifies a licensee. |
 
 ## Response Type
 
@@ -75,8 +73,10 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="key_logs.py"
+import os
+
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    csv = client.key_logs("ak_test", user_token="uk_example")
+    csv = client.key_logs("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
 ```

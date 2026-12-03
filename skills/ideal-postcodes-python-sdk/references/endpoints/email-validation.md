@@ -1,7 +1,5 @@
 # `email_validation`
 
-Email Validation
-
 Validates an email address and reports whether it is deliverable.
 
 Requires an API Key licensed for email validation. A query over 320 characters is rejected.
@@ -31,13 +29,15 @@ _None._
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `str` | yes | Specifies the email address to validate |
-| `tags` | `str` | no | **Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 
 ## Response Type
 
 ```python
 from ideal_postcodes.types import EmailValidationResult
 ```
+
+`EmailValidationResult` is an alias of `Email | UnknownEmail`, from the same module.
 
 ## Errors
 

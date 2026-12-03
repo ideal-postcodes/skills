@@ -1,7 +1,5 @@
 # `key_details`
 
-Details
-
 Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
 
 ## Endpoint
@@ -24,7 +22,7 @@ Call `key_details` on the `IdealPostcodes` client. Path parameters are positiona
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -36,6 +34,8 @@ _None._
 from ideal_postcodes.types import KeyDetailsResult
 ```
 
+`KeyDetailsResult` is an alias of `ApiKeyDetails`, from the same module.
+
 ## Errors
 
 Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
@@ -43,8 +43,10 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="key_details.py"
+import os
+
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    details = client.key_details("ak_test", user_token="uk_example")
+    details = client.key_details("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
 ```

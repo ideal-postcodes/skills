@@ -1,7 +1,5 @@
 # `$client->createConfig()`
 
-Create
-
 Creates a named configuration on a key and returns it.
 
 ## Endpoint
@@ -22,7 +20,7 @@ public function createConfig(string $key, array $body): ConfigResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -57,7 +55,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->createConfig('ak_test', [
     'name' => 'woocommerce',

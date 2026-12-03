@@ -1,7 +1,5 @@
 # `client.FindPlace()`
 
-Find Place
-
 Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats.
 
 ## Implementing Place Autocomplete
@@ -45,10 +43,10 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | no | Specifies the place to query. Can be shortened to `q=` |
-| `country_iso` | `string` | no | Filter by Country |
-| `bias_country_iso` | `string` | no | Bias by Country Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
-| `bias_lonlat` | `string` | no | Bias by Geolocation |
-| `bias_ip` | `string` | no | Bias by Geolocation of IP |
+| `country_iso` | `string` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
+| `bias_country_iso` | `string` | no | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
+| `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
+| `bias_ip` | `string` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Response
 

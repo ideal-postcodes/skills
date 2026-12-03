@@ -48,8 +48,8 @@ const { data } = await keyAvailability({ client, path: { key: apiKey } });
 const { contexts, context } = data.result;
 for (const country of contexts) console.log(country.emoji, country.description, country.iso_3);
 
-// Start with the country that matches the user's IP address, if any.
-let country = context || contexts[0]?.iso_3;
+// On a server, pass the country explicitly. In the browser, `context || "GBR"` starts with the user's country.
+let country = "GBR";
 await autocomplete.find({ query: "9 Malyons Road", context: country });
 
 // When the user picks another country, search again with its code.
@@ -57,7 +57,7 @@ country = "IRL";
 await autocomplete.find({ query: "1 Main Street, Dublin", context: country });
 ```
 
-Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the caller's IP address, or an empty string when none does.
+Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the caller's IP address, or an empty string when none does. In the browser the caller is the user. On a server it is the server, so a server hosted in the US gets `USA` whoever the user is. Pass the country explicitly in server code.
 
 ## Resolve a suggestion
 

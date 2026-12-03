@@ -1,7 +1,5 @@
 # `client.delete_licensee`
 
-Cancel
-
 Cancels a licensee. Its key stops working and it drops out of the licensee list. Contact us to reverse it.
 
 ## Endpoint
@@ -22,8 +20,8 @@ def delete_licensee(key, licensee)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `licensee` | `String` | yes | Licensee Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `String` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -42,9 +40,9 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="delete-licensee.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
-response = client.delete_licensee("ak_test", "56a11209ebe230380bf104c3")
+response = client.delete_licensee("ak_test", "YOUR_LICENSEE_ID")
 
 puts "Deleted: #{response.result.deleted}"
 ```

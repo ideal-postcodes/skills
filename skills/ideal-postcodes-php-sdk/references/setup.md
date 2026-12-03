@@ -7,7 +7,7 @@ Install `ideal-postcodes/sdk`, then create a client with your API key. The SDK n
 composer require ideal-postcodes/sdk
 ```
 
-The SDK sends requests through whichever PSR-18 client and PSR-17 factories your project already has, found by `php-http/discovery`. If Composer reports that no client is installed, add one:
+The SDK sends requests through whichever PSR-18 client and PSR-17 factories your project already has, found by `php-http/discovery`. With none installed, creating a client throws `MissingHttpClient`, a `IdealPostcodesException` whose message names a client to install. Add one:
 
 ```bash
 composer require guzzlehttp/guzzle

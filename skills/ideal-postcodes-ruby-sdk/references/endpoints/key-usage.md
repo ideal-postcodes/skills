@@ -1,7 +1,5 @@
 # `client.key_usage`
 
-Usage Stats
-
 Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
 
 The range defaults to the last 21 days. `start` and `end` take UNIX timestamps in milliseconds, and `end` defaults to the current time. The maximum range is 90 days.
@@ -26,7 +24,7 @@ def key_usage(key, start: nil, end: nil, tags: nil, licensee: nil)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `keywords` | `keyword arguments` | no | One per [query parameter](#query-parameters), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -35,10 +33,10 @@ Pass these as keyword arguments.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `Integer` | no | Start Timestamp |
-| `end` | `Integer` | no | End Timestamp |
-| `tags` | `String, Array<String>` | no | Tags |
-| `licensee` | `String` | no | Licensee Key |
+| `start` | `Integer` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `Integer` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
+| `licensee` | `String` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -53,7 +51,7 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="key-usage.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
 now = (Time.now.to_f * 1000).to_i
 week = 7 * 24 * 60 * 60 * 1000

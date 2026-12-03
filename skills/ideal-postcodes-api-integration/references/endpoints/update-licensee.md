@@ -78,17 +78,15 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/licensees/sl_ijoiqsxeQgXW2gkiE0X94?user_token=uk_secret")
-body = {
-  daily: {
-    limit: 20000,
-  },
-}
-response = Net::HTTP.post(uri, body.to_json, "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.update_licensee(
+  "ak_test",
+  "sl_ijoiqsxeQgXW2gkiE0X94",
+  daily: { limit: 20000 }
+).result
 ```
 
 **PHP**
@@ -102,6 +100,32 @@ $client = IdealPostcodes::client('ak_test', 'uk_secret');
 $result = $client->updateLicensee('ak_test', 'sl_ijoiqsxeQgXW2gkiE0X94', [
     'daily' => ['limit' => 20000],
 ])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
+	res, err := client.UpdateLicensee(context.Background(), "ak_test", "sl_ijoiqsxeQgXW2gkiE0X94", idealpostcodes.UpdateLicenseeBody{
+		Daily: map[string]any{"limit": 20000},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

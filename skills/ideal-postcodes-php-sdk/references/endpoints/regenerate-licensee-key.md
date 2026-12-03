@@ -1,7 +1,5 @@
 # `$client->regenerateLicenseeKey()`
 
-Regenerate Key
-
 Regenerates a licensee's key and returns the licensee with the new key. The previous key stops working immediately, so update any integration that uses it.
 
 ## Endpoint
@@ -20,8 +18,8 @@ public function regenerateLicenseeKey(string $key, string $licensee): LicenseeRe
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$licensee` | `string` | yes | Licensee Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -46,9 +44,9 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->regenerateLicenseeKey('ak_test', '56a11209ebe230380bf104c3');
+$response = $client->regenerateLicenseeKey('ak_test', 'YOUR_LICENSEE_ID');
 
 echo 'New licensee key: ', $response->result->key, PHP_EOL;
 ```

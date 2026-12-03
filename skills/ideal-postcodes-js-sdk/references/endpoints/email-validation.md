@@ -1,7 +1,5 @@
 # `emailValidation`
 
-Email Validation
-
 Validates an email address and reports whether it is deliverable.
 
 Requires an API Key licensed for email validation. A query over 320 characters is rejected.
@@ -28,9 +26,9 @@ _None._
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `api_key` | `string` | no | **API Key** Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
+| `api_key` | `string` | no | Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
 | `query` | `string` | yes | Specifies the email address to validate |
-| `tags` | `string` | no | **Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 
 ## Response Type
 

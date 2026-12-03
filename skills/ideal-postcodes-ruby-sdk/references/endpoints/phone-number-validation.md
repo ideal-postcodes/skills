@@ -1,7 +1,5 @@
 # `client.phone_number_validation`
 
-Phone Number Validation
-
 Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
 
 Requires an API Key licensed for phone validation.
@@ -34,7 +32,7 @@ Pass these as keyword arguments.
 | ---- | ---- | -------- | ----------- |
 | `query` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `current_carrier` | `String` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
-| `tags` | `String, Array<String>` | no | Tags |
+| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 
 ## Response
 

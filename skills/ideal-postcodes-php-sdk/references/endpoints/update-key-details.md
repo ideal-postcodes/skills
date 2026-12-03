@@ -1,7 +1,5 @@
 # `$client->updateKeyDetails()`
 
-Update Details
-
 Updates a key's settings and returns its private details. Only the fields you send change. A key on an unlimited plan ignores changes to `datasets`, `daily_limit` and `monthly_limit`. Datasets set by your plan cannot be changed here: sending one with a different value returns a 400.
 
 ## Endpoint
@@ -22,7 +20,7 @@ public function updateKeyDetails(string $key, array $body): ApiKeyDetailsRespons
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -64,7 +62,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->updateKeyDetails('ak_test', [
     'name' => 'Checkout',

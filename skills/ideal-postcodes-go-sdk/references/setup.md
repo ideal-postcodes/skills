@@ -103,6 +103,6 @@ func main() {
 ```
 
 ## Credentials
-The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. Public operations such as `KeyAvailability()` send no credentials.
+The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. `KeyAvailability()` and `RetrieveConfig()` send no credentials.
 
 To bill requests to a [licensee](https://docs.ideal-postcodes.co.uk/docs/sdks/go/licensees), create a client with the licensee's key, which begins `sl_`, in place of your API key.

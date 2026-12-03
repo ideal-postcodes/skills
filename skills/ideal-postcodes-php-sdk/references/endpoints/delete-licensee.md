@@ -1,7 +1,5 @@
 # `$client->deleteLicensee()`
 
-Cancel
-
 Cancels a licensee. Its key stops working and it drops out of the licensee list. Contact us to reverse it.
 
 ## Endpoint
@@ -22,8 +20,8 @@ public function deleteLicensee(string $key, string $licensee): DeleteLicenseeRes
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$licensee` | `string` | yes | Licensee Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -48,9 +46,9 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->deleteLicensee('ak_test', '56a11209ebe230380bf104c3');
+$response = $client->deleteLicensee('ak_test', 'YOUR_LICENSEE_ID');
 
 echo 'Deleted: ', $response->result->deleted, PHP_EOL;
 ```

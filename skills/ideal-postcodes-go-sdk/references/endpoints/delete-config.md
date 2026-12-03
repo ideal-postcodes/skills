@@ -1,7 +1,5 @@
 # `client.DeleteConfig()`
 
-Delete
-
 Permanently deletes a configuration object.
 
 ## Endpoint
@@ -23,8 +21,8 @@ func (c *Client) DeleteConfig(ctx context.Context, key string, config string) (*
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `config` | `string` | yes | Configuration Name |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `config` | `string` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 
@@ -47,12 +45,14 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	res, err := client.DeleteConfig(context.Background(), "ak_test", "woocommerce")
 	if err != nil {
 		log.Fatal(err)

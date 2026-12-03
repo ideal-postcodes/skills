@@ -19,21 +19,20 @@ const addresses = await lookupPostcode({ client, postcode: "BR8 7RE" });
 ```
 
 ```ts title="after.ts"
-import { createIdpcClient, postcodes } from "@ideal-postcodes/sdk";
+import { createIdpcClient, lookupPostcode } from "@ideal-postcodes/sdk";
 
 const client = createIdpcClient({ apiKey: "ak_test" });
-const { data } = await postcodes({ client, path: { postcode: "BR8 7RE" } });
-const addresses = data.result;
+const { addresses } = await lookupPostcode({ client, postcode: "BR8 7RE" });
 ```
 
-`lookupPostcode` returned `[]` for an unknown postcode. `postcodes` throws an `ApiError` with code `4040`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
+Like the core version, the SDK's [`lookupPostcode`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/postcode-lookup) returns empty `addresses` for an unknown postcode instead of throwing, with the closest postcodes in `suggestions`. The lower-level `postcodes` throws an `ApiError` with code `4040`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
 
 ## Function mapping
 
 | core clients | `@ideal-postcodes/sdk` |
 | --- | --- |
 | `new Client({ api_key })` | `createIdpcClient({ apiKey })` |
-| `lookupPostcode({ client, postcode })` | `postcodes({ client, path: { postcode } })`, then `data.result` |
+| `lookupPostcode({ client, postcode })` | `lookupPostcode({ client, postcode })`, then `addresses` |
 | `lookupAddress({ client, query })` | `addresses({ client, query: { query } })`, then `data.result.hits` |
 | `autocomplete.list` / `autocomplete.resolve` | `findAddress` / `resolveAddress`, or [`createAutocomplete`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/autocomplete) |
 | `checkKeyUsability` / `keys.retrieve` | `keyAvailability({ client, path: { key } })` |

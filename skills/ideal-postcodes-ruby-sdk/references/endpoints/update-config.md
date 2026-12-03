@@ -1,7 +1,5 @@
 # `client.update_config`
 
-Update
-
 Replaces a configuration's payload and returns the updated configuration. The name is fixed at creation.
 
 ## Endpoint
@@ -22,8 +20,8 @@ def update_config(key, config, payload: nil)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `config` | `String` | yes | Configuration Name |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `config` | `String` | yes | User-provided configuration object name. |
 | `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -51,7 +49,7 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="update-config.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
 payload = JSON.generate(removeOrganisation: true)
 response = client.update_config("ak_test", "woocommerce", payload: payload)

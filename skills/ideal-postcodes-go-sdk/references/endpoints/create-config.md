@@ -1,7 +1,5 @@
 # `client.CreateConfig()`
 
-Create
-
 Creates a named configuration on a key and returns it.
 
 ## Endpoint
@@ -23,7 +21,7 @@ func (c *Client) CreateConfig(ctx context.Context, key string, body CreateConfig
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `body` | `CreateConfigBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -56,12 +54,14 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	res, err := client.CreateConfig(context.Background(), "ak_test", idealpostcodes.CreateConfigBody{
 		Name:    "woocommerce",
 		Payload: `{"removeOrganisation":false}`,

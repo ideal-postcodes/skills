@@ -1,7 +1,5 @@
 # `client.regenerate_licensee_key`
 
-Regenerate Key
-
 Regenerates a licensee's key and returns the licensee with the new key. The previous key stops working immediately, so update any integration that uses it.
 
 ## Endpoint
@@ -20,8 +18,8 @@ def regenerate_licensee_key(key, licensee)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `licensee` | `String` | yes | Licensee Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `String` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -40,9 +38,9 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="regenerate-licensee-key.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
-response = client.regenerate_licensee_key("ak_test", "56a11209ebe230380bf104c3")
+response = client.regenerate_licensee_key("ak_test", "YOUR_LICENSEE_ID")
 
 puts "New licensee key: #{response.result.key}"
 ```

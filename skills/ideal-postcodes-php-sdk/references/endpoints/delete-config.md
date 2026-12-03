@@ -1,7 +1,5 @@
 # `$client->deleteConfig()`
 
-Delete
-
 Permanently deletes a configuration object.
 
 ## Endpoint
@@ -22,8 +20,8 @@ public function deleteConfig(string $key, string $config): DeleteConfigResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$config` | `string` | yes | Configuration Name |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$config` | `string` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 
@@ -48,7 +46,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->deleteConfig('ak_test', 'woocommerce');
 

@@ -1,7 +1,5 @@
 # `client.email_validation`
 
-Email Validation
-
 Validates an email address and reports whether it is deliverable.
 
 Requires an API Key licensed for email validation. A query over 320 characters is rejected.
@@ -33,7 +31,7 @@ Pass these as keyword arguments.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `String` | yes | Specifies the email address to validate |
-| `tags` | `String, Array<String>` | no | Tags |
+| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 
 ## Response
 

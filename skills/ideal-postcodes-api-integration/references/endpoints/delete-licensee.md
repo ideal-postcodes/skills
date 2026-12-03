@@ -50,12 +50,11 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/licensees/sl_ijoiqsxeQgXW2gkiE0X94?user_token=uk_secret")
-Net::HTTP.start(uri.host, use_ssl: true) do |http|
-  http.delete(uri.request_uri)
-end
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.delete_licensee("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94").result
 ```
 
 **PHP**
@@ -67,6 +66,30 @@ use IdealPostcodes\IdealPostcodes;
 
 $client = IdealPostcodes::client('ak_test', 'uk_secret');
 $result = $client->deleteLicensee('ak_test', 'sl_ijoiqsxeQgXW2gkiE0X94')->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
+	res, err := client.DeleteLicensee(context.Background(), "ak_test", "sl_ijoiqsxeQgXW2gkiE0X94")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

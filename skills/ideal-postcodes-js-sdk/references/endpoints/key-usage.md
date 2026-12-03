@@ -1,7 +1,5 @@
 # `keyUsage`
 
-Usage Stats
-
 Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
 
 The range defaults to the last 21 days. `start` and `end` take UNIX timestamps in milliseconds, and `end` defaults to the current time. The maximum range is 90 days.
@@ -26,16 +24,16 @@ import { keyUsage } from "@ideal-postcodes/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `number` | no | **Start Timestamp** A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `number` | no | **End Timestamp** An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
-| `tags` | `string` | no | **Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
-| `licensee` | `string` | no | **Licensee Key** Uniquely identifies a licensee. |
+| `start` | `number` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `number` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response Type
 
@@ -59,7 +57,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createIdpcClient, keyUsage } from "@ideal-postcodes/sdk";
 
 export const example = async () => {
-  const client = createIdpcClient({ userToken: "uk_example" });
+  const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await keyUsage({
     client,
     path: { key: "ak_test" },

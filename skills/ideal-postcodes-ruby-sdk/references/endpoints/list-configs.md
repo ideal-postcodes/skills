@@ -1,7 +1,5 @@
 # `client.list_configs`
 
-List
-
 Returns every configuration stored against a key, oldest first.
 
 ## Endpoint
@@ -22,7 +20,7 @@ def list_configs(key)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -41,7 +39,7 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="list-configs.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
 response = client.list_configs("ak_test")
 

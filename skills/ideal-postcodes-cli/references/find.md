@@ -12,7 +12,7 @@ To list every address at a known postcode, use [`idpc postcode`](https://docs.id
 
 | Flag | Description |
 |---|---|
-| `--country <iso3>` | Search one country, by ISO-3 code (for example GBR, USA). An unsupported code falls back to GBR |
+| `--country <iso3>` | Search one country, by ISO-3 code (for example GBR, FRA). Defaults to GBR. A code the API does not cover, or a value that is not three letters, fails with `invalid_input`; `details.allowed` lists the supported codes, as does [Supported Countries](https://docs.ideal-postcodes.co.uk/docs/data/supported-countries) |
 | `--limit <n>` | Maximum suggestions, 1 to 100 (default 10) |
 | `--filter <key=value>` | Return only suggestions that match. Repeatable |
 | `--bias <key=value>` | Rank matching suggestions first without excluding the rest. Repeatable |

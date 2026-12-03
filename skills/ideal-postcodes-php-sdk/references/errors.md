@@ -39,6 +39,7 @@ The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-cod
 | `TransporterException` | The PSR-18 client could not complete the request: DNS, connection, TLS or timeout failure. The client's own exception is `getPrevious()` |
 | `UnserializableResponse` | A success response whose body is not a JSON object |
 | `MissingManagementKey` | A key, licensee or configuration operation on a client with no Management Key. Thrown before any request is sent |
+| `MissingHttpClient` | Creating a client found no PSR-18 client or PSR-17 factory. Install one, such as `guzzlehttp/guzzle`, or pass it with `withHttpClient()`. The discovery exception is `getPrevious()` |
 
 ## Catch every SDK error
 Catch `IdealPostcodesException`. It is an interface every SDK exception implements, so one catch covers API errors, transport failures and configuration mistakes.

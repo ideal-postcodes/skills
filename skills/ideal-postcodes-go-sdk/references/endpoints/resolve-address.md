@@ -1,7 +1,5 @@
 # `client.ResolveAddress()`
 
-Resolve Address
-
 Returns the complete address for an autocomplete suggestion, identified by its address ID.
 
 This is the step of the autocomplete flow that costs a lookup. Fetching suggestions is free.
@@ -27,7 +25,7 @@ func (c *Client) ResolveAddress(ctx context.Context, address string, params *Res
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `address` | `string` | yes | ID of address suggestion |
+| `address` | `string` | yes | ID of address suggestion provided by the API to fully resolve. |
 | `params` | `*ResolveAddressParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -36,8 +34,8 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `string` | no | Tags |
-| `remove_organisation` | `string` | no | Remove Organisation |
+| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `remove_organisation` | `string` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Response
 

@@ -1,7 +1,5 @@
 # `updateKeyDetails`
 
-Update Details
-
 Updates a key's settings and returns its private details. Only the fields you send change. A key on an unlimited plan ignores changes to `datasets`, `daily_limit` and `monthly_limit`. Datasets set by your plan cannot be changed here: sending one with a different value returns a 400.
 
 ## Endpoint
@@ -22,7 +20,7 @@ import { updateKeyDetails } from "@ideal-postcodes/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -56,7 +54,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createIdpcClient, updateKeyDetails } from "@ideal-postcodes/sdk";
 
 export const example = async () => {
-  const client = createIdpcClient({ userToken: "uk_example" });
+  const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await updateKeyDetails({
     client,
     path: { key: "ak_test" },

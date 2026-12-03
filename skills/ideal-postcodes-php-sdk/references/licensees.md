@@ -1,6 +1,6 @@
 # Licensees
 
-A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. The `licensees()` methods create, list, update and cancel them.
+A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. `createLicensee()`, `listLicensees()`, `retrieveLicensee()`, `updateLicensee()`, `regenerateLicenseeKey()` and `deleteLicensee()` create, list, read, update, rekey and cancel them.
 
 Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup#management-key).
 

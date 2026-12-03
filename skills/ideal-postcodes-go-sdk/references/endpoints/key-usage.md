@@ -1,7 +1,5 @@
 # `client.KeyUsage()`
 
-Usage Stats
-
 Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
 
 The range defaults to the last 21 days. `start` and `end` take UNIX timestamps in milliseconds, and `end` defaults to the current time. The maximum range is 90 days.
@@ -27,7 +25,7 @@ func (c *Client) KeyUsage(ctx context.Context, key string, params *KeyUsageParam
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `params` | `*KeyUsageParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -36,10 +34,10 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `time.Time` | no | Start Timestamp |
-| `end` | `time.Time` | no | End Timestamp |
-| `tags` | `string` | no | Tags |
-| `licensee` | `string` | no | Licensee Key |
+| `start` | `time.Time` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `time.Time` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -58,13 +56,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 	"time"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	now := time.Now()
 	res, err := client.KeyUsage(context.Background(), "ak_test", &idealpostcodes.KeyUsageParams{
 		Start: now.AddDate(0, 0, -7),

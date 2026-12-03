@@ -1,7 +1,5 @@
 # `client.UpdateKeyDetails()`
 
-Update Details
-
 Updates a key's settings and returns its private details. Only the fields you send change. A key on an unlimited plan ignores changes to `datasets`, `daily_limit` and `monthly_limit`. Datasets set by your plan cannot be changed here: sending one with a different value returns a 400.
 
 ## Endpoint
@@ -23,7 +21,7 @@ func (c *Client) UpdateKeyDetails(ctx context.Context, key string, body UpdateKe
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `body` | `UpdateKeyDetailsBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -63,12 +61,14 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	res, err := client.UpdateKeyDetails(context.Background(), "ak_test", idealpostcodes.UpdateKeyDetailsBody{
 		Name:        new("Checkout"),
 		AllowedURLs: new([]string{"https://www.example.com"}),

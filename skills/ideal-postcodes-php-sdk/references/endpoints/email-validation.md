@@ -1,7 +1,5 @@
 # `$client->emailValidation()`
 
-Email Validation
-
 Validates an email address and reports whether it is deliverable.
 
 Requires an API Key licensed for email validation. A query over 320 characters is rejected.
@@ -33,7 +31,7 @@ Pass these as keys of `$params`.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | yes | Specifies the email address to validate |
-| `tags` | `string\|list<string>` | no | Tags |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
 
 ## Response
 

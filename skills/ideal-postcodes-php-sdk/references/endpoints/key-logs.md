@@ -1,7 +1,5 @@
 # `$client->keyLogs()`
 
-Logs (CSV)
-
 Returns a CSV of the paid lookups made on a key, with the information recorded against each one.
 
 This method requires your Management Key, which can be found on your [accounts page](https://account.ideal-postcodes.co.uk/account).
@@ -52,7 +50,7 @@ public function keyLogs(string $key, array $params = []): string
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -61,9 +59,9 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `int` | no | Start Timestamp |
-| `end` | `int` | no | End Timestamp |
-| `licensee` | `string` | no | Licensee Key |
+| `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -84,7 +82,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $csv = $client->keyLogs('ak_test', [
     'start' => strtotime('-7 days') * 1000,

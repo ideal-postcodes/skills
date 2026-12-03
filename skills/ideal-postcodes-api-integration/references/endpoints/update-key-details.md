@@ -90,21 +90,16 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/details?user_token=uk_secret")
-body = {
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.update_key_details(
+  "ak_test",
   name: "My Updated Key",
-  daily_limit: {
-    limit: 1000,
-  },
-  notifications: {
-    enabled: true,
-  },
-}
-response = Net::HTTP.put(uri, body.to_json, "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+  daily_limit: { limit: 1000 },
+  notifications: { enabled: true }
+).result
 ```
 
 **PHP**
@@ -120,6 +115,34 @@ $result = $client->updateKeyDetails('ak_test', [
     'daily_limit' => ['limit' => 1000],
     'notifications' => ['enabled' => true],
 ])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
+	res, err := client.UpdateKeyDetails(context.Background(), "ak_test", idealpostcodes.UpdateKeyDetailsBody{
+		Name:          new("My Updated Key"),
+		DailyLimit:    map[string]any{"limit": 1000},
+		Notifications: map[string]any{"enabled": true},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

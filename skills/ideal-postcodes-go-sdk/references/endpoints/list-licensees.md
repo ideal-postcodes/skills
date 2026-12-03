@@ -1,7 +1,5 @@
 # `client.ListLicensees()`
 
-List
-
 Returns a key's licensees, oldest first, up to 100 per request. The list omits cancelled licensees. The key must be enabled for sublicensing.
 
 ## Endpoint
@@ -23,7 +21,7 @@ func (c *Client) ListLicensees(ctx context.Context, key string, params *ListLice
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `params` | `*ListLicenseesParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -33,7 +31,7 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `string` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
-| `limit` | `int` | no | Limit |
+| `limit` | `int` | no | Specifies the maximum number of records to retrieve. |
 | `query` | `string` | no | Filter results by licensee name. Can be shortened to `q=` |
 
 ## Response
@@ -53,12 +51,14 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	res, err := client.ListLicensees(context.Background(), "ak_test", &idealpostcodes.ListLicenseesParams{Limit: 10})
 	if err != nil {
 		log.Fatal(err)

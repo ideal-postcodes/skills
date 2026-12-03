@@ -1,7 +1,5 @@
 # `$client->resolveAddress()`
 
-Resolve Address
-
 Returns the complete address for an autocomplete suggestion, identified by its address ID.
 
 This is the step of the autocomplete flow that costs a lookup. Fetching suggestions is free.
@@ -26,7 +24,7 @@ public function resolveAddress(string $address, array $params = []): GbrResolveA
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$address` | `string` | yes | ID of address suggestion |
+| `$address` | `string` | yes | ID of address suggestion provided by the API to fully resolve. |
 | `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -35,8 +33,8 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `string\|list<string>` | no | Tags |
-| `remove_organisation` | `'true'` | no | Remove Organisation |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
+| `remove_organisation` | `'true'` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Response
 

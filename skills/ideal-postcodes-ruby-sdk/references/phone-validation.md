@@ -27,11 +27,13 @@ A valid number returns a `PhoneNumber` with:
 | `country` | `United Kingdom` |
 | `original_carrier` | A `Carrier` for the network the number was first assigned to, with `name` and `network_type` such as `mobile` or `landline` |
 
+`network_type` is one of `mobile`, `landline`, `landline_premium`, `landline_tollfree`, `mobile_or_landline`, `virtual`, `pager`, `shared_cost`, `uan`, `voicemail` or `unknown`, or `nil` when the network is not known. `mobile_or_landline` means the number range does not tell mobile and landline apart.
+
 An invalid number returns an `InvalidPhoneNumber` with `valid` `false` and every other reader `nil`. It is not an error, so check the class before reading the formats.
 
 ## Current network
 
-Add `current_carrier: true` alongside `query:` to fill `current_carrier` as well. A number can move to another network, so `original_carrier` alone can be out of date. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#request-timeout).
+Add `current_carrier: true` alongside `query:` to fill `current_carrier` as well. A number can move to another network, so `original_carrier` alone can be out of date. Without the flag, `current_carrier` is still a `Carrier`, with every reader `nil`. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#request-timeout).
 
 ## Cost
 

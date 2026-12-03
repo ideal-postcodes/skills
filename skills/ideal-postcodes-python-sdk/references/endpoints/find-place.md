@@ -1,7 +1,5 @@
 # `find_place`
 
-Find Place
-
 Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats.
 
 ## Implementing Place Autocomplete
@@ -42,10 +40,10 @@ _None._
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `str` | yes | Specifies the place to query. Can be shortened to `q=` |
-| `country_iso` | `str` | no | **Filter by Country** Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Filter by multiple countries with a comma separated list. E.g. `GBR,IRL` |
-| `bias_country_iso` | `str` | no | **Bias by Country** Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
-| `bias_lonlat` | `str` | no | **Bias by Geolocation** Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `Literal['true'] \| str` | no | **Bias by Geolocation of IP** Biases search based on approximate geolocation of IP address. Set `bias_ip=true` to enable. |
+| `country_iso` | `str` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Filter by multiple countries with a comma separated list. E.g. `GBR,IRL` |
+| `bias_country_iso` | `str` | no | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
+| `bias_lonlat` | `str` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
+| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set `bias_ip=true` to enable. |
 
 ## Response Type
 

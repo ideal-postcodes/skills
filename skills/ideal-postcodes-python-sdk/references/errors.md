@@ -46,7 +46,7 @@ from ideal_postcodes import APIError, IdealPostcodes, NotFoundError
 
 with IdealPostcodes("ak_test") as client:
     try:
-        addresses = client.postcodes("BR8 7RX")
+        addresses = client.postcodes("BR8 7RV")
     except NotFoundError as error:
         print("Postcode not found", error.suggestions)
     except APIError as error:

@@ -69,12 +69,11 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/places")
-uri.query = URI.encode_www_form(api_key: "ak_test", query: "london")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test")
+result = client.find_place(query: "london").result
 ```
 
 **PHP**
@@ -86,6 +85,34 @@ use IdealPostcodes\IdealPostcodes;
 
 $client = IdealPostcodes::client('ak_test');
 $result = $client->findPlace(['query' => 'london'])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test")
+	res, err := client.FindPlace(context.Background(), &idealpostcodes.FindPlaceParams{
+		Query: "london",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, hit := range res.Result.Hits {
+		fmt.Printf("%+v\n", hit.Variant())
+	}
+}
 ```
 
 ## Response Schema (200)

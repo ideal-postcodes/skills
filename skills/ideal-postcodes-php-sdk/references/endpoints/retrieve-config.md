@@ -1,7 +1,5 @@
 # `$client->retrieveConfig()`
 
-Retrieve
-
 Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
@@ -20,8 +18,8 @@ public function retrieveConfig(string $key, string $config): ConfigResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$config` | `string` | yes | Configuration Name |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$config` | `string` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 

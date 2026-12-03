@@ -1,7 +1,5 @@
 # `$client->updateConfig()`
 
-Update
-
 Replaces a configuration's payload and returns the updated configuration. The name is fixed at creation.
 
 ## Endpoint
@@ -22,8 +20,8 @@ public function updateConfig(string $key, string $config, array $body): ConfigRe
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$config` | `string` | yes | Configuration Name |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$config` | `string` | yes | User-provided configuration object name. |
 | `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -57,7 +55,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->updateConfig('ak_test', 'woocommerce', [
     'payload' => json_encode(['removeOrganisation' => true], JSON_THROW_ON_ERROR),

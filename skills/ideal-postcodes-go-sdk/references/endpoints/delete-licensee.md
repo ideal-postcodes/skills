@@ -1,7 +1,5 @@
 # `client.DeleteLicensee()`
 
-Cancel
-
 Cancels a licensee. Its key stops working and it drops out of the licensee list. Contact us to reverse it.
 
 ## Endpoint
@@ -23,8 +21,8 @@ func (c *Client) DeleteLicensee(ctx context.Context, key string, licensee string
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `licensee` | `string` | yes | Licensee Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -47,13 +45,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
-	res, err := client.DeleteLicensee(context.Background(), "ak_test", "56a11209ebe230380bf104c3")
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
+	res, err := client.DeleteLicensee(context.Background(), "ak_test", "YOUR_LICENSEE_ID")
 	if err != nil {
 		log.Fatal(err)
 	}

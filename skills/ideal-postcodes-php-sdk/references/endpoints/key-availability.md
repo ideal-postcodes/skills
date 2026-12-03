@@ -1,7 +1,5 @@
 # `$client->keyAvailability()`
 
-Availability
-
 Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`).
 
 The endpoint accepts API Keys (beginning `ak_`) and sub-licensed keys (beginning `sl_`), and needs no Management Key.
@@ -26,7 +24,7 @@ public function keyAvailability(string $key): ApiKeyResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 

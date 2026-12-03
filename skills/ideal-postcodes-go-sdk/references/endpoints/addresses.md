@@ -1,7 +1,5 @@
 # `client.Addresses()`
 
-Extract Addresses
-
 Returns a list of UK addresses matching the query, ordered by relevance score. `limit` defaults to 10 and caps at 100. `page` defaults to 0.
 
 You may only extract a single address from each request. To extract multiple addresses, you must perform an individual request for each address.
@@ -24,7 +22,7 @@ For instance, you can restrict to postcode `SW1A 2AA` by appending `postcode=sw1
 
 If a filter term is invalid, e.g. `postcode=SW1A2AAA`, the API returns an empty result set and charges no lookup.
 
-You can also scope using multiple terms for the same filter with a comma separated list of terms. E.g. Restrict results to E1, E2 and E3 outward codes: `postcode_outward=e1,e2,e3`. Multiple terms are `OR`'ed, i.e. the matching result sets are combined.
+You can also scope using multiple terms for the same filter with a comma-separated list of terms. E.g. Restrict results to E1, E2 and E3 outward codes: `postcode_outward=e1,e2,e3`. Multiple terms are `OR`'ed, i.e. the matching result sets are combined.
 
 All filters can accept multiple terms unless stated otherwise below.
 
@@ -42,7 +40,7 @@ For instance, you can boost addresses with postcode areas `SW` and `SE` by appen
 
 If a bias term is invalid, e.g. `bias_postcode=SW1A2AAA`, no bias is applied.
 
-You may scope using multiple terms for the same bias with a comma separated list of terms. E.g. Prefer results in the `E1`, `E2` and `E3` outward codes: `bias_postcode_outward=e1,e2,e3`.
+You may scope using multiple terms for the same bias with a comma-separated list of terms. E.g. Prefer results in the `E1`, `E2` and `E3` outward codes: `bias_postcode_outward=e1,e2,e3`.
 
 All biases can accept multiple terms unless stated otherwise below.
 
@@ -82,32 +80,32 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | no | Specifies the address to query. |
-| `limit` | `int` | no | Limit |
-| `page` | `int` | no | Page |
-| `filter` | `string` | no | Restrict Result Fields |
-| `lon` | `float64` | no | Longitude |
-| `lat` | `float64` | no | Latitude |
-| `postcode_outward` | `string` | no | Filter by Outward Code |
-| `postcode` | `string` | no | Filter by postcode Restrict result set to matching postcodes only. Can be combined with query to perform a postcode and building number or name search. |
-| `postcode_area` | `string` | no | Filter by Postcode Area |
-| `postcode_sector` | `string` | no | Filter by Postcode Sector |
-| `post_town` | `string` | no | Filter by Town or City |
-| `uprn` | `int` | no | Filter by UPRN |
-| `country` | `string` | no | Filter by country |
-| `postcode_type` | `string` | no | Filter by Postcode Type |
-| `su_organisation_indicator` | `string` | no | Filter by Organisation Indicator |
-| `box` | `string` | no | Filter by Bounding Box |
-| `bias_postcode_outward` | `string` | no | Bias by Outward Code Boosts addresses with a matching outward code. The outward code is the first half of a postcode. For instance, the outward code of `SW1A 2AA` is `SW1A`. |
-| `bias_postcode` | `string` | no | Bias by postcode Boost addresses which match postcode. Can be combined with query to perform a postcode and building number or name search. |
-| `bias_postcode_area` | `string` | no | Bias by Postcode Area |
-| `bias_postcode_sector` | `string` | no | Bias by Postcode Sector |
-| `bias_post_town` | `string` | no | Bias by Town or City |
-| `bias_thoroughfare` | `string` | no | Bias by Street |
-| `bias_country` | `string` | no | Bias by Country |
-| `bias_lonlat` | `string` | no | Bias by Geolocation |
-| `tags` | `string` | no | Tags |
-| `remove_organisation` | `string` | no | Remove Organisation |
-| `dataset` | `[]string` | no | Filter by Dataset |
+| `limit` | `int` | no | Specifies the maximum number of records to retrieve. |
+| `page` | `int` | no | 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. |
+| `filter` | `string` | no | Comma separated whitelist of address elements to return. |
+| `lon` | `float64` | no | Longitude query for reverse geocoding. |
+| `lat` | `float64` | no | Latitude query for reverse geocoding. |
+| `postcode_outward` | `string` | no | Restrict result set to addresses with a matching outward code. |
+| `postcode` | `string` | no | Restrict result set to matching postcodes only. Can be combined with query to perform a postcode and building number or name search. |
+| `postcode_area` | `string` | no | Postcode area represents the first one or two non-numeric characters of a postcode. E.g. the postcode area of `SW1A 2AA` is `SW`. |
+| `postcode_sector` | `string` | no | Postcode sector is the outward code plus first numeric of the inward code. E.g. postcode sector of `SW1A 2AA` is `SW1A 2` |
+| `post_town` | `string` | no | Restrict addresses to matching town, city or other locality identifier. |
+| `uprn` | `int` | no | Does not accept comma separated terms. Only a single term is permitted. |
+| `country` | `string` | no | Filters by country name. |
+| `postcode_type` | `string` | no | Useful for separating organisational and residential addresses. |
+| `su_organisation_indicator` | `string` | no | Useful for separating organisational and residential addresses. |
+| `box` | `string` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. |
+| `bias_postcode_outward` | `string` | no | Boosts addresses with a matching outward code. The outward code is the first half of a postcode. For instance, the outward code of `SW1A 2AA` is `SW1A`. |
+| `bias_postcode` | `string` | no | Boost addresses which match postcode. Can be combined with query to perform a postcode and building number or name search. |
+| `bias_postcode_area` | `string` | no | Boosts if the first one or two non-numeric characters of a postcode match |
+| `bias_postcode_sector` | `string` | no | Boost postcode sector matches. The postcode sector comprises the outward code plus first numeric of the inward code. |
+| `bias_post_town` | `string` | no | Biases results to matching town, city or other locality name. |
+| `bias_thoroughfare` | `string` | no | Bias by street or thoroughfare name. |
+| `bias_country` | `string` | no | Possible values are England, Scotland, Wales, Northern Ireland, Jersey, Guernsey and Isle of Man. |
+| `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
+| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `remove_organisation` | `string` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `dataset` | `[]string` | no | Comma-separated list of datasets to search within. |
 
 ## Response
 

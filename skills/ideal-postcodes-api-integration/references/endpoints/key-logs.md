@@ -83,12 +83,11 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/lookups")
-uri.query = URI.encode_www_form(user_token: "uk_secret")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.key_logs("ak_test")
 ```
 
 **PHP**
@@ -100,6 +99,30 @@ use IdealPostcodes\IdealPostcodes;
 
 $client = IdealPostcodes::client('ak_test', 'uk_secret');
 $result = $client->keyLogs('ak_test');
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
+	logs, err := client.KeyLogs(context.Background(), "ak_test", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Print(logs)
+}
 ```
 
 ## See also

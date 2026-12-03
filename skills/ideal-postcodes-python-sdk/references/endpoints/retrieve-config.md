@@ -1,7 +1,5 @@
 # `retrieve_config`
 
-Retrieve
-
 Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
@@ -22,8 +20,8 @@ Call `retrieve_config` on the `IdealPostcodes` client. Path parameters are posit
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
-| `config` | `str` | yes | **Configuration Name** User-provided configuration object name. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
+| `config` | `str` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 
@@ -34,6 +32,8 @@ _None._
 ```python
 from ideal_postcodes.types import RetrieveConfigResult
 ```
+
+`RetrieveConfigResult` is an alias of `Config`, from the same module.
 
 ## Errors
 

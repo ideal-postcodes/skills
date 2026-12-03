@@ -1,7 +1,5 @@
 # `client.KeyLogs()`
 
-Logs (CSV)
-
 Returns a CSV of the paid lookups made on a key, with the information recorded against each one.
 
 This method requires your Management Key, which can be found on your [accounts page](https://account.ideal-postcodes.co.uk/account).
@@ -53,7 +51,7 @@ func (c *Client) KeyLogs(ctx context.Context, key string, params *KeyLogsParams)
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `params` | `*KeyLogsParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -62,9 +60,9 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `time.Time` | no | Start Timestamp |
-| `end` | `time.Time` | no | End Timestamp |
-| `licensee` | `string` | no | Licensee Key |
+| `start` | `time.Time` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `time.Time` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -83,13 +81,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 	"time"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	now := time.Now()
 	logs, err := client.KeyLogs(context.Background(), "ak_test", &idealpostcodes.KeyLogsParams{
 		Start: now.AddDate(0, 0, -7),

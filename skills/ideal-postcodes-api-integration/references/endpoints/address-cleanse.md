@@ -18,7 +18,7 @@ The response shape is the same for every country: a standardised address in `mat
 
 ## Confidence Score
 
-Each incorrect, missing or misspelled element subtracts from the overall confidence score.
+Each incorrect, missing or misspelt element subtracts from the overall confidence score.
 
 ### Deciding on an Acceptable Confidence Score Threshold
 
@@ -91,15 +91,11 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/cleanse/addresses")
-body = {
-  query: "10 downing street sw1a",
-}
-response = Net::HTTP.post(uri, body.to_json, "Authorization" => 'api_key="ak_test"', "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test")
+result = client.address_cleanse(query: "10 downing street sw1a").result
 ```
 
 **PHP**
@@ -113,6 +109,32 @@ $client = IdealPostcodes::client('ak_test');
 $result = $client->addressCleanse([
     'query' => '10 downing street sw1a',
 ])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test")
+	res, err := client.AddressCleanse(context.Background(), idealpostcodes.AddressCleanseBody{
+		Query: "10 downing street sw1a",
+	}, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result.Variant())
+}
 ```
 
 ## Response Schema (200)

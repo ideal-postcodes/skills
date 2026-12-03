@@ -55,12 +55,11 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/emails")
-uri.query = URI.encode_www_form(api_key: "ak_test", query: "foo@domain.com")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = IdealPostcodes::Client.new(api_key: "ak_test")
+result = client.email_validation(query: "foo@domain.com").result
 ```
 
 **PHP**
@@ -72,6 +71,30 @@ use IdealPostcodes\IdealPostcodes;
 
 $client = IdealPostcodes::client('ak_test');
 $result = $client->emailValidation(['query' => 'foo@domain.com'])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test")
+	res, err := client.EmailValidation(context.Background(), "foo@domain.com", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result.Variant())
+}
 ```
 
 ## Response Schema (200)

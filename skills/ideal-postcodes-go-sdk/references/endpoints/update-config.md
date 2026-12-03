@@ -1,7 +1,5 @@
 # `client.UpdateConfig()`
 
-Update
-
 Replaces a configuration's payload and returns the updated configuration. The name is fixed at creation.
 
 ## Endpoint
@@ -23,8 +21,8 @@ func (c *Client) UpdateConfig(ctx context.Context, key string, config string, bo
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `config` | `string` | yes | Configuration Name |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `config` | `string` | yes | User-provided configuration object name. |
 | `body` | `UpdateConfigBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -56,12 +54,14 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	res, err := client.UpdateConfig(context.Background(), "ak_test", "woocommerce", idealpostcodes.UpdateConfigBody{
 		Payload: new(`{"removeOrganisation":true}`),
 	})

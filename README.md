@@ -23,16 +23,17 @@ Or configure a plugin manually in your Claude Code settings.
 | [`ideal-postcodes-php-sdk`](./skills/ideal-postcodes-php-sdk) | PHP SDK - typed resource methods and read-only models for every API operation: postcode and UPRN lookup, autocomplete, cleanse, email and phone validation, keys and licensees, with a Symfony bundle and a Laravel package (`ideal-postcodes/sdk` on Packagist) |
 | [`ideal-postcodes-go-sdk`](./skills/ideal-postcodes-go-sdk) | Go SDK - typed methods and structs for every API operation on the standard library alone: postcode and UPRN lookup, autocomplete, cleanse, email and phone validation, keys and licensees (`go.ideal-postcodes.co.uk/sdk`) |
 | [`ideal-postcodes-ruby-sdk`](./skills/ideal-postcodes-ruby-sdk) | Ruby SDK - one method per API operation with keyword arguments, response objects with readers and RBS signatures: postcode and UPRN lookup, autocomplete, cleanse, email and phone validation, keys and licensees (`ideal_postcodes` on RubyGems) |
+| [`ideal-postcodes-dotnet-sdk`](./skills/ideal-postcodes-dotnet-sdk) | .NET SDK - typed `…Async` methods and response classes for every API operation: postcode and UPRN lookup, autocomplete, cleanse, email and phone validation, keys and licensees, with `IHttpClientFactory` support (`IdealPostcodes` on NuGet) |
 | [`ideal-postcodes-cli`](./skills/ideal-postcodes-cli) | Drive the API from the terminal — manage keys, cleanse addresses, resolve from partial queries via the `idpc` CLI |
 
 Each skill includes quickstarts, critical gotchas, and reference documentation tailored for agents. For comprehensive API reference, see [docs.ideal-postcodes.co.uk](https://docs.ideal-postcodes.co.uk).
 
 ## Source
 
-These skills are authored in the private [`ideal-postcodes/atlas`](https://github.com/ideal-postcodes/atlas) monorepo under `packages/skills-ideal/` and mirrored to this public repo. To contribute:
+This repo is a read-only mirror. Skills are maintained upstream and published here on each release. To contribute:
 
 1. **Report issues** here on GitHub
-2. **Submit PRs** here; maintainers will cherry-pick into atlas
+2. **Submit PRs** here; maintainers apply accepted changes upstream and they arrive here in the next release
 3. **Reach out** at support@ideal-postcodes.co.uk if you have questions
 
 ## License

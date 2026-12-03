@@ -1,7 +1,5 @@
 # `client.ListConfigs()`
 
-List
-
 Returns every configuration stored against a key, oldest first.
 
 ## Endpoint
@@ -23,7 +21,7 @@ func (c *Client) ListConfigs(ctx context.Context, key string) (*ConfigsResponse,
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -46,12 +44,14 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	res, err := client.ListConfigs(context.Background(), "ak_test")
 	if err != nil {
 		log.Fatal(err)

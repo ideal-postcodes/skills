@@ -1,7 +1,5 @@
 # `client.UpdateLicensee()`
 
-Update
-
 Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
 
 ## Endpoint
@@ -23,8 +21,8 @@ func (c *Client) UpdateLicensee(ctx context.Context, key string, licensee string
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `licensee` | `string` | yes | Licensee Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `string` | yes | Uniquely identifies a licensee. |
 | `body` | `UpdateLicenseeBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -60,13 +58,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
-	res, err := client.UpdateLicensee(context.Background(), "ak_test", "56a11209ebe230380bf104c3", idealpostcodes.UpdateLicenseeBody{
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
+	res, err := client.UpdateLicensee(context.Background(), "ak_test", "YOUR_LICENSEE_ID", idealpostcodes.UpdateLicenseeBody{
 		Name: new("Acme Limited"),
 	})
 	if err != nil {

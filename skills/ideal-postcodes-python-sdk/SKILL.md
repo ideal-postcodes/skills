@@ -1,12 +1,14 @@
 ---
 name: ideal-postcodes-python-sdk
-description: Use when integrating the Ideal Postcodes Python SDK (ideal-postcodes on PyPI). Covers postcode and UPRN lookup, address cleanse, email and phone validation, API keys, licensees and error handling, plus a reference for every API operation.
+description: Use when integrating the Ideal Postcodes Python SDK (ideal-postcodes on PyPI). Covers address autocomplete, postcode and UPRN lookup, address cleanse, email and phone validation, API keys, licensees and error handling, plus a reference for every API operation.
 license: SEE LICENSE IN LICENSE
 metadata:
   author: ideal-postcodes
   homepage: https://ideal-postcodes.co.uk
 references:
   - setup.md
+  - autocomplete.md
+  - filter-and-bias.md
   - postcode-lookup.md
   - uprn-lookup.md
   - address-cleanse.md
@@ -48,6 +50,8 @@ Pass the API key to the client. Key management (except `key_availability`), lice
 ## References
 
 - [Setup](./references/setup.md)
+- [Autocomplete](./references/autocomplete.md)
+- [Filter and bias](./references/filter-and-bias.md)
 - [Postcode lookup](./references/postcode-lookup.md)
 - [UPRN lookup](./references/uprn-lookup.md)
 - [Address cleanse](./references/address-cleanse.md)

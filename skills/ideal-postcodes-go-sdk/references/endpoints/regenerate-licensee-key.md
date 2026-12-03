@@ -1,7 +1,5 @@
 # `client.RegenerateLicenseeKey()`
 
-Regenerate Key
-
 Regenerates a licensee's key and returns the licensee with the new key. The previous key stops working immediately, so update any integration that uses it.
 
 ## Endpoint
@@ -21,8 +19,8 @@ func (c *Client) RegenerateLicenseeKey(ctx context.Context, key string, licensee
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `licensee` | `string` | yes | Licensee Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -45,13 +43,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
-	res, err := client.RegenerateLicenseeKey(context.Background(), "ak_test", "56a11209ebe230380bf104c3")
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
+	res, err := client.RegenerateLicenseeKey(context.Background(), "ak_test", "YOUR_LICENSEE_ID")
 	if err != nil {
 		log.Fatal(err)
 	}

@@ -1,7 +1,5 @@
 # `client.RetrieveLicensee()`
 
-Retrieve
-
 Returns a licensee by its `sl_` key. A cancelled or unknown licensee returns `404`.
 
 ## Endpoint
@@ -23,8 +21,8 @@ func (c *Client) RetrieveLicensee(ctx context.Context, key string, licensee stri
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
-| `key` | `string` | yes | API Key |
-| `licensee` | `string` | yes | Licensee Key |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -47,13 +45,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
 )
 
 func main() {
-	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_test"))
-	res, err := client.RetrieveLicensee(context.Background(), "ak_test", "56a11209ebe230380bf104c3")
+	client := idealpostcodes.NewClient("ak_test",
+		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
+	res, err := client.RetrieveLicensee(context.Background(), "ak_test", "YOUR_LICENSEE_ID")
 	if err != nil {
 		log.Fatal(err)
 	}

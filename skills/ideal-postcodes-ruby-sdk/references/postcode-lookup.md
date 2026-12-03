@@ -25,14 +25,14 @@ An `IdealPostcodes::Client::PostcodeLookup`.
 | --- | --- |
 | `found?` | `true` when the postcode exists |
 | `addresses` | The addresses on this page, as `AddressListItem` objects. `[]` when not found |
-| `suggestions` | Up to five closest matching postcodes when not found, otherwise `[]` |
+| `suggestions` | The closest matching postcodes when not found, otherwise `[]` |
 | `total` | Addresses at the postcode across all pages. `0` when not found |
 
 An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still raise `IdealPostcodes::ApiError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
 
 ## Raw response
 
-`postcodes` returns the full `PostcodeResponse`, with `page`, `limit` and `total`, and raises `ApiError` with code `4040` when the postcode is not found. Use it when you page through a large postcode or want the raw response.
+`postcodes` returns the full `PostcodeResponse`, with `page`, `limit` and `total`, and raises `ApiError` with code `4040` when the postcode is not found. Use it when you want the raw response.
 
 ```ruby title="retrieve.rb"
 response = client.postcodes("BR8 7RE", page: 0)
@@ -42,19 +42,25 @@ puts "#{response.total} addresses, #{response.result.size} on this page"
 
 ## Pagination
 
-A small number of postcodes return more than 100 premises. The API returns 100 addresses per page, so pass `page:` until you have `total` addresses.
+The API returns 100 addresses per page, from page `0`. Only a few large Multiple Residence postcodes need more than one page.
+
+`lookup` takes `page:`, so the loop never raises for an unknown postcode: `addresses` is `[]` and the loop stops.
 
 ```ruby title="pages.rb"
 addresses = []
 page = 0
 
 loop do
-  response = client.postcodes("CV4 7AL", page: page)
-  addresses.concat(response.result)
+  lookup = client.lookup("CV4 7AL", page: page)
+  addresses.concat(lookup.addresses)
   page += 1
-  break if addresses.size >= response.total
+  break if lookup.addresses.empty? || addresses.size >= lookup.total
 end
 ```
+
+Stop once you hold `total` addresses. A page past the end returns no addresses and the same `total`, without an error. The API pages through the first 10,000 addresses only: page `100` and above raise `ApiError` with code `40012`.
+
+Each page that returns addresses costs one lookup. A page past the end costs nothing. CV4 7AL holds about 5,900 addresses, so the loop makes 59 requests and spends 59 lookups. `ak_test` allows 5 lookups a day, so run it with your own key.
 
 ## Field filter
 

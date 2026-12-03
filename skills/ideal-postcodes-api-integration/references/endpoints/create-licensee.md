@@ -88,21 +88,18 @@ with IdealPostcodes("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install ideal_postcodes
+require "ideal_postcodes"
 
-uri = URI("https://api.ideal-postcodes.co.uk/v1/keys/ak_test/licensees?user_token=uk_secret")
-body = {
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.create_licensee(
+  "ak_test",
   name: "Qwerty Widgets Limited",
   address: "12 High Street, Manchester",
   postcode: "BR8 7RE",
   whitelist: [],
-  daily: {
-    limit: 10000,
-  },
-}
-response = Net::HTTP.post(uri, body.to_json, "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+  daily: { limit: 10000 }
+).result
 ```
 
 **PHP**
@@ -120,6 +117,36 @@ $result = $client->createLicensee('ak_test', [
     'whitelist' => [],
     'daily' => ['limit' => 10000],
 ])->result;
+```
+
+**Go**
+
+```go
+// go get go.ideal-postcodes.co.uk/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+func main() {
+	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
+	res, err := client.CreateLicensee(context.Background(), "ak_test", idealpostcodes.CreateLicenseeBody{
+		Name:      new("Qwerty Widgets Limited"),
+		Address:   new("12 High Street, Manchester"),
+		Postcode:  new("BR8 7RE"),
+		Whitelist: new([]string{}),
+		Daily:     map[string]any{"limit": 10000},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

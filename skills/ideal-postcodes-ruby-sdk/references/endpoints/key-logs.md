@@ -1,7 +1,5 @@
 # `client.key_logs`
 
-Logs (CSV)
-
 Returns a CSV of the paid lookups made on a key, with the information recorded against each one.
 
 This method requires your Management Key, which can be found on your [accounts page](https://account.ideal-postcodes.co.uk/account).
@@ -52,7 +50,7 @@ def key_logs(key, start: nil, end: nil, licensee: nil)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `keywords` | `keyword arguments` | no | One per [query parameter](#query-parameters), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -61,9 +59,9 @@ Pass these as keyword arguments.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `Integer` | no | Start Timestamp |
-| `end` | `Integer` | no | End Timestamp |
-| `licensee` | `String` | no | Licensee Key |
+| `start` | `Integer` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `Integer` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `licensee` | `String` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -78,7 +76,7 @@ An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API 
 ```ruby title="key-logs.rb"
 require "ideal_postcodes"
 
-client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
 now = (Time.now.to_f * 1000).to_i
 week = 7 * 24 * 60 * 60 * 1000

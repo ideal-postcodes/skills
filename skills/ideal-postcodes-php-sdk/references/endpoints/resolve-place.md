@@ -1,7 +1,5 @@
 # `$client->resolvePlace()`
 
-Resolve Place
-
 Returns the full place for a place ID taken from a `/places` suggestion.
 
 On top of the fields carried by the suggestion, the response adds coordinates, language and the underlying dataset record.
@@ -33,7 +31,7 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `string\|list<string>` | no | Tags |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
 
 ## Response
 

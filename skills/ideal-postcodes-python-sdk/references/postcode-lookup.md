@@ -18,14 +18,14 @@ Pass `filter` to return only the fields you need, such as `filter="line_1,post_t
 
 ## Unknown postcodes
 
-The call raises `NotFoundError`, API code `4040`, and costs nothing. `error.suggestions` holds up to 5 of the closest real postcodes. With fewer than 3 suggestions, the right one is usually among them.
+The call raises `NotFoundError`, API code `4040`, and costs nothing. `error.suggestions` holds the closest real postcodes. With fewer than 3 suggestions, the right one is usually among them.
 
 ```python title="not_found.py"
 from ideal_postcodes import IdealPostcodes, NotFoundError
 
 with IdealPostcodes("ak_test") as client:
     try:
-        addresses = client.postcodes("BR8 7RX")
+        addresses = client.postcodes("BR8 7RV")
     except NotFoundError as error:
         print("Did you mean", error.suggestions)
 ```
@@ -36,6 +36,26 @@ One lookup for a postcode that returns addresses. Your key needs one of PAF, Mul
 
 ## Pagination
 
-The API returns 100 addresses per page. Pass `page=1` for the next 100. Only a few large Multiple Residence postcodes need it.
+The API returns 100 addresses per page, from page `0`. Only a few large Multiple Residence postcodes need more than one page.
+
+`postcodes` takes `page` and returns that page's addresses as a list, without the total. The Python SDK has no separate lookup method: `postcodes` raises `NotFoundError` for an unknown postcode, so catch it as above.
+
+```python title="pages.py"
+from ideal_postcodes import IdealPostcodes
+
+with IdealPostcodes("ak_test") as client:
+    addresses = []
+    page = 0
+    while True:
+        batch = client.postcodes("CV4 7AL", page=page)
+        addresses.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+```
+
+Stop when a page holds fewer than 100 addresses. A page past the end returns an empty list, without an error. The API pages through the first 10,000 addresses only: page `100` and above raise `APIError` with code `40012`.
+
+Each page that returns addresses costs one lookup. A page past the end costs nothing. CV4 7AL holds about 5,900 addresses, so the loop makes 59 requests and spends 59 lookups. `ak_test` allows 5 lookups a day, so run it with your own key.
 
 Irish, Dutch and Singapore postcodes need `context`. See [`postcodes`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/postcodes).

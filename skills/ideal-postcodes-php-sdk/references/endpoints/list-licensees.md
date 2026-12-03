@@ -1,7 +1,5 @@
 # `$client->listLicensees()`
 
-List
-
 Returns a key's licensees, oldest first, up to 100 per request. The list omits cancelled licensees. The key must be enabled for sublicensing.
 
 ## Endpoint
@@ -22,7 +20,7 @@ public function listLicensees(string $key, array $params = []): LicenseesRespons
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -32,7 +30,7 @@ Pass these as keys of `$params`.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `string` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
-| `limit` | `int` | no | Limit |
+| `limit` | `int` | no | Specifies the maximum number of records to retrieve. |
 | `query` | `string` | no | Filter results by licensee name. Can be shortened to `q=` |
 
 ## Response
@@ -54,7 +52,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require 'vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->listLicensees('ak_test', ['limit' => 10]);
 

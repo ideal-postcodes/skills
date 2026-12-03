@@ -1,7 +1,5 @@
 # `list_licensees`
 
-List
-
 Returns a key's licensees, oldest first, up to 100 per request. The list omits cancelled licensees. The key must be enabled for sublicensing.
 
 ## Endpoint
@@ -24,14 +22,14 @@ Call `list_licensees` on the `IdealPostcodes` client. Path parameters are positi
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `str` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
-| `limit` | `int` | no | **Limit** Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. |
+| `limit` | `int` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
 | `query` | `str` | no | Filter results by licensee name. Can be shortened to `q=` |
 
 ## Response Type
@@ -47,8 +45,10 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="list_licensees.py"
+import os
+
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    licensees = client.list_licensees("ak_test", user_token="uk_example")
+    licensees = client.list_licensees("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
 ```
