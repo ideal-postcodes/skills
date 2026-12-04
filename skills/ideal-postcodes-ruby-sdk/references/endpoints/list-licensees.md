@@ -23,7 +23,7 @@ def list_licensees(key, starting_after: nil, limit: nil, query: nil)
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `starting_after:` | `String` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
 | `limit:` | `Integer` | no | Specifies the maximum number of records to retrieve. |
-| `query:` | `String` | no | Filter results by licensee name. Can be shortened to `q=` |
+| `query:` | `String` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
 ## Query Parameters
 
@@ -33,7 +33,7 @@ Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `String` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
 | `limit` | `Integer` | no | Specifies the maximum number of records to retrieve. |
-| `query` | `String` | no | Filter results by licensee name. Can be shortened to `q=` |
+| `query` | `String` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
 ## Response
 

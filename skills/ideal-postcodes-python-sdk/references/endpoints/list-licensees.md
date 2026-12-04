@@ -30,7 +30,7 @@ Call `list_licensees` on the `IdealPostcodes` client. Path parameters are positi
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `str` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
-| `query` | `str` | no | Filter results by licensee name. Can be shortened to `q=` |
+| `query` | `str` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
 ## Response Type
 

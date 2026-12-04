@@ -119,6 +119,7 @@ See [`mcp.md`](./references/mcp.md) for tool arguments, errors and a raw request
 - **Free find, paid resolve** - autocomplete suggestions cost nothing; resolving a suggestion costs one lookup. Keys that find without ever resolving are rate limited, then suspended
 - **Resolve by `id`** - a suggestion's `id` is what you pass to the resolve endpoint. Its `urls` object can be ignored
 - **Unfound postcode is free** - `/postcodes/{postcode}` returns `404` with code `4040` and a `suggestions` array of up to 5 nearby postcodes. No lookup is charged
+- **Test email and phone** - `test@iddqd.org` on `/emails` and `+447700900000` on `/phone_numbers` (`%2B447700900000` in a URL) always return the same valid result. They cost no lookup and need no email or phone licence, so use them to test an integration
 - **`native` on list endpoints** - do not rely on `native` in `/postcodes` results; it is absent for PAF-family addresses there. Resolve the address if you need the raw record
 - **Error responses** - all errors are JSON with a numeric `code` and human-readable `message`. Check codes before retrying - see [`error-codes.md`](./references/error-codes.md)
 

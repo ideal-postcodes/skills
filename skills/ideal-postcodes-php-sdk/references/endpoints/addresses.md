@@ -12,13 +12,13 @@ A request that returns at least one address costs a lookup. Empty result sets ar
 
 ## Reverse Geocoding
 
-Return the addresses around a point with the `lon=` and `lat=` querystring arguments. The search radius is 100m and the API sorts addresses by distance from the point.
+Return the addresses around a point with the `lon` and `lat` parameters. The search radius is 100m and the API sorts addresses by distance from the point.
 
 ## Filters
 
-Narrow your results by adding filters to your query string that correspond with an address attribute.
+Narrow your results with filter parameters that correspond with an address attribute.
 
-For instance, you can restrict to postcode `SW1A 2AA` by appending `postcode=sw1a2aa`.
+For instance, `postcode=sw1a2aa` restricts results to postcode `SW1A 2AA`.
 
 If a filter term is invalid, e.g. `postcode=SW1A2AAA`, the API returns an empty result set and charges no lookup.
 

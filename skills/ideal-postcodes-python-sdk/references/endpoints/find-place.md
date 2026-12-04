@@ -39,11 +39,11 @@ _None._
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `query` | `str` | yes | Specifies the place to query. Can be shortened to `q=` |
+| `query` | `str` | yes | Specifies the place to query. `q` is accepted as an alias. |
 | `country_iso` | `str` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Filter by multiple countries with a comma separated list. E.g. `GBR,IRL` |
-| `bias_country_iso` | `str` | no | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
+| `bias_country_iso` | `str` | no | Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`. |
 | `bias_lonlat` | `str` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set `bias_ip=true` to enable. |
+| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set to `true` to enable. |
 
 ## Response Type
 

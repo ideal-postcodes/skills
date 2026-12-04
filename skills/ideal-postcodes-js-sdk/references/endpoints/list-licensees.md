@@ -28,7 +28,7 @@ import { listLicensees } from "@ideal-postcodes/sdk";
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `string` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
 | `limit` | `number` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
-| `query` | `string` | no | Filter results by licensee name. Can be shortened to `q=` |
+| `query` | `string` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
 ## Response Type
 

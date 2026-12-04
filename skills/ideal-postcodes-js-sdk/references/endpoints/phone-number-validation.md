@@ -4,7 +4,16 @@ Validates a phone number and returns its country, its national and international
 
 Requires an API Key licensed for phone validation.
 
-Every query decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
+Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
+
+Use a test number to test your integration. Each always returns the same response, costs no lookup and needs no phone validation licence.
+
+| Test number | Response |
+| --- | --- |
+| `+447700900000` | A valid UK mobile number |
+| `+12025550100` | A valid US mobile number |
+
+Any format of a test number is accepted, such as `447700900000`, `00447700900000` or `+1 (202) 555-0100`. In a URL, encode the `+` as `%2B`.
 
 ## Endpoint
 
@@ -50,7 +59,7 @@ export const example = async () => {
   const client = createIdpcClient({ apiKey: "ak_test" });
   const { data } = await phoneNumberValidation({
     client,
-    query: { query: "+442079460000" },
+    query: { query: "+447700900000" },
   });
   return data;
 };

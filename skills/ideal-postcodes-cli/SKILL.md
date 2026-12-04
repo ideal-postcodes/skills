@@ -122,6 +122,7 @@ One bad key gives two codes: `not_found` from the key commands and `auth_failed`
 
 - **`user_token` is separate from `api_key`.** `keys details`, `keys usage`, `keys logs`, `keys update`, and all `configs` writes require both.
 - **`cleanse`, `email`, `phone`, `postcode` and `resolve` cost paid lookups.** An unknown postcode costs nothing. `find` spends no lookup, but keys that autocomplete repeatedly without resolving are rate limited, then suspended: narrow with `--filter` rather than firing many queries.
+- **Test `email` and `phone` for free.** The test values `test@iddqd.org` and `+447700900000` return a fixed result at no cost; use them to check an integration.
 - **To list a postcode, use `idpc postcode`, not `find`.** An unknown postcode exits `0` with `addresses: []` and the closest postcodes in `suggestions`.
 - **`find` suggestions end at the outward code** (`BR8`). Filter with `--filter postcode=...` or `resolve` to pin the full postcode.
 - **`--filter` / `--bias` keys are the API parameter names**, bias keys without `bias_`. An unknown key fails with `invalid_input` and lists the allowed keys in `details.allowed`.
@@ -140,8 +141,8 @@ idpc cleanse "10 downing street, london"
 cat addresses.txt | idpc cleanse --stdin
 
 # Validate an email or phone number
-idpc email "support@example.com"
-idpc phone "+442071128019" --carrier
+idpc email "test@iddqd.org"
+idpc phone "+447700900000" --carrier
 
 # Batch validate emails to a CSV
 cat emails.txt | idpc email --stdin > emails.csv

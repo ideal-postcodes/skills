@@ -1,6 +1,6 @@
 # idpc phone
 
-Validate phone numbers: `GET /phone_numbers`. Requires `api_key`. Each input counts as a paid lookup.
+Validate phone numbers: `GET /phone_numbers`. Requires `api_key`. Each input counts as a paid lookup, except the test number `+447700900000`, which always returns the response below at no cost.
 
 ## Usage
 
@@ -19,7 +19,7 @@ idpc phone --stdin
 
 Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 
-Include the country code (for example `+442071128019`) for reliable parsing.
+Include the country code (for example `+447700900000`) for reliable parsing.
 
 ## Output
 
@@ -27,17 +27,17 @@ Include the country code (for example `+442071128019`) for reliable parsing.
 
 ```json
 {
-  "query": "+442071128019",
+  "query": "+447700900000",
   "response": {
     "result": {
       "valid": true,
-      "national_format": "020 7112 8019",
-      "international_format": "+44 20 7112 8019",
+      "national_format": "07700 900000",
+      "international_format": "+44 7700 900000",
       "iso_country": "GBR",
       "iso_country_2": "GB",
       "country": "United Kingdom",
-      "current_carrier": { "name": null },
-      "original_carrier": { "name": "Invomo Ltd", "network_type": "landline" }
+      "current_carrier": { "network_code": null, "name": null, "country": null, "network_type": null },
+      "original_carrier": { "network_code": null, "name": "Test Network", "country": "GB", "network_type": "mobile" }
     }
   }
 }
@@ -57,7 +57,7 @@ A row that fails its lookup doesn't abort the batch: in CSV its `status` becomes
 
 ```bash
 # Single: is it valid?
-idpc phone "+442071128019" | jq .response.result.valid
+idpc phone "+447700900000" | jq .response.result.valid
 
 # Batch to CSV
 cat numbers.txt | idpc phone --stdin > numbers.csv

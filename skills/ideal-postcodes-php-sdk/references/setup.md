@@ -1,6 +1,6 @@
 # Setup
 
-Install `ideal-postcodes/sdk`, then create a client with your API key. The SDK needs PHP 8.2 or later and a PSR-18 HTTP client.
+Install `ideal-postcodes/sdk`, then create a client with your API key. The SDK needs PHP 8.3 or later and a PSR-18 HTTP client.
 
 ## Install
 ```bash

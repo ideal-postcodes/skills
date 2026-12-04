@@ -27,9 +27,9 @@ The rate limit is 3,000 requests per 5 minutes.
 
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
-| `query` | query | no | string | Specifies the place to query. Can be shortened to `q=` |
+| `query` | query | no | string | Specifies the place to query. `q` is accepted as an alias. |
 | `country_iso` | query | no | string | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
-| `bias_country_iso` | query | no | string | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
+| `bias_country_iso` | query | no | string | Boost addresses in the given country, as a 3 letter ISO 3166-1 code. |
 | `bias_lonlat` | query | no | string | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. |
 | `bias_ip` | query | no | `true` | Biases search based on approximate geolocation of IP address. |
 

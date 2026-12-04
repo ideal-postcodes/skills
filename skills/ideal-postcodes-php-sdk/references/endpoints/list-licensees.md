@@ -31,7 +31,7 @@ Pass these as keys of `$params`.
 | ---- | ---- | -------- | ----------- |
 | `starting_after` | `string` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. |
-| `query` | `string` | no | Filter results by licensee name. Can be shortened to `q=` |
+| `query` | `string` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
 ## Response
 

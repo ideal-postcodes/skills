@@ -6,6 +6,8 @@ Requires an API Key licensed for email validation. A query over 320 characters i
 
 A validated address decrements your lookup balance. An address the API cannot check returns `unknown` and costs no lookup. An address whose domain does not resolve, or publishes no MX records, returns `not_deliverable` and also costs no lookup. Only those two domain failures populate `suggestions`. Every other response returns an empty list.
 
+Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` response, costs no lookup and needs no email validation licence. The query is matched ignoring case and surrounding whitespace.
+
 ## Endpoint
 
 `GET /emails`
@@ -49,5 +51,5 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    email = client.email_validation(query="person@example.com")
+    email = client.email_validation(query="test@iddqd.org")
 ```

@@ -13,7 +13,7 @@ Implementing our Address Autocomplete API involves:
 
 Step 2 decrements your lookup balance.
 
-Step 1 is not a free standalone resource. We rate limit and then suspend integrations that repeatedly make autocomplete requests without a paid Step 2 request.
+Step 1 does not draw on your balance, but it is meant to be followed by Step 2. We rate limit and then suspend integrations that repeatedly fetch suggestions without resolving any.
 
 ## Context
 
@@ -23,9 +23,11 @@ Querying a full postcode within a supported context returns the entire address l
 
 ## Query Filters
 
-Refine results by appending filters to your querystring, e.g. `postcode=sw1a2aa` for postcode `SW1A 2AA`.
+Refine results with filter parameters, e.g. `postcode=sw1a2aa` restricts results to postcode `SW1A 2AA`.
 
 UK filter values ignore case. Postcode and post town filters also ignore spaces, so `postcode=sw1a2aa` and `postcode=SW1A 2AA` are the same filter. Stripping spaces can change the meaning of a partial value: `postcode_outward=TA1 2` is read as `TA12`, a different district. Send whole outward codes, sectors and postcodes.
+
+For UK addresses, filter by town with `post_town` and by postcode with `postcode`, rather than `city` and `postal_code`.
 
 To apply multiple filter terms, use a comma-separated list, e.g. `postcode_outward=e1,e2,e3` combines result sets for E1, E2 and E3. Unless otherwise specified, all filters support multiple terms.
 
@@ -91,7 +93,7 @@ _None._
 | `context` | `str` | no | Limits search results, typically within a country. |
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
 | `bias_lonlat` | `str` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set `bias_ip=true` to enable. |
+| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set to `true` to enable. |
 | `box` | `str` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored. Only one geospatial box can be provided. |
 | `postcode_outward` | `str` | no | Restrict result set to addresses with a matching outward code. The outward code is the first half of a postcode. E.g. the outward code for `SW1A 2AA` is `SW1A`. |
 | `postcode` | `str` | no | Restrict result set to matching postcodes only. Can be combined with query to perform a postcode and building number or name search. |
@@ -109,10 +111,10 @@ _None._
 | `bias_post_town` | `str` | no | Biases results to matching town, city or other locality name. |
 | `bias_thoroughfare` | `str` | no | Bias by street or thoroughfare name. |
 | `bias_country` | `str` | no | Possible values are England, Scotland, Wales, Northern Ireland, Jersey, Guernsey and Isle of Man. |
-| `postal_code` | `str` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. For UK addresses use `postcode`. |
+| `postal_code` | `str` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. |
 | `postal_code_2` | `str` | no | Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco. |
 | `postal_code_3` | `str` | no | Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code. |
-| `city` | `str` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. For UK addresses use `post_town`. |
+| `city` | `str` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. |
 | `state` | `str` | no | Restrict results to addresses in the named state, province or region, e.g. `California`. Case and spaces are ignored. |
 | `state_code` | `str` | no | Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored. |
 | `bias_postal_code` | `str` | no | Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower. |

@@ -6,7 +6,7 @@
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    phone = client.phone_number_validation(query="+442071128019")
+    phone = client.phone_number_validation(query="+447700900000")
     if phone.valid:
         print(phone.international_format, phone.country)
         if carrier := phone.original_carrier:
@@ -21,8 +21,8 @@ A valid number returns `valid=True` with:
 
 | Field | Example |
 | --- | --- |
-| `national_format` | `020 7112 8019` |
-| `international_format` | `+44 20 7112 8019` |
+| `national_format` | `07700 900000` |
+| `international_format` | `+44 7700 900000` |
 | `iso_country` / `iso_country_2` | `GBR` / `GB` |
 | `country` | `United Kingdom` |
 | `original_carrier` | The network the number was first assigned to, with `network_type` such as `mobile` or `landline` |
@@ -38,5 +38,7 @@ Pass `current_carrier="true"` to fill `current_carrier` as well. A number can mo
 ## Cost
 
 One lookup per request, including numbers that are invalid or fail to parse.
+
+Use `+447700900000` to test your integration. It always returns the same result, a valid UK mobile number on `Test Network`, costs no lookup and needs no phone validation licence.
 
 See [`phone_number_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/phone-number-validation) for the parameters.

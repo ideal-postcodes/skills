@@ -2,7 +2,7 @@
 
 Returns the complete address for an autocomplete suggestion, identified by its address ID.
 
-This is the step of the autocomplete flow that costs a lookup. Fetching suggestions is free.
+This is the step of the autocomplete flow that costs a lookup. Fetching suggestions does not draw on your balance.
 
 The API returns resolved addresses, including addresses outside the UK, in a UK format (up to 3 address lines) using UK nomenclature such as postcode and county.
 
