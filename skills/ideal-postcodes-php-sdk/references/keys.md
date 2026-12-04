@@ -44,7 +44,7 @@ $client->updateKeyDetails('ak_test', [
 ]);
 ```
 
-The body uses the API's own field names. `null` inside a nested setting becomes JSON `null`, so `['daily_limit' => ['limit' => null]]` removes the daily limit, `['allowed_urls' => []]` removes the URL restriction and `['notifications' => ['enabled' => false]]` stops notification emails. See [`updateDetails`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/update-key-details) for every field.
+The body uses the API's own field names. `null` inside a nested setting becomes JSON `null`, so `['daily_limit' => ['limit' => null]]` removes the daily limit, `['allowed_urls' => []]` removes the URL restriction and `['notifications' => ['enabled' => false]]` stops notification emails. See [`updateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/update-key-details) for every field.
 
 ## Usage export
 `keyUsage()` returns totals and a daily breakdown. `keyLogs()` returns each billable lookup as a CSV string. Both take `start` and `end` as UNIX timestamps in milliseconds.
@@ -64,3 +64,7 @@ file_put_contents('lookups.csv', $client->keyLogs('ak_test', $range));
 ```
 
 Pass `licensee` in the same array to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/php/licensees) usage.
+
+## Saved configs
+
+A config is a named JSON string stored against your key, such as the settings for an e-commerce plugin. `listConfigs()`, `createConfig()`, `updateConfig()` and `deleteConfig()` need the Management Key. `retrieveConfig()` needs no credentials, so an integration can read its own config at runtime. See [`createConfig()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/create-config) for the body.

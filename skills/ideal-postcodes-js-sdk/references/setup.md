@@ -58,6 +58,29 @@ A client used only for key operations needs no `apiKey`:
 const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
 ```
 
+## Web apps
+
+Create one client per server process, at module scope, and share it across requests. The client holds only its options and makes each request with `fetch`, so concurrent requests can share it safely.
+
+This Next.js route handler returns an empty list for an unknown postcode and a `502` for any other API error. `lookupPostcode` resolves an unknown postcode with no addresses rather than throwing.
+
+```ts title="app/api/addresses/route.ts"
+import { ApiError, createIdpcClient, lookupPostcode } from "@ideal-postcodes/sdk";
+
+const client = createIdpcClient({ apiKey: process.env.IDEAL_POSTCODES_API_KEY });
+
+export async function GET(request: Request) {
+  const postcode = new URL(request.url).searchParams.get("postcode") ?? "";
+  try {
+    const { addresses } = await lookupPostcode({ client, postcode });
+    return Response.json(addresses);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return Response.json({ error: "Upstream lookup failed" }, { status: 502 });
+  }
+}
+```
+
 ## Dependencies
 
 The root package has no runtime dependencies. Install `@tanstack/react-query` or `@tanstack/preact-query` only when using the matching [adapter](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/react#tanstack-query).

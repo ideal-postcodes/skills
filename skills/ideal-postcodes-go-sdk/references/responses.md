@@ -101,7 +101,7 @@ func main() {
 A few fields arrive as a string from one dataset and a number from another, such as `Longitude`, `Latitude` and `UDPRN` on some types. These are `idealpostcodes.Scalar`. `String()` returns the value as text, `Float64()` and `Int64()` parse it, and `IsNull()` reports a missing value.
 
 ## New API values
-Your integration keeps working. Fields with a fixed set of values, such as `PremiseMatch` on a cleanse result, are plain strings, and their doc comments list the values known when the SDK was built. A value added later arrives unchanged, so compare against the values you handle and fall through for the rest.
+A new value does not break your integration. Fields with a fixed set of values, such as `PremiseMatch` on a cleanse result, are plain strings, and their doc comments list the values known when the SDK was built. A value added later arrives unchanged, so compare against the values you handle and fall through for the rest.
 
 Decoding never fails on shape. A field the API adds is ignored but kept in `RawJSON()`. A field of the wrong type, or a missing one, is left at its zero value. Errors come from HTTP and the network only. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
 

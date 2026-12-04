@@ -72,10 +72,14 @@ $client = IdealPostcodes::factory()
 ```
 
 ## Credentials
-The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. Public operations such as `keyAvailability()` send no credentials.
+The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. `keyAvailability()` and `retrieveConfig()` send no credentials.
 
 To bill a single request to a licensee, pass its key as the `api_key` query parameter. It takes the place of the header for that request.
 
 ```php title="licensee.php"
 $response = $client->postcodes('BR8 7RE', ['api_key' => 'sl_licensee_key']);
 ```
+
+## User-Agent
+
+Every request carries `User-Agent: ideal-postcodes-php-sdk/<version> php/<PHP version>`, such as `ideal-postcodes-php-sdk/0.1.3 php/8.4.1`. The header holds no credentials or address data.

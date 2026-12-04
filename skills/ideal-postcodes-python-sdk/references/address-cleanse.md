@@ -23,7 +23,7 @@ If your records keep the postcode or post town in their own fields, pass them as
 
 ## Confidence threshold
 
-It depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
+The right threshold depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
 
 The result also scores each element separately, in `organisation_match`, `premise_match`, `thoroughfare_match`, `locality_match`, `post_town_match` and `postcode_match`. The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
 

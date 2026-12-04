@@ -22,7 +22,7 @@ def update_config(key, config, payload: nil)
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `config` | `String` | yes | User-provided configuration object name. |
-| `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
+| `payload:` | `String` | no | A serialised payload of up to `65536` characters |
 
 ## Query Parameters
 
@@ -30,7 +30,7 @@ _None._
 
 ## Request Body
 
-Pass these as keyword arguments too; the SDK sends them as the JSON body.
+Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

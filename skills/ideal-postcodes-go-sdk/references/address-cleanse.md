@@ -96,7 +96,7 @@ func main() {
 `OrganisationName`, `DepartmentName` and the `Native` record are unchanged. If removing the names would leave no address lines, they are kept.
 
 ## Confidence score
-It depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `Confidence` and set your threshold where the matches start to go wrong.
+The right threshold depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `Confidence` and set your threshold where the matches start to go wrong.
 
 The result also scores each element separately, in `OrganisationMatch`, `PremiseMatch`, `ThoroughfareMatch`, `LocalityMatch`, `PostTownMatch` and `PostcodeMatch`. The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
 

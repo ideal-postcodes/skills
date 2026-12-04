@@ -31,7 +31,7 @@ try {
 }
 ```
 
-The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup()` handles the `4040` case for you and returns the suggestions instead of throwing. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/postcode-lookup).
+The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup()` handles the `4040` case for you and returns the suggestions instead of throwing. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/postcode-lookup).
 
 ## Other exceptions
 | Exception | When |
@@ -53,6 +53,10 @@ try {
     error_log($e->getMessage());
 }
 ```
+
+## Retries
+
+The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Retry an `ApiException` with status `429` or `5xx`, and a `TransporterException`, with a bounded number of attempts.
 
 ## Timeouts and connection failures
 Both throw `TransporterException`. The cause is the HTTP client's own exception in `getPrevious()`. With Guzzle, a timeout and a refused connection both arrive as `GuzzleHttp\Exception\ConnectException`, with the detail in its message.

@@ -32,7 +32,15 @@ def update_key_details(
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
-| `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
+| `name:` | `String` | no | A name for the key |
+| `daily_limit:` | `Hash` | no |  |
+| `monthly_limit:` | `Hash` | no |  |
+| `individual_limit:` | `Hash` | no |  |
+| `allowed_urls:` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. Up to 10 allowed. |
+| `redact_days:` | `Integer` | no | Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage |
+| `notifications:` | `Hash` | no |  |
+| `ip_forwarding:` | `Boolean` | no | Accept IP addresses forwarded in the `IDPC-Source-IP` header |
+| `datasets:` | `Hash` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
 
 ## Query Parameters
 
@@ -40,7 +48,7 @@ _None._
 
 ## Request Body
 
-Pass these as keyword arguments too; the SDK sends them as the JSON body.
+Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

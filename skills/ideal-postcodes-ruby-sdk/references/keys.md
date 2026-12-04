@@ -28,7 +28,7 @@ require "ideal_postcodes"
 client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 details = client.key_details("ak_test").result
 
-puts "#{details.lookups_remaining} lookups left, daily limit #{details.daily_limit.limit || 'none'}"
+puts "#{details.lookups_remaining} lookups left, daily limit #{details.daily_limit&.limit || 'none'}"
 ```
 
 ## Update limits
@@ -63,3 +63,7 @@ File.write("lookups.csv", client.key_logs("ak_test", start: week_ago, end: now))
 ```
 
 `end:` works as a keyword argument even though `end` is a Ruby keyword. Pass `licensee:` as well to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/licensees) usage.
+
+## Saved configs
+
+A config is a named JSON string stored against your key, such as the settings for an e-commerce plugin. `list_configs`, `create_config`, `update_config` and `delete_config` need the Management Key. `retrieve_config` needs no credentials, so an integration can read its own config at runtime. See [`create_config`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/create-config) for the keywords.

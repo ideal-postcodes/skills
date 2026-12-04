@@ -60,4 +60,4 @@ Suggestions are free. Each `resolve_address` costs one lookup. The API rate limi
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError`. A failed connection raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors). See [`resolve`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/resolve-address) for the parameters.
+An HTTP error raises `IdealPostcodes::ApiError`. A failed connection raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors). See [`resolve_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/resolve-address) for the parameters.

@@ -62,7 +62,7 @@ client = IdealPostcodes::Client.new(api_key: "ak_test", timeout: 5)
 
 ## Custom transport
 
-Yes. Pass any object with a `call(request)` method as `transport:`. It receives an `IdealPostcodes::Request` (`http_method`, `url`, `headers`, `body`) and returns an `IdealPostcodes::Response` (`status`, `headers`, `body`). The client builds the request, including credentials, and reads the response, so a transport only moves bytes.
+Pass any object with a `call(request)` method as `transport:`. It receives an `IdealPostcodes::Request` (`http_method`, `url`, `headers`, `body`) and returns an `IdealPostcodes::Response` (`status`, `headers`, `body`). The client builds the request, including credentials, and reads the response, so a transport only moves bytes.
 
 ```ruby title="faraday.rb"
 require "faraday"
@@ -83,6 +83,10 @@ A transport is also the simplest way to stub the API in your own tests.
 
 ## Credentials
 
-The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. Public operations such as `key_availability` send no credentials.
+The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. `key_availability` and `retrieve_config` send no credentials.
 
 To bill requests to a [licensee](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/licensees), create a client with the licensee's `sl_` key as `api_key:`.
+
+## User-Agent
+
+Every request carries `User-Agent: ideal-postcodes-ruby-sdk/<version> ruby/<Ruby version>`, such as `ideal-postcodes-ruby-sdk/3.0.2 ruby/3.4.1`. The header holds no credentials or address data.

@@ -30,7 +30,7 @@ rescue IdealPostcodes::ApiError => e
 end
 ```
 
-The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup` handles the `4040` case for you and returns the suggestions instead of raising. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/postcode-lookup).
+The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup` handles the `4040` case for you and returns the suggestions instead of raising. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/postcode-lookup).
 
 ## Other errors
 

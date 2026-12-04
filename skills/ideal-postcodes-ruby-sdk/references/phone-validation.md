@@ -39,4 +39,4 @@ Add `current_carrier: true` alongside `query:` to fill `current_carrier` as well
 
 One lookup per request, including numbers that are invalid or fail to parse.
 
-See [`validate`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/phone-number-validation) for the keywords and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.
+See [`phone_number_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/phone-number-validation) for the keywords and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.

@@ -21,7 +21,7 @@ Check the class and the score. A match is a `GbrCleanseMatch` with a `confidence
 
 ## Separate postcode
 
-Yes. If your records keep the postcode or post town in their own fields, pass them as `postcode:` and `post_town:` alongside `query:` rather than joining them into it. The SDK sends those in the request body and `tags:`, `context:` and `remove_organisation:` in the query string.
+If your records keep the postcode or post town in their own fields, pass them as `postcode:` and `post_town:` alongside `query:` rather than joining them into it. The SDK sends those in the request body and `tags:`, `context:` and `remove_organisation:` in the query string.
 
 ## Addresses outside the UK
 
@@ -51,7 +51,7 @@ result = client.address_cleanse(query: "10 Downing Street, London, SW1A 2AA",
 
 ## Confidence threshold
 
-It depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
+The right threshold depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
 
 The result also scores each element separately, in `organisation_match`, `premise_match`, `thoroughfare_match`, `locality_match`, `post_town_match` and `postcode_match`. The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
 
@@ -59,4 +59,4 @@ The result also scores each element separately, in `organisation_match`, `premis
 
 One lookup for a match. A no-match costs nothing.
 
-See [`cleanse`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/address-cleanse) for every keyword.
+See [`address_cleanse`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/address-cleanse) for every keyword.

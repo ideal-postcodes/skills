@@ -49,21 +49,27 @@ def address_cleanse(
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `keywords` | `keyword arguments` | yes | One per [query parameter](#query-parameters) and [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
+| `query:` | `String` | yes | Freeform address input to cleanse |
+| `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
+| `remove_organisation:` | `Boolean, String` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `context:` | `String` | no | Identify the country of the address to cleanse. Defaults to UK (GBR) |
+| `postcode:` | `String` | no | Optionally specify the postal code for the address. |
+| `post_town:` | `String` | no | Optionally specify the city or town of the address. |
+| `county:` | `String` | no | Optionally specify the county of the address. |
 
 ## Query Parameters
 
-Pass these as keyword arguments.
+Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
-| `remove_organisation` | `String` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `remove_organisation` | `Boolean, String` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | `String` | no | Identify the country of the address to cleanse. Defaults to UK (GBR) |
 
 ## Request Body
 
-Pass these as keyword arguments too; the SDK sends them as the JSON body.
+Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

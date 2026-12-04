@@ -33,7 +33,7 @@ For `unknown`, every flag is `None`.
 
 ## Suggested corrections
 
-Sometimes. When the domain does not resolve or publishes no MX records, `suggestions` can hold corrected email addresses. The API does not validate them, so check a suggestion before you use it. Every other result returns an empty list.
+When the domain does not resolve or publishes no MX records, `suggestions` can hold corrected email addresses. The API does not validate them, so check a suggestion before you use it. Every other result returns an empty list.
 
 ## Cost
 

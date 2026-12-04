@@ -30,7 +30,11 @@ def update_licensee(
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `String` | yes | Uniquely identifies a licensee. |
-| `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
+| `name:` | `String` | no | Licensee individual or organisation name |
+| `address:` | `String` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
+| `postcode:` | `String` | no | Licensee's postcode |
+| `whitelist:` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. |
+| `daily:` | `Hash` | no |  |
 
 ## Query Parameters
 
@@ -38,7 +42,7 @@ _None._
 
 ## Request Body
 
-Pass these as keyword arguments too; the SDK sends them as the JSON body.
+Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

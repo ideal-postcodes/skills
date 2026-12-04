@@ -37,7 +37,7 @@ An `Email` carries four more flags, each `true` or `false`:
 An `UnknownEmail` has the same properties typed `null`, so an `instanceof Email` check narrows them to `bool`.
 
 ## Corrections
-Sometimes. When the domain does not resolve or publishes no MX records, `suggestions` can hold corrected email addresses. The API does not validate them, so check a suggestion before you use it. Every other result returns an empty list.
+When the domain does not resolve or publishes no MX records, `suggestions` can hold corrected email addresses. The API does not validate them, so check a suggestion before you use it. Every other result returns an empty list.
 
 ## Cost
 One lookup for a checked address. An `unknown` result costs nothing, and neither does a domain that does not resolve or has no MX records. The API rejects an address over 320 characters with an `ApiException`.

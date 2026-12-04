@@ -11,14 +11,11 @@ import os
 
 from ideal_postcodes import IdealPostcodes
 
-client = IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"])
-try:
+with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
     addresses = client.postcodes("BR8 7RE")
-finally:
-    client.close()
 ```
 
-The client keeps a pool of HTTP connections open. Close it when your process finishes, or use it as a context manager with `with`.
+The client keeps a pool of HTTP connections open. Use it as a context manager, or call `close()` when your process finishes.
 
 ## Client options
 
@@ -40,6 +37,39 @@ A Management Key controls your account. Load it from a secret store and never sh
 ## Async code
 
 The client is synchronous. From an async application, run calls in a worker thread with `asyncio.to_thread`.
+
+## Web apps
+
+Create one client when the app starts, share it across requests and close it on shutdown. One client is safe to share across threads: it keeps no state between requests, and its `httpx.Client` connection pool is thread-safe.
+
+This FastAPI app returns an empty list for an unknown postcode and a `502` for any other API error. FastAPI runs a plain `def` route in a worker thread, so the shared client serves requests in parallel.
+
+```python title="app.py"
+import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from ideal_postcodes import APIError, IdealPostcodes, NotFoundError
+
+client = IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"])
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+    client.close()
+
+app = FastAPI(lifespan=lifespan)
+
+@app.get("/addresses")
+def addresses(postcode: str):
+    try:
+        return client.postcodes(postcode)
+    except NotFoundError:
+        return []
+    except APIError:
+        raise HTTPException(status_code=502, detail="Upstream lookup failed")
+```
 
 ## User-Agent
 

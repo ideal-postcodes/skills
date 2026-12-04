@@ -33,11 +33,15 @@ def find_place(query: nil, country_iso: nil, bias_country_iso: nil, bias_lonlat:
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `keywords` | `keyword arguments` | no | One per [query parameter](#query-parameters), named as the API names them. A keyword left out or `nil` is not sent. |
+| `query:` | `String` | no | Specifies the place to query. Can be shortened to `q=` |
+| `country_iso:` | `String, Array<String>` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
+| `bias_country_iso:` | `String, Array<String>` | no | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
+| `bias_lonlat:` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
+| `bias_ip:` | `Boolean, String` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Query Parameters
 
-Pass these as keyword arguments.
+Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -45,7 +49,7 @@ Pass these as keyword arguments.
 | `country_iso` | `String, Array<String>` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
 | `bias_country_iso` | `String, Array<String>` | no | Bias by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma separated list. E.g. `GBR,IRL` |
 | `bias_lonlat` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `String` | no | Biases search based on approximate geolocation of IP address. |
+| `bias_ip` | `Boolean, String` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Response
 

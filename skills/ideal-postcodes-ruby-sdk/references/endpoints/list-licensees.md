@@ -21,11 +21,13 @@ def list_licensees(key, starting_after: nil, limit: nil, query: nil)
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
-| `keywords` | `keyword arguments` | no | One per [query parameter](#query-parameters), named as the API names them. A keyword left out or `nil` is not sent. |
+| `starting_after:` | `String` | no | ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page. |
+| `limit:` | `Integer` | no | Specifies the maximum number of records to retrieve. |
+| `query:` | `String` | no | Filter results by licensee name. Can be shortened to `q=` |
 
 ## Query Parameters
 
-Pass these as keyword arguments.
+Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

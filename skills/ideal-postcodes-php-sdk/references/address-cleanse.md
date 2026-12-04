@@ -20,7 +20,7 @@ if ($result instanceof GbrCleanseMatch && $result->confidence > 0) {
 Check the class and the score. A match is a `GbrCleanseMatch` with a `confidence` above 0 and the matched `Address` in `match`. A no-match is a `GbrCleanseNoMatch`, with every score at 0, `match` empty and every match level at `NO_MATCH`.
 
 ## Separate postcode
-Yes. If your records keep the postcode or post town in their own fields, add them to the body as `postcode` and `post_town` alongside `query` rather than joining them into it. The second argument takes the query parameters: `tags`, `context` and `remove_organisation`.
+If your records keep the postcode or post town in their own fields, add them to the body as `postcode` and `post_town` alongside `query` rather than joining them into it. The second argument takes the query parameters: `tags`, `context` and `remove_organisation`.
 
 ## Addresses outside the UK
 Pass `context` in the second argument with the country's ISO 3166-1 alpha-3 code. Cleanse defaults to the UK. The address datasets your key is licensed for decide which countries it can cleanse.
@@ -49,7 +49,7 @@ $result = $client->addressCleanse(
 `organisationName`, `departmentName` and the `native` record are unchanged. If removing the names would leave no address lines, they are kept.
 
 ## Confidence score
-It depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
+The right threshold depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
 
 The result also scores each element separately, in `organisationMatch`, `premiseMatch`, `thoroughfareMatch`, `localityMatch`, `postTownMatch` and `postcodeMatch`. The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
 

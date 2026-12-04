@@ -22,11 +22,12 @@ def email_validation(query:, tags: nil)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `keywords` | `keyword arguments` | yes | One per [query parameter](#query-parameters), named as the API names them. A keyword left out or `nil` is not sent. |
+| `query:` | `String` | yes | Specifies the email address to validate |
+| `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 
 ## Query Parameters
 
-Pass these as keyword arguments.
+Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

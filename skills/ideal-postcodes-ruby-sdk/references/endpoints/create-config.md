@@ -21,7 +21,8 @@ def create_config(key, name:, payload:)
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
-| `keywords` | `keyword arguments` | yes | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
+| `name:` | `String` | yes | A unique name to identify the configuration payload |
+| `payload:` | `String` | yes | A serialised payload of up to `65536` characters |
 
 ## Query Parameters
 
@@ -29,7 +30,7 @@ _None._
 
 ## Request Body
 
-Pass these as keyword arguments too; the SDK sends them as the JSON body.
+Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

@@ -60,7 +60,7 @@ end
 
 ## New values
 
-Your integration keeps working. The SDK never checks values against the spec, so a fixed set such as `premise_match` on a cleanse result can gain a value without breaking anything: compare against the values you handle and fall through for the rest. The RBS signatures list the known values in a comment.
+The SDK never checks values against the spec, so a fixed set such as `premise_match` on a cleanse result can gain a value without breaking anything: compare against the values you handle and fall through for the rest. The RBS signatures list the known values in a comment.
 
 ## Native records
 

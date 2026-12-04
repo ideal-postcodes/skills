@@ -2,7 +2,7 @@
 
 An HTTP error rejects with `ApiError`, a subclass of `Error`. A network failure or an aborted request rejects with the runtime's native error.
 
-## ApiError properties
+## `ApiError` properties
 
 `ApiError` carries the HTTP status, the API error code and the parsed body.
 

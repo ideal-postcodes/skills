@@ -47,7 +47,7 @@ func main() {
 }
 ```
 
-The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it.
+The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it.
 
 ## Other errors
 | Error | When |
@@ -83,4 +83,5 @@ func main() {
 }
 ```
 
-The SDK does not retry. A request that fails on the network may still have reached the API, so retry a billable lookup only where a repeat charge is acceptable.
+## Retries
+The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Retry an `*APIError` with status `429` or `5xx`, and a network error, with a bounded number of attempts.
