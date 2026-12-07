@@ -3,7 +3,7 @@
 > Add Address Validation to your address forms in moments with our Address Finder JavaScript package. Simple and quick setup. Guides and live technical support available.
 
 <img
-  src="https://img.ideal-postcodes.co.uk/address-finder.gif"
+  src="https://assets.ideal-postcodes.co.uk/docs/address-finder/demo.gif"
   alt="Ideal Postcodes Address Finder Demo"
 />
 

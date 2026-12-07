@@ -1,6 +1,6 @@
 # Postcode Lookup
 
-<img src="https://img.ideal-postcodes.co.uk/postcode-lookup.gif" alt="Ideal Postcodes Postcode Lookup" />
+<img src="https://assets.ideal-postcodes.co.uk/docs/postcode-lookup/demo.gif" alt="Ideal Postcodes Postcode Lookup" />
 
 ## Features
 
