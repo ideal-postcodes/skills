@@ -22,6 +22,9 @@ metadata:
     - name: IDPC_USER_TOKEN
       required: false
       description: Required for private key endpoints (details, usage, logs, configs)
+    - name: IDPC_CONFIG_DIR
+      required: false
+      description: Directory holding credentials.json, ahead of XDG_CONFIG_HOME and the default
 references:
   - auth.md
   - keys.md
@@ -68,7 +71,7 @@ Two credentials: `api_key` (required) and `user_token` (required for `/keys/*` r
 |---|---|
 | 1 (highest) | `--api-key <k>` / `--user-token <t>` |
 | 2 | `IDPC_API_KEY` / `IDPC_USER_TOKEN` env var |
-| 3 (lowest) | `~/.config/ideal-postcodes/credentials.json` (written by `idpc auth login`) |
+| 3 (lowest) | `credentials.json` in `$IDPC_CONFIG_DIR`, else `~/.config/ideal-postcodes/` (written by `idpc auth login`) |
 
 Missing api_key → error code `missing_api_key`. Missing user_token on a command that needs it → `missing_user_token`.
 
@@ -87,7 +90,7 @@ Missing api_key → error code `missing_api_key`. Missing user_token on a comman
 | Group | Subcommands |
 |---|---|
 | `idpc auth` | `login`, `logout`, `whoami` |
-| `idpc keys` | `get`, `details`, `update`, `usage`, `logs`, `configs {list,get,create,update,delete}` |
+| `idpc keys` | `get`, `context`, `details`, `datasets {update}`, `update`, `usage`, `logs`, `configs {list,get,create,update,delete}` |
 | `idpc cleanse` | Cleanse one address, a file, or stdin |
 | `idpc email` | Validate one email, a file, or stdin |
 | `idpc phone` | Validate one phone number, a file, or stdin |

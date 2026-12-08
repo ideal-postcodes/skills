@@ -31,10 +31,10 @@ Enable or disable datasets: `PUT /keys/{key}/details`. **Requires user_token.** 
 | `-e, --enable <dataset>` | Dataset to enable. Repeatable. |
 | `-d, --disable <dataset>` | Dataset to disable. Repeatable. |
 
-At least one `--enable` or `--disable` is required. A dataset passed to both is rejected with `code: invalid_input`.
+At least one `--enable` or `--disable` is required. A dataset passed to both is rejected with `code: invalid_input`. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400.
 
 ```bash
-idpc keys datasets update -e paf -e abp -d mr
+idpc keys datasets update -e pafa -e abp -d pafw
 ```
 
 ## `idpc keys update [key]`

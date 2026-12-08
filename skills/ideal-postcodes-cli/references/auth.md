@@ -1,6 +1,13 @@
 # idpc auth
 
-Manage stored credentials at `~/.config/ideal-postcodes/credentials.json` (or `%APPDATA%\ideal-postcodes\credentials.json` on Windows, or `$XDG_CONFIG_HOME/ideal-postcodes/...` if set). The file is written with mode `0600`.
+Manage stored credentials in `credentials.json`, written with mode `0600`. The directory is the first of:
+
+1. `$IDPC_CONFIG_DIR`, used as is
+2. `$XDG_CONFIG_HOME/ideal-postcodes`
+3. `%APPDATA%\ideal-postcodes` on Windows
+4. `~/.config/ideal-postcodes`
+
+Set `IDPC_CONFIG_DIR` to keep credentials per project or out of your home directory, for example in CI or a sandbox. `idpc doctor` reports the path in use as `config.path`.
 
 ## `idpc auth login`
 

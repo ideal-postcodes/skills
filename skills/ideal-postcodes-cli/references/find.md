@@ -97,11 +97,60 @@ See the [autocomplete API reference](https://docs.ideal-postcodes.co.uk/docs/api
 
 `GET /autocomplete/addresses/{id}/gbr`. Costs a lookup.
 
-Returns the resolved address as `result`, in UK format for addresses in any country. On a TTY, prints the address lines.
+Returns the resolved address as `result`, in UK format for addresses in any country. On a TTY, prints the address lines. Trimmed output:
+
+```json
+{
+  "result": {
+    "id": "paf_2670849",
+    "dataset": "paf",
+    "line_1": "9 Malyons Road",
+    "line_2": "Hextable",
+    "line_3": "",
+    "post_town": "Swanley",
+    "postcode": "BR8 7RE",
+    "county": "Kent",
+    "uprn": "50002012147",
+    "udprn": 2670849,
+    "umprn": "",
+    "country": "England",
+    "country_iso": "GBR"
+  }
+}
+```
+
+```bash
+idpc resolve paf_2670849 | jq -r '.result | [.line_1, .post_town, .postcode, .uprn, .udprn] | @tsv'
+```
+
+Outside the UK the same fields carry the local address. `postcode` and `post_town` hold the postal code and town, and `line_2` often holds them too, as the French post formats them. The UK identifiers and fields are empty strings: `uprn`, `udprn`, `umprn`, `postcode_inward`, `postcode_outward`, `postcode_type`, `eastings`, `northings`, `district` and `ward`. The country's own record is under `result.native`, documented on each dataset page; for France it includes `numero`, `nom_voie`, `code_postal`, `code_insee` and `nom_commune`.
+
+```json
+{
+  "result": {
+    "id": "ban_06088_5495_00010",
+    "dataset": "ban",
+    "line_1": "10 rue de Rivoli",
+    "line_2": "06000 Nice",
+    "post_town": "Nice",
+    "postcode": "06000",
+    "county": "Alpes-Maritimes",
+    "uprn": "",
+    "udprn": "",
+    "country": "France",
+    "country_iso": "FRA",
+    "native": { "numero": 10, "nom_voie": "Rue de Rivoli", "code_postal": "06000", "code_insee": "06088", "nom_commune": "Nice" }
+  }
+}
+```
 
 ## Agent pattern
 
-Check the top suggestion before you resolve it. When there is no exact match, `suggestions[0]` can be a different premise whose number starts with yours, such as unit 2905 for house 290. Compare the house number, or narrow with `--filter`, so you don't spend a lookup on the wrong address.
+`find` ranks suggestions; it does not return every address that matches. Three rules follow from that.
+
+- Check the top suggestion before you resolve it. When there is no exact match, `suggestions[0]` can be a different premise whose number starts with yours, such as unit 2905 for house 290. Compare the house number, or narrow with `--filter`, so you don't spend a lookup on the wrong address.
+- Input with no town or postcode, such as `10 high street`, matches across the whole country, so the top suggestions can be anywhere. Narrow with `--filter post_town=...` or `--filter postcode_area=...`, or get the locality from the user, before you resolve.
+- To list every address on a street, don't page through `find`. Resolve one address on the street for its postcode, then list that postcode with [`idpc postcode`](https://docs.ideal-postcodes.co.uk/docs/cli/postcode). A long street can span several postcodes, so check the list holds the house numbers you expect.
 
 ```bash
 # Narrow to a postcode, then resolve the top hit
