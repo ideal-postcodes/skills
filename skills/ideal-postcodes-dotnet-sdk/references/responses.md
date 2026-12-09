@@ -54,7 +54,7 @@ Console.WriteLine(key.Context.AsString());
 Your integration keeps working when the API adds something.
 
 - **Fields with a fixed set of values**, such as `PremiseMatch` on a cleanse result, are `string`, with the known values in the XML docs. A value added after your SDK version arrives as it was sent, so compare against the values you handle and fall through for the rest.
-- **New fields** land in `AdditionalProperties` on the object that holds them, as `JsonElement`s, and are written back if you serialize the object.
+- **New fields** land in `AdditionalProperties` on the object that holds them, as `JsonElement`s, and are written back if you serialise the object.
 - **A new form of a result**, such as a native record for a new dataset, arrives as an `Unknown…` class that keeps the raw JSON in `Value`.
 
 A field the API sends with a different shape from the one this SDK version expects does not fail the response either. A number sent as a string, or a string sent as a number, is converted. Any other wrong value, such as a fraction where a whole number belongs, reads as `null`, or `0` or `false` for a property that cannot be null, and a list the API leaves out, sends as `null` or sends as something else comes back empty. Only a body that is not JSON at all throws `UnserializableResponseException`, with the raw `Body`. See [errors](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/errors).
@@ -79,4 +79,4 @@ switch (address.Native)
 The [data sources](https://docs.ideal-postcodes.co.uk/docs/data) pages document every dataset's fields.
 
 ## JSON
-Every response class serializes back to the API's JSON with `System.Text.Json`, field names and unknown fields included. `KeyLogsAsync()` is the one operation that returns text: a CSV string.
+Every response class serialises back to the API's JSON with `System.Text.Json`, field names and unknown fields included. `KeyLogsAsync()` is the one operation that returns text: a CSV string.

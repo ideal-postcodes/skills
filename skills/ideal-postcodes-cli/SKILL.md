@@ -91,7 +91,7 @@ Missing api_key → error code `missing_api_key`. Missing user_token on a comman
 |---|---|
 | `idpc auth` | `login`, `logout`, `whoami` |
 | `idpc keys` | `get`, `context`, `details`, `datasets {update}`, `update`, `usage`, `logs`, `configs {list,get,create,update,delete}` |
-| `idpc cleanse` | Cleanse one address, a file, or stdin |
+| `idpc cleanse` | Cleanse one address, a file, stdin, or a CSV column (`--column`) |
 | `idpc email` | Validate one email, a file, or stdin |
 | `idpc phone` | Validate one phone number, a file, or stdin |
 | `idpc postcode` | List every address at a postcode (see `postcode.md`) |

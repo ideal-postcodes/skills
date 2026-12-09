@@ -16,7 +16,7 @@ Readers use the API's field names verbatim: `line_1`, `post_town`, `udprn`. A fe
 
 ## Missing and unknown fields
 
-A field the API leaves out reads as `nil`, so a filtered request or an optional field never raises. A field the API adds after your SDK version has no reader yet, but `[]` and `to_h` return it, so you can read it before you upgrade.
+A field the API leaves out reads as `nil` and a list as `[]`, so a filtered request or an optional field never raises. A value of an unexpected shape comes back as decoded rather than raising: a string where a record is expected stays a string. A field the API adds after your SDK version has no reader yet, but `[]` and `to_h` return it, so you can read it before you upgrade.
 
 ## Raw hash
 

@@ -6,7 +6,7 @@ Postcode Lookup uses a small default set of messages to communicate specific eve
 
 `placeholder`
 
-Sets the default placeholder label on input field.
+Sets the default placeholder label on the input field.
 
 ## Button Label
 
@@ -51,7 +51,7 @@ Postcode Lookup exposes some accessibility settings.
 - Search input aria label `inputAriaLabel`
 - Address select aria label `selectAriaLabel`
 
-The following WAI-ARIA components of Postcode Lookups have WAI-ARIA attributes enabled.
+The following WAI-ARIA components of Postcode Lookup have WAI-ARIA attributes enabled.
 
 - Message box `role` is set to `alert` to immediately notify the user
 - Postcode Lookup container has `aria-live` enabled to alert users to updates in the address dropdown

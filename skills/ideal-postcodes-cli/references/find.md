@@ -35,12 +35,12 @@ Keys are the API parameter names. An unknown or repeated key fails with `invalid
 | `dataset` | `dataset=paf,mr` (comma separated) |
 | `box` | `box=-0.2,51.5,0.1,51.4` (top-left lon, lat, bottom-right lon, lat) |
 | `postal_code` | Full non-UK postal code, for a US address the ZIP+4 (`941051234`) |
-| `postal_code_2` | Postal code prefix, for a US address the three digit ZIP prefix (`941`) |
-| `postal_code_3` | Short postal code, for a US address the five digit ZIP (`94105`) |
+| `postal_code_2` | Postal code prefix, for a US address the three-digit ZIP prefix (`941`) |
+| `postal_code_3` | Short postal code, for a US address the five-digit ZIP (`94105`) |
 | `city`, `state`, `state_code` | Non-UK locality, e.g. `city=San Francisco`, `state_code=CA` |
 | `is_pobox`, `is_business` | `true` or `false` |
 
-A comma separated value matches any of its terms, for example `postcode_outward=BR8,DA1`. Different filters combine with AND. The API takes up to 8 filter terms and 5 bias terms.
+A comma-separated value matches any of its terms, for example `postcode_outward=BR8,DA1`. Different filters combine with AND. The API takes up to 8 filter terms and 5 bias terms.
 
 ### Bias keys
 

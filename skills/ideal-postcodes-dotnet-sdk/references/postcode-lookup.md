@@ -60,7 +60,7 @@ while (addresses.Count < response.Total);
 ```
 
 ## Field selection
-Set `Filter` to a comma separated list of the API's field names. Fields left out of the response come back as empty strings or `null` on the address object.
+Set `Filter` to a comma-separated list of the API's field names. Fields left out of the response come back as empty strings or `null` on the address object.
 
 ```csharp title="Filter.cs"
 var lookup = await client.LookupAsync("BR8 7RE", new PostcodesParams { Filter = "line_1,line_2,post_town,postcode" });

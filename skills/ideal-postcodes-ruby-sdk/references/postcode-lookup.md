@@ -64,7 +64,7 @@ Each page that returns addresses costs one lookup. A page past the end costs not
 
 ## Field filter
 
-Pass `filter:` with the fields you need, as a comma separated string or an array. Fields left out of the response read as `nil`.
+Pass `filter:` with the fields you need, as a comma-separated string or an array. Fields left out of the response read as `nil`.
 
 ```ruby title="filter.rb"
 lookup = client.lookup("BR8 7RE", filter: %w[line_1 line_2 post_town postcode])

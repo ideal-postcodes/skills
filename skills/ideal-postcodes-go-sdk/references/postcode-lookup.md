@@ -53,7 +53,7 @@ Each address is an `AddressListItem`. The fields most forms need:
 | `PostTown` | `string` | Royal Mail post town, a routing instruction rather than the nearest town |
 | `Postcode` | `string` | Formatted postcode, e.g. `BR8 7RE` |
 | `UPRN` | `string` | Unique Property Reference Number. A string, since 12 digits need 64 bits. Empty when unavailable |
-| `UDPRN` | `Scalar` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. Read it with `String()` or `Int64()`, see [strings or numbers](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses#strings-or-numbers) |
+| `UDPRN` | `Scalar` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. Read it with `String()` or `Int64()`; see [strings or numbers](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses#strings-or-numbers) |
 
 The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
 

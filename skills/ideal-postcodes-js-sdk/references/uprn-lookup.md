@@ -18,7 +18,7 @@ const [address] = data.result.hits;
 console.log(address?.line_1, address?.post_town, address?.postcode);
 ```
 
-The `uprn` filter takes one UPRN per request. It does not accept a comma separated list.
+The `uprn` filter takes one UPRN per request. It does not accept a comma-separated list.
 
 ## Result
 

@@ -43,7 +43,7 @@ The `queryOptions` object allows customising the search query. In this example, 
 
 ## Dynamically Updating Bias
 
-The example below includes an event listener, which allows users to dynamically change the bias. When the value of the input field changes, `setQueryOptions` function is used to apply the new bias.
+The example below includes an event listener, which allows users to dynamically change the bias. When the value of the input field changes, the `setQueryOptions` function is used to apply the new bias.
 
 #### Live Demo (Dynamic Postcode)
 

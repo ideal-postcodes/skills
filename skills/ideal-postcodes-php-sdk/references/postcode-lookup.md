@@ -58,7 +58,7 @@ Stop once you hold `total` addresses. A page past the end returns no addresses a
 Each page that returns addresses costs one lookup. A page past the end costs nothing. CV4 7AL holds about 5,900 addresses, so the loop makes 59 requests and spends 59 lookups. `ak_test` allows 5 lookups a day, so run it with your own key.
 
 ## Field selection
-Pass `filter` with the fields you need, as a comma separated string or a list. Fields left out of the response are `null` on the address object.
+Pass `filter` with the fields you need, as a comma-separated string or a list. Fields left out of the response are `null` on the address object.
 
 ```php title="filter.php"
 $lookup = $client->lookup('BR8 7RE', ['filter' => ['line_1', 'line_2', 'post_town', 'postcode']]);

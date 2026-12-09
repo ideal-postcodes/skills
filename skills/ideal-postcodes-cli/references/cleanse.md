@@ -8,6 +8,7 @@ Clean messy address strings with `POST /cleanse/addresses`. Requires `api_key`. 
 idpc cleanse [options] [query]
 idpc cleanse --file input.txt
 idpc cleanse --stdin
+idpc cleanse --file orders.csv --column address
 ```
 
 | Flag | Description |
@@ -15,6 +16,7 @@ idpc cleanse --stdin
 | `-f, --file <path>` | Read one address per line |
 | `--stdin` | Read one address per line from stdin |
 | `-o, --out <path>` | Write CSV to a file (batch mode only) |
+| `--column <name>` | Read `--file` or `--stdin` as CSV with a header row, taking each address from this column |
 | `--context <iso3>` | ISO-3 country hint (GBR, USA, …) |
 
 Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
@@ -74,7 +76,7 @@ Match indicators:
 | `MISSING` | The input lacks this element and the matched address has it. An element the API does not recognise also reports `MISSING`: an unknown postcode such as `BR8 9ZZ` does |
 | `NA` | The matched address does not use this element |
 
-**Multiple inputs** (file or stdin) emit CSV by default; pass `--json` for the `{ count, results: [{ query, response }] }` shape. Rows keep the order of the input, so join results back to other columns by position. CSV columns:
+**Multiple inputs** (file or stdin) emit CSV by default; pass `--json` for the `{ count, results: [{ query, response }] }` shape. Rows keep the order of the input. With `--column`, each CSV row starts with the input's other columns, in their order, and each JSON result carries them as `input`, so no join is needed. A blank address cell returns `Error: Empty query` and spends no lookup. CSV columns:
 
 ```
 query,status,full_address,confidence,fit,line_1,line_2,line_3,post_town,postcode,postcode_match,premise_match,thoroughfare_match,locality_match,post_town_match,organisation_match,latitude,longitude,uprn,udprn,id,language,country_iso,country_iso_2,organisation_name,department_name,po_box,premise,building_name,building_number,sub_building_name,county
@@ -114,6 +116,9 @@ idpc cleanse "9 malyons rd, swanley br8 7re" | jq .response.result.match
 
 # Batch to CSV
 cat messy.txt | idpc cleanse --stdin > clean.csv
+
+# CSV in, CSV out: order_id and other columns come first in each row
+idpc cleanse --file orders.csv --column address --out clean.csv
 
 # Batch to JSON, keep confident matches
 cat messy.txt | idpc cleanse --stdin --json \
