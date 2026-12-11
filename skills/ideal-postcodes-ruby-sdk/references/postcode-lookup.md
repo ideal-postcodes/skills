@@ -28,6 +28,18 @@ An `IdealPostcodes::Client::PostcodeLookup`.
 | `suggestions` | The closest matching postcodes when not found, otherwise `[]` |
 | `total` | Addresses at the postcode across all pages. `0` when not found |
 
+Each address is an `AddressListItem`. The readers most forms need:
+
+| Reader | Type | Notes |
+| --- | --- | --- |
+| `line_1`, `line_2`, `line_3` | `String` | Address lines, empty strings when unused |
+| `post_town` | `String` | Royal Mail post town, a routing instruction rather than the nearest town |
+| `postcode` | `String` | Formatted postcode, e.g. `BR8 7RE` |
+| `uprn` | `String` | Unique Property Reference Number. Up to 12 digits, so store it as text or a 64-bit integer. Empty when unavailable |
+| `udprn` | `Integer \| String` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK |
+
+The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
+
 An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still raise `IdealPostcodes::ApiError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
 
 ## Raw response

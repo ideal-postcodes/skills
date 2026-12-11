@@ -2,7 +2,7 @@
 
 The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#management-key), passed to `IdealPostcodes::Client.new` as `management_key:`.
 
-## Key availability
+## Key status
 
 Call `key_availability`. It needs only the API key and costs nothing, so it suits a health check.
 
@@ -18,7 +18,7 @@ key.contexts.each { |country| puts country.iso_3 }
 
 `available` is `false` when the key has no lookups left, has hit a daily limit or is called from a URL it does not allow. `contexts` lists the countries the key can search.
 
-## Lookup balance
+## Remaining lookups
 
 `key_details` returns `lookups_remaining`, the daily, monthly and per-IP limits, allowed URLs, notification settings and datasets.
 
@@ -31,7 +31,7 @@ details = client.key_details("ak_test").result
 puts "#{details.lookups_remaining} lookups left, daily limit #{details.daily_limit&.limit || 'none'}"
 ```
 
-## Update limits
+## Limits
 
 Call `update_key_details` with only the settings to change. The rest stay as they are.
 

@@ -20,17 +20,17 @@ See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-availabi
 import { keyAvailability } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```ts
 import type { KeyAvailabilityResponse } from "@ideal-postcodes/sdk";

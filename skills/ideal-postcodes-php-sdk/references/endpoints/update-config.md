@@ -22,13 +22,13 @@ public function updateConfig(string $key, string $config, array $body): ConfigRe
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$config` | `string` | yes | User-provided configuration object name. |
-| `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
+| `$body` | `array` | yes | The JSON request body. Keys under [Request body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Pass these as keys of `$body`.
 

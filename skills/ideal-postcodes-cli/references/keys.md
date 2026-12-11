@@ -58,7 +58,7 @@ Lookup counts over a date range: `GET /keys/{key}/usage`. **Requires user_token.
 | `--start <date>` | Start date (YYYY-MM-DD or ISO) |
 | `--end <date>` | End date |
 | `--tags <csv>` | Comma-separated tag filter |
-| `--licensee <id>` | Filter by licensee id |
+| `--licensee <key>` | Filter by licensee key (`sl_...`) |
 
 ## `idpc keys logs [key]`
 
@@ -68,7 +68,7 @@ Paid lookup logs: `GET /keys/{key}/lookups`. Emits **raw CSV to stdout**. **Requ
 |---|---|
 | `--start <date>` | Start date |
 | `--end <date>` | End date |
-| `--licensee <id>` | Filter by licensee id |
+| `--licensee <key>` | Filter by licensee key (`sl_...`) |
 
 This command is CSV-only and does not support `--json` / `-q`; passing either errors with `invalid_input`. Redirect to a file or pipe into CSV tooling:
 

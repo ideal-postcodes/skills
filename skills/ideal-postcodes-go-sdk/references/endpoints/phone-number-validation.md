@@ -35,19 +35,34 @@ func (c *Client) PhoneNumberValidation(ctx context.Context, query string, params
 | `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `params` | `*PhoneNumberValidationParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
-| `current_carrier` | `string` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
+| `current_carrier` | `bool` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
 | `tags` | `string` | no | A comma separated list of tags to query over. |
 
 ## Response
 
 `*idealpostcodes.PhoneNumberResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses).
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `valid` | One of `true`, `false`. |
+| `national_format` | Phone number formatted to local standard. |
+| `international_format` | Phone number formatted to international standard. |
+| `iso_country` | Country code in 3 letter ISO format. |
+| `iso_country_2` | Country code in 2 letter ISO format. |
+| `country` | Full country name. |
+| `current_carrier` | Representation of current phone carrier information like network code, name, country, network type. |
+| `original_carrier` | Representation of original phone carrier information like network code, name, country, network type. |
 
 ## Errors
 

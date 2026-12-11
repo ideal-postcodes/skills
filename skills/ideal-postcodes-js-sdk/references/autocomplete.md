@@ -26,7 +26,25 @@ autocomplete.cancel();
 
 ## Find suggestions
 
-Call `find` with the partial address as `query`. It waits for typing to pause, then resolves to an array of hits. An empty array means nothing matched.
+Call `find` with the partial address as `query`. It waits for typing to pause, then resolves to an array of hits. An empty array means nothing matched. A UK hit looks like this:
+
+```json
+{
+  "id": "paf_2670849",
+  "suggestion": "9 Malyons Road, Hextable, Swanley, BR8",
+  "udprn": 2670849,
+  "urls": { "udprn": "/v1/udprn/2670849" }
+}
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `string` | What `resolve` and [`resolveAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/resolve-address) take |
+| `suggestion` | `string` | Text to show the user. Do not parse it: the format may change |
+| `udprn` | `number` | Royal Mail Unique Delivery Point Reference Number. UK hits only |
+| `urls` | `object` | API paths for the full address. Empty outside the UK |
+
+Hits outside the UK carry `id`, `suggestion` and an empty `urls`, with no `udprn`. Check `"udprn" in hit` before reading it.
 
 `find` also takes any other [`findAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/find-address) parameter in the same object, such as `limit`, `context` or a filter. See [filter and bias](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/filter-and-bias) to restrict or rank suggestions by postcode, post town or location.
 
@@ -57,13 +75,61 @@ country = "IRL";
 await autocomplete.find({ query: "1 Main Street, Dublin", context: country });
 ```
 
-Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the caller's IP address, or an empty string when none does. In the browser the caller is the user. On a server it is the server, so a server hosted in the US gets `USA` whoever the user is. Pass the country explicitly in server code.
+Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description`, `emoji` and `rgeo`. `rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `context` is the licensed country that best matches the caller's IP address, or an empty string when none does. In the browser the caller is the user. On a server it is the server, so a server hosted in the US gets `USA` whoever the user is. Pass the country explicitly in server code.
 
 ## Resolve a suggestion
 
 Pass the hit to `resolve`. It requests the full address from [`resolveAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/resolve-address) at once, without a debounce.
 
-`resolve` returns the flat `Address` model. Use `native` for dataset-specific fields and narrow the union before accessing them. See the [API reference](https://openapi.ideal-postcodes.co.uk) for field definitions.
+`resolve` returns the flat `Address` model, with `line_1`, `line_2`, `line_3`, `post_town` and `postcode`. Its identifiers are `uprn`, a `string` of up to 12 digits, and `udprn`, a `number`, or `""` outside the UK. Use `native` for dataset-specific fields and narrow the union before accessing them. See the [API reference](https://openapi.ideal-postcodes.co.uk) for field definitions.
+
+## Server-side typeahead
+
+To keep your key off the page, have the browser call two routes on your server: one that suggests addresses on each pause in typing, and one that resolves the chosen suggestion. Debounce in the browser.
+
+Call `findAddress` and `resolveAddress` directly on the server. Do not share one `createAutocomplete` helper across requests: a newer `find` supersedes the pending one, so one user's keystroke would cancel another user's search. Create the client at module scope, so each server process makes it once and every request shares it.
+
+These Next.js route handlers return `502` for an API error and `404` for an unknown address. The suggest route is free. The resolve route costs one lookup per call, so call it only when the user picks a suggestion.
+
+```ts title="app/api/suggest/route.ts"
+import { ApiError, createIdpcClient, findAddress } from "@ideal-postcodes/sdk";
+
+const client = createIdpcClient({ apiKey: process.env.IDEAL_POSTCODES_API_KEY });
+
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const query = params.get("q")?.trim();
+  if (!query) return Response.json([]);
+  try {
+    const { data } = await findAddress({
+      client,
+      query: { query, context: params.get("country") ?? "GBR" },
+      signal: request.signal,
+    });
+    return Response.json(data.result.hits);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return Response.json({ error: "Suggestions failed" }, { status: 502 });
+  }
+}
+```
+
+```ts title="app/api/addresses/[id]/route.ts"
+import { ApiError, createIdpcClient, resolveAddress } from "@ideal-postcodes/sdk";
+
+const client = createIdpcClient({ apiKey: process.env.IDEAL_POSTCODES_API_KEY });
+
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  try {
+    const { data } = await resolveAddress({ client, path: { address: id } });
+    return Response.json(data.result);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return Response.json({ error: error.message }, { status: error.status === 404 ? 404 : 502 });
+  }
+}
+```
 
 ## Cost
 

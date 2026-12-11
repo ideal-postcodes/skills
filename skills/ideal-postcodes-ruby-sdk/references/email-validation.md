@@ -17,7 +17,7 @@ end
 
 Your key needs email validation enabled.
 
-## Results
+## Result
 
 `result` is one of three values:
 

@@ -32,9 +32,9 @@ A valid number returns a `PhoneNumber` with:
 An invalid number returns an `InvalidPhoneNumber` with `valid` `false` and every other property `null`. It is not an error, so check the class before reading the formats.
 
 ## Current network
-Add `'current_carrier' => 'true'` alongside `query` to fill `currentCarrier` as well. A number can move to another network, so `originalCarrier` alone can be out of date. Without the flag, `currentCarrier` is still a `Carrier`, with every property `null`. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup#request-timeout).
+Add `'current_carrier' => 'true'` alongside `query` to fill `currentCarrier` as well. Pass the string `'true'`, not PHP `true`. A number can move to another network, so `originalCarrier` alone can be out of date. Without the flag, `currentCarrier` is still a `Carrier`, with every property `null`. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup#request-timeout).
 
 ## Cost
 One lookup per request, including numbers that are invalid or fail to parse.
 
-See [`validate`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/phone-number-validation) for the parameters and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.
+See [`phoneNumberValidation()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/phone-number-validation) for the parameters and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.

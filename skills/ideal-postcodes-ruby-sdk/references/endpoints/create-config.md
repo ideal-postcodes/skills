@@ -18,24 +18,13 @@ def create_config(key, name:, payload:)
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `name:` | `String` | yes | A unique name to identify the configuration payload |
 | `payload:` | `String` | yes | A serialised payload of up to `65536` characters |
-
-## Query Parameters
-
-_None._
-
-## Request Body
-
-Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `name` | `String` | yes | A unique name to identify the configuration payload |
-| `payload` | `String` | yes | A serialised payload of up to `65536` characters |
 
 ## Response
 

@@ -5,7 +5,7 @@ A licensee is a client of yours that uses Ideal Postcodes data under your key. S
 Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/setup#management-key).
 
 ## Add a licensee
-Call `CreateLicenseeAsync()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `Key`, and its `Id` for the other methods.
+Call `CreateLicenseeAsync()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `Key`. The other methods identify the licensee by that key.
 
 ```csharp title="Create.cs"
 using IdealPostcodes;
@@ -48,13 +48,13 @@ do
 ```
 
 ## Change or cancel
-Pass the key and the licensee's `Id`:
+Pass your key and the licensee's `sl_` key:
 
-- `UpdateLicenseeAsync()` changes the `Name`, `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit
+- `UpdateLicenseeAsync()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name is fixed at creation: the API ignores a new one
 - `RegenerateLicenseeKeyAsync()` issues a new `sl_` key. The old one stops working at once
 - `DeleteLicenseeAsync()` cancels the licensee. Its key stops working. Contact us to reverse it
 
-`RetrieveLicenseeAsync()` returns one licensee by `Id`.
+`RetrieveLicenseeAsync()` returns one licensee by its `sl_` key.
 
 ## Billing
 Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by setting `Licensee` on the parameters of `KeyUsageAsync()` or `KeyLogsAsync()`. See [API keys](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/keys).

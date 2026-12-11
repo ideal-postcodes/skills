@@ -47,6 +47,8 @@ def address_cleanse(
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query:` | `String` | yes | Freeform address input to cleanse |
@@ -57,30 +59,27 @@ def address_cleanse(
 | `post_town:` | `String` | no | Optionally specify the city or town of the address. |
 | `county:` | `String` | no | Optionally specify the county of the address. |
 
-## Query Parameters
-
-Pass these as keyword arguments. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
-| `remove_organisation` | `Boolean, String` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
-| `context` | `String` | no | Identify the country of the address to cleanse. Defaults to UK (GBR) |
-
-## Request Body
-
-Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `query` | `String` | yes | Freeform address input to cleanse |
-| `postcode` | `String` | no | Optionally specify the postal code for the address. |
-| `post_town` | `String` | no | Optionally specify the city or town of the address. |
-| `county` | `String` | no | Optionally specify the county of the address. |
-
 ## Response
 
 `IdealPostcodes::Responses::CleanseResponse`. Read fields with readers named as the API names them, such as `response.result`, or with `response["result"]`. `to_h` returns the decoded body.
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Originally submitted query. |
+| `match` | Nearest matching address. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `organisation_match` | Match indicator for the organisation. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `premise_match` | Match indicator for the premise. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `postcode_match` | Match indicator for the postcode. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `thoroughfare_match` | Match indicator for the street. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `locality_match` | Match indicator for the locality. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `post_town_match` | Match indicator for the post_town. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
 
 ## Errors
 

@@ -51,9 +51,9 @@ public function keyLogs(string $key, array $params = []): string
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
-| `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | no | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 

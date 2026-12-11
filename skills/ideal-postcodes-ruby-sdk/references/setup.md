@@ -1,6 +1,6 @@
 # Setup
 
-Install `ideal_postcodes`, then create a client with your API key. The SDK needs Ruby 3.3 or later and nothing else.
+Install `ideal_postcodes`, then create a client with your API key. The SDK needs Ruby 3.3 or later and nothing else. It is tested on Ruby 3.3, 3.4 and 4.0.
 
 ## Install
 
@@ -28,7 +28,7 @@ A client holds no connection, so one instance can serve a whole application, acr
 
 ## Management Key
 
-Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Pass it as `management_key:`. It grants control of your account, so keep it on your server and out of version control.
+Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. Pass it as `management_key:`. It grants control of your account, so keep it on your server and out of version control.
 
 ```ruby title="management.rb"
 client = IdealPostcodes::Client.new(
@@ -64,8 +64,15 @@ client = IdealPostcodes::Client.new(api_key: "ak_test", timeout: 5)
 
 Pass any object with a `call(request)` method as `transport:`. It receives an `IdealPostcodes::Request` (`http_method`, `url`, `headers`, `body`) and returns an `IdealPostcodes::Response` (`status`, `headers`, `body`). The client builds the request, including credentials, and reads the response, so a transport only moves bytes.
 
+This transport uses Faraday, which the SDK does not depend on. Add it to your bundle first:
+
+```bash
+bundle add faraday
+```
+
 ```ruby title="faraday.rb"
 require "faraday"
+require "ideal_postcodes"
 
 faraday = Faraday.new
 transport = lambda do |request|
@@ -80,6 +87,28 @@ client = IdealPostcodes::Client.new(api_key: "ak_test", transport: transport)
 ```
 
 A transport is also the simplest way to stub the API in your own tests.
+
+## Web apps
+
+Create one client when the app boots and share it across requests. It holds no connection, so every thread can use it.
+
+This Sinatra app returns an empty list for an unknown postcode and a `502` for any other API error. In Rails, put the client in an initializer and the route in a controller action. For suggestions as the user types, see [server-side typeahead](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/autocomplete#server-side-typeahead).
+
+```ruby title="app.rb"
+require "json"
+require "sinatra"
+require "ideal_postcodes"
+
+CLIENT = IdealPostcodes::Client.new(api_key: ENV.fetch("IDEAL_POSTCODES_API_KEY"))
+
+get "/addresses" do
+  content_type :json
+  JSON.generate(CLIENT.postcodes(params["postcode"].to_s).result.map(&:to_h))
+rescue IdealPostcodes::ApiError => e
+  halt 502, JSON.generate(error: "Upstream lookup failed") unless e.status == 404
+  JSON.generate([])
+end
+```
 
 ## Credentials
 

@@ -22,7 +22,7 @@ public function keyDetails(string $key): ApiKeyDetailsResponse
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

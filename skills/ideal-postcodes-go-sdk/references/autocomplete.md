@@ -40,11 +40,22 @@ func main() {
 ## Find suggestions
 Call `FindAddress()` with the partial address as `Query`. The response holds `Result.Hits`, one per suggestion. An empty list means nothing matched.
 
-A hit is one of two types. `AsUkAddressSuggestion()` returns a UK suggestion, with a `UDPRN`. `AsAddressSuggestion()` returns a suggestion outside the UK. Each has an `ID` to resolve and a `Suggestion` to show, and the accessor for the other type returns nil.
+A hit is one of two types. `AsUkAddressSuggestion()` returns a UK suggestion. `AsAddressSuggestion()` returns a suggestion outside the UK. The accessor for the other type returns nil. In the API's JSON a UK hit reads:
 
-`FindAddressParams` takes every other [`FindAddress()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/find-address) parameter: `Limit`, `Context` to search another country, and the filters and biases. See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for each one.
+```json
+{
+  "id": "paf_2670849",
+  "suggestion": "9 Malyons Road, Hextable, Swanley, BR8",
+  "udprn": 2670849,
+  "urls": { "udprn": "/v1/udprn/2670849" }
+}
+```
 
-The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `FindAddress()`, so your key never leaves the server.
+`ID` (`string`) is what `ResolveAddress()` takes. `Suggestion` (`string`) is the text to show. `UDPRN` (`int`) is Royal Mail's Unique Delivery Point Reference Number, on UK hits only. A suggestion outside the UK has `ID`, `Suggestion` and an empty `URLs`.
+
+`FindAddressParams` takes every other [`FindAddress()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/find-address) parameter: `Limit`, `Context` to search another country, and the filters and biases in [filter and bias](https://docs.ideal-postcodes.co.uk/docs/sdks/go/filter-and-bias). See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for each one.
+
+The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `FindAddress()`, so your key never leaves the server. [Server-side typeahead](#server-side-typeahead) shows the routes.
 
 ## Switch country
 `KeyAvailability()` lists the countries a key can search. It needs no credentials and costs nothing.
@@ -82,10 +93,10 @@ func main() {
 }
 ```
 
-Each entry in `Contexts` has `ISO3` (the `Context` code), `ISO2`, `Description` and `Emoji`. `Context` is the licensed country that best matches the IP address the request came from, or empty when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
+Each entry in `Contexts` has `ISO3` (the `Context` code), `ISO2`, `Description`, `Emoji` and `Rgeo`. `Rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `Context` is the licensed country that best matches the IP address the request came from, or empty when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
 
 ## Resolve a suggestion
-Pass the hit's `ID` to `ResolveAddress()`. The result is an `Address` with `Line1`, `Line2`, `Line3`, `PostTown`, `Postcode`, `UPRN` and the other standard fields. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses) for how to read it.
+Pass the hit's `ID` to `ResolveAddress()`. The result is an `Address` with `Line1`, `Line2`, `Line3`, `PostTown`, `Postcode` and the other standard fields. Its identifiers are `UPRN`, a `string` of up to 12 digits, and `UDPRN`, a `Scalar` holding a number, or `""` outside the UK. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses) for how to read it.
 
 `Native` holds the raw record from the address's source dataset, when the API returns one. It is nil otherwise, so check it before reading dataset-specific fields.
 
@@ -111,6 +122,77 @@ func main() {
 			fmt.Println(paf.DeliveryPointSuffix)
 		}
 	}
+}
+```
+
+## Server-side typeahead
+
+Have the browser call two routes on your server: one that suggests addresses on each pause in typing, and one that resolves the chosen suggestion. Debounce in the browser. Share one client across handlers: it is safe for concurrent use.
+
+This `net/http` server returns `502` for an API error and `404` for an unknown address. Passing `r.Context()` stops a call when the browser drops the request. `/suggest` is free. `/addresses/{id}` costs one lookup per call, so call it only when the user picks a suggestion.
+
+```go title="main.go"
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+var client = idealpostcodes.NewClient(os.Getenv("IDEAL_POSTCODES_API_KEY"))
+
+func main() {
+	http.HandleFunc("GET /suggest", suggest)
+	http.HandleFunc("GET /addresses/{id}", resolve)
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+
+func suggest(w http.ResponseWriter, r *http.Request) {
+	query := strings.TrimSpace(r.URL.Query().Get("q"))
+	if query == "" {
+		writeJSON(w, http.StatusOK, []any{})
+		return
+	}
+	country := r.URL.Query().Get("country")
+	if country == "" {
+		country = "GBR"
+	}
+	res, err := client.FindAddress(r.Context(), &idealpostcodes.FindAddressParams{Query: query, Context: country})
+	if err != nil {
+		writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, res.Result.Hits)
+}
+
+func resolve(w http.ResponseWriter, r *http.Request) {
+	res, err := client.ResolveAddress(r.Context(), r.PathValue("id"), nil)
+	if err != nil {
+		writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, res.Result)
+}
+
+func writeError(w http.ResponseWriter, err error) {
+	var apiErr *idealpostcodes.APIError
+	if errors.As(err, &apiErr) && apiErr.StatusCode == http.StatusNotFound {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": apiErr.Message})
+		return
+	}
+	writeJSON(w, http.StatusBadGateway, map[string]string{"error": "Upstream lookup failed"})
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
 }
 ```
 

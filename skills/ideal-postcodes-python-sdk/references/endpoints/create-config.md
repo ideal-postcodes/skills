@@ -18,24 +18,24 @@ from ideal_postcodes import IdealPostcodes
 
 Call `create_config` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `name` | `str` | yes | A unique name to identify the configuration payload |
 | `payload` | `str` | yes | A serialised payload of up to `65536` characters |
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import CreateConfigResult
@@ -58,7 +58,7 @@ from ideal_postcodes import IdealPostcodes
 with IdealPostcodes("ak_test") as client:
     config = client.create_config(
         "ak_test",
-        user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"],
+        user_token=os.environ["IDPC_MANAGEMENT_KEY"],
         name="checkout",
         payload=json.dumps({"enabled": True}),
     )

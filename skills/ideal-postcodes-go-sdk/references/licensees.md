@@ -5,7 +5,7 @@ A licensee is a client of yours that uses Ideal Postcodes data under your key. S
 Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/go/setup#management-key).
 
 ## Add a licensee
-Call `CreateLicensee()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `Key`, and its `ID` for the other methods.
+Call `CreateLicensee()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `Key`. The other methods identify the licensee by that key.
 
 ```go title="create.go"
 package main
@@ -74,13 +74,13 @@ func main() {
 ```
 
 ## Change or cancel
-Pass the key and the licensee's `ID`:
+Pass your key and the licensee's `sl_` key:
 
-- `UpdateLicensee()` changes the `Name`, `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit
+- `UpdateLicensee()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name is fixed at creation: the API ignores a new one
 - `RegenerateLicenseeKey()` issues a new `sl_` key. The old one stops working at once
 - `DeleteLicensee()` cancels the licensee. Its key stops working. Contact us to reverse it
 
-`RetrieveLicensee()` returns one licensee by `ID`.
+`RetrieveLicensee()` returns one licensee by its `sl_` key.
 
 ## Billing
 Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by setting `Licensee` on `KeyUsageParams` or `KeyLogsParams`. See [API keys](https://docs.ideal-postcodes.co.uk/docs/sdks/go/keys).

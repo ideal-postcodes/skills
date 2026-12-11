@@ -18,17 +18,17 @@ from ideal_postcodes import IdealPostcodes
 
 Call `key_details` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import KeyDetailsResult
@@ -48,5 +48,5 @@ import os
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    details = client.key_details("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
+    details = client.key_details("ak_test", user_token=os.environ["IDPC_MANAGEMENT_KEY"])
 ```

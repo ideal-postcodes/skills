@@ -21,7 +21,7 @@ public function retrieveConfig(string $key, string $config): ConfigResponse
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$config` | `string` | yes | User-provided configuration object name. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

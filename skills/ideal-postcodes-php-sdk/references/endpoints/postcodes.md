@@ -61,9 +61,9 @@ public function postcodes(string $postcode, array $params = []): PostcodeRespons
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `$postcode` | `string` | yes | Postcode to retrieve |
-| `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | no | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 

@@ -54,7 +54,7 @@ func (c *Client) KeyLogs(ctx context.Context, key string, params *KeyLogsParams)
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `params` | `*KeyLogsParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 

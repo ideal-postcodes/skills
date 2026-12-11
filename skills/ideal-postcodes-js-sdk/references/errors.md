@@ -1,6 +1,6 @@
 # Error handling
 
-An HTTP error rejects with `ApiError`, a subclass of `Error`. A network failure or an aborted request rejects with the runtime's native error.
+An HTTP error rejects with `ApiError`, a subclass of `Error`.
 
 ## `ApiError` properties
 
@@ -19,7 +19,7 @@ import { ApiError, createIdpcClient, postcodes } from "@ideal-postcodes/sdk";
 
 const client = createIdpcClient({ apiKey: "ak_test" });
 try {
-  const { data } = await postcodes({ client, path: { postcode: "SW1A 2AX" } });
+  const { data } = await postcodes({ client, path: { postcode: "BR8 7RV" } });
   console.log(data.result);
 } catch (e) {
   if (!(e instanceof ApiError)) throw e;
@@ -36,7 +36,7 @@ Check the error's `name`. A request that runs past `timeoutMs` or an `AbortSigna
 
 ```ts title="timeout-error.ts"
 try {
-  await postcodes({ client, path: { postcode: "SW1A 2AX" } });
+  await postcodes({ client, path: { postcode: "BR8 7RV" } });
 } catch (e) {
   if (e instanceof DOMException && e.name === "TimeoutError") console.error("Request timed out");
   else throw e;
@@ -48,7 +48,7 @@ try {
 Pass `throwOnError: false` to get `{ data, error }` instead of a rejection. For an HTTP error, `error` is the API's error body, typed per operation. `response` holds the HTTP status. For a network failure, `error` is the native error and `response` is `undefined`.
 
 ```ts title="result.ts"
-const result = await postcodes({ client, path: { postcode: "SW1A 2AX" }, throwOnError: false });
+const result = await postcodes({ client, path: { postcode: "BR8 7RV" }, throwOnError: false });
 if (result.error) {
   if ("suggestions" in result.error) console.log(result.error.suggestions);
   else console.error(result.response?.status, result.error.code, result.error.message);

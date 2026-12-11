@@ -22,20 +22,20 @@ from ideal_postcodes import IdealPostcodes
 
 Call `resolve_address` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `address` | `str` | yes | ID of address suggestion provided by the API to fully resolve. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 | `remove_organisation` | `bool \| Literal['true'] \| str` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, SW1A 1AA`), they are kept and the lines are returned unchanged. Building and farm names (e.g. `hofname`, `adressetilleggsnavn`, `bdg_name`) are not removed. |
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import ResolveAddressResult

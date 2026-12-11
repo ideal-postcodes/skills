@@ -16,7 +16,18 @@ with IdealPostcodes("ak_test") as client:
 
 ## Find suggestions
 
-Call `find_address` with the partial address as `query`. The result holds `hits`, a list of suggestions, each with an `id` and a `suggestion` to show the user. An empty list means nothing matched. Show each `suggestion` as it is: the API may change its format, so do not parse it.
+Call `find_address` with the partial address as `query`. The result holds `hits`, a list of suggestions. An empty list means nothing matched. A UK hit is a `UkAddressSuggestion`:
+
+```json
+{
+  "id": "paf_2670849",
+  "suggestion": "9 Malyons Road, Hextable, Swanley, BR8",
+  "udprn": 2670849,
+  "urls": { "udprn": "/v1/udprn/2670849" }
+}
+```
+
+`id` (`str`) is what `resolve_address` takes. `suggestion` (`str`) is the text to show the user. Show it as it is: the API may change its format, so do not parse it. `udprn` (`int`) is Royal Mail's Unique Delivery Point Reference Number. Hits outside the UK are `AddressSuggestion` models, with `id`, `suggestion` and an empty `urls` but no `udprn`.
 
 It takes every other [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/find-address) keyword too: `limit`, `context` to search another country and the filters and biases in [filter and bias](https://docs.ideal-postcodes.co.uk/docs/sdks/python/filter-and-bias), such as `postcode_outward` or `bias_post_town`.
 
@@ -34,15 +45,16 @@ with IdealPostcodes("ak_test") as client:
     for country in key.contexts:
         print(country.emoji, country.description, country.iso_3)
 
-    context = key.context or key.contexts[0].iso_3
+    # `context` follows your server's IP address, so search the user's choice, defaulting to the UK.
+    context = "GBR"
     hits = client.find_address(query="9 Malyons Road", context=context).hits
 ```
 
-Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so prefer the country your user picks.
+Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description`, `emoji` and `rgeo`. `rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so prefer the country your user picks.
 
 ## Resolve a suggestion
 
-Pass the hit's `id` to `resolve_address`. The result is an `Address` with `line_1`, `line_2`, `line_3`, `post_town`, `postcode`, `uprn` and the other standard fields. `dataset` names the source, and `native` holds the source dataset's raw record when the API returns one.
+Pass the hit's `id` to `resolve_address`. The result is an `Address` with `line_1`, `line_2`, `line_3`, `post_town`, `postcode` and the other standard fields. Its identifiers are `uprn`, a `str` of up to 12 digits, and `udprn`, an `int`, or `""` outside the UK. `dataset` names the source, and `native` holds the source dataset's raw record when the API returns one.
 
 ## Cost
 

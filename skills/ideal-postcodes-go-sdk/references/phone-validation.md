@@ -49,7 +49,7 @@ A valid number returns a `PhoneNumber` with:
 An invalid number returns an `InvalidPhoneNumber` with `Valid` `false` and every other field nil. It is not an error, so `AsPhoneNumber()` returns nil and you check for that before reading the formats.
 
 ## Current network
-Set `CurrentCarrier` to `"true"` in `PhoneNumberValidationParams` to fill `CurrentCarrier` on the result as well. A number can move to another network, so `OriginalCarrier` alone can be out of date. Without the flag, `CurrentCarrier` is still a non-nil `*Carrier`, with every field nil. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/go/setup#request-timeout).
+Set `CurrentCarrier` to `true` in `PhoneNumberValidationParams` to fill `CurrentCarrier` on the result as well. A number can move to another network, so `OriginalCarrier` alone can be out of date. Without the flag, `CurrentCarrier` is still a non-nil `*Carrier`, with every field nil. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/go/setup#request-timeout).
 
 ## Cost
 One lookup per request, including numbers that are invalid or fail to parse.

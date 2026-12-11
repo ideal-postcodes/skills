@@ -20,11 +20,11 @@ See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/email-valida
 import { emailValidation } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -32,11 +32,25 @@ _None._
 | `query` | `string` | yes | Specifies the email address to validate |
 | `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { EmailValidationResponse } from "@ideal-postcodes/sdk";
 ```
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `result` | One of `deliverable`, `not_deliverable`, `unknown`. |
+| `deliverable` | Returns `true` if the email can be delivered. |
+| `disposable` | Returns `true` if email comes from a disposable email service like temp-mail. |
+| `free` | Returns `true` if the email originates from a free service like Outlook or Gmail. |
+| `role` | Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc. |
+| `catchall` | Returns `true` if this domain accepts all emails regardless of username. |
+| `suggestions` | Returns an array of suggested email addresses if the email address is not deliverable. The suggested emails are not validated. |
 
 ## Errors
 

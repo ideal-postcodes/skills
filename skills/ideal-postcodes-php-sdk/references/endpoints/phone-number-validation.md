@@ -31,9 +31,9 @@ public function phoneNumberValidation(array $params): PhoneNumberResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$params` | `array` | yes | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | yes | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 
@@ -46,6 +46,21 @@ Pass these as keys of `$params`.
 ## Response
 
 `IdealPostcodes\Responses\PhoneNumberResponse`. Read fields as properties, such as `$response->result`, or as an array with the API's field names. `toArray()` returns the decoded body.
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `valid` | One of `true`, `false`. |
+| `national_format` | Phone number formatted to local standard. |
+| `international_format` | Phone number formatted to international standard. |
+| `iso_country` | Country code in 3 letter ISO format. |
+| `iso_country_2` | Country code in 2 letter ISO format. |
+| `country` | Full country name. |
+| `current_carrier` | Representation of current phone carrier information like network code, name, country, network type. |
+| `original_carrier` | Representation of original phone carrier information like network code, name, country, network type. |
 
 ## Errors
 

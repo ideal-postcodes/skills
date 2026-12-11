@@ -37,11 +37,11 @@ See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-clea
 import { addressCleanse } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -50,42 +50,60 @@ _None._
 | `remove_organisation` | `"true"` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, SW1A 1AA`), they are kept and the lines are returned unchanged. Building and farm names (e.g. `hofname`, `adressetilleggsnavn`, `bdg_name`) are not removed. |
 | `context` | `string` | no | Identify the country of the address to cleanse. Defaults to UK (GBR) |
 
-## Request Body
+## Request body
 
 ```ts
 {
-    /**
-     * Freeform address input to cleanse
-     *
-     */
-    query: string;
-    /**
-     * Optionally specify the postal code for the address.
-     *
-     */
-    postcode?: string;
-    /**
-     * Optionally specify the city or town of the address.
-     *
-     * This should be the "post town" of the address.
-     *
-     */
-    post_town?: string;
-    /**
-     * Optionally specify the county of the address.
-     *
-     * We recommend omitting this field as county data is unreliable.
-     *
-     */
-    county?: string;
-  }
+  /**
+   * Freeform address input to cleanse
+   *
+   */
+  query: string;
+  /**
+   * Optionally specify the postal code for the address.
+   *
+   */
+  postcode?: string | undefined;
+  /**
+   * Optionally specify the city or town of the address.
+   *
+   * This should be the "post town" of the address.
+   *
+   */
+  post_town?: string | undefined;
+  /**
+   * Optionally specify the county of the address.
+   *
+   * We recommend omitting this field as county data is unreliable.
+   *
+   */
+  county?: string | undefined;
+}
 ```
 
-## Response Type
+## Response type
 
 ```ts
 import type { AddressCleanseResponse } from "@ideal-postcodes/sdk";
 ```
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Originally submitted query. |
+| `match` | Nearest matching address. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `organisation_match` | Match indicator for the organisation. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `premise_match` | Match indicator for the premise. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `postcode_match` | Match indicator for the postcode. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `thoroughfare_match` | Match indicator for the street. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `locality_match` | Match indicator for the locality. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `post_town_match` | Match indicator for the post_town. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
 
 ## Errors
 

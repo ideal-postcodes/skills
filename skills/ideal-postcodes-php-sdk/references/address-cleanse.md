@@ -56,4 +56,4 @@ The result also scores each element separately, in `organisationMatch`, `premise
 ## Cost
 One lookup for a match. A no-match costs nothing.
 
-See [`cleanse`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/address-cleanse) for the body and parameters.
+See [`addressCleanse()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/address-cleanse) for the body and parameters.

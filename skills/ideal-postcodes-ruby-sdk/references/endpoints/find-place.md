@@ -31,6 +31,8 @@ def find_place(query: nil, country_iso: nil, bias_country_iso: nil, bias_lonlat:
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query:` | `String` | no | Specifies the place to query. `q` is accepted as an alias. |
@@ -38,18 +40,6 @@ def find_place(query: nil, country_iso: nil, bias_country_iso: nil, bias_lonlat:
 | `bias_country_iso:` | `String, Array<String>` | no | Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`. |
 | `bias_lonlat:` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
 | `bias_ip:` | `Boolean, String` | no | Biases search based on approximate geolocation of IP address. |
-
-## Query Parameters
-
-Pass these as keyword arguments. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `query` | `String` | no | Specifies the place to query. `q` is accepted as an alias. |
-| `country_iso` | `String, Array<String>` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
-| `bias_country_iso` | `String, Array<String>` | no | Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`. |
-| `bias_lonlat` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `Boolean, String` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Response
 

@@ -18,14 +18,12 @@ def delete_licensee(key, licensee)
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `String` | yes | Uniquely identifies a licensee. |
-
-## Query Parameters
-
-_None._
 
 ## Response
 
@@ -42,7 +40,7 @@ require "ideal_postcodes"
 
 client = IdealPostcodes::Client.new(api_key: "ak_test", management_key: ENV.fetch("IDPC_MANAGEMENT_KEY"))
 
-response = client.delete_licensee("ak_test", "YOUR_LICENSEE_ID")
+response = client.delete_licensee("ak_test", "YOUR_LICENSEE_KEY")
 
 puts "Deleted: #{response.result.deleted}"
 ```

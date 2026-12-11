@@ -6,7 +6,7 @@ Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/
 
 ## Add a licensee
 
-Call `create_licensee` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `key`, and its `id` for the other methods.
+Call `create_licensee` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `key`. The other methods identify the licensee by that key.
 
 ```ruby title="create.rb"
 require "ideal_postcodes"
@@ -41,15 +41,15 @@ loop do
 end
 ```
 
-## Update or cancel
+## Change or cancel
 
-Pass the key and the licensee's `id`:
+Pass your key and the licensee's `sl_` key:
 
-- `update_licensee` changes the `name:`, `address:`, `postcode:`, allowed URLs (`whitelist:`) or `daily:` limit
+- `update_licensee` changes the `address:`, `postcode:`, allowed URLs (`whitelist:`) or `daily:` limit. The name is fixed at creation: the API ignores a new one
 - `regenerate_licensee_key` issues a new `sl_` key. The old one stops working at once
 - `delete_licensee` cancels the licensee. Its key stops working. Contact us to reverse it
 
-`retrieve_licensee` returns one licensee by `id`.
+`retrieve_licensee` returns one licensee by its `sl_` key.
 
 ## Billing
 

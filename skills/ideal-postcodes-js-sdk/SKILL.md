@@ -21,7 +21,7 @@ references:
 
 # Ideal Postcodes TypeScript SDK
 
-Call the Ideal Postcodes API with typed functions over native fetch. Supports browsers and Node.js 22 or later.
+Call the Ideal Postcodes API with typed functions over native fetch. Supports browsers, Node.js 22 or later, Bun and Cloudflare Workers.
 
 ```bash
 npm install @ideal-postcodes/sdk

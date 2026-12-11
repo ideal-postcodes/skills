@@ -26,7 +26,7 @@ func (c *Client) ResolvePlace(ctx context.Context, place string, params *Resolve
 | `place` | `string` | yes | ID of place suggestion |
 | `params` | `*ResolvePlaceParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
@@ -63,6 +63,10 @@ func main() {
 	}
 	place := res.Result
 	fmt.Printf("%s (%s)\n", place.DescriptiveName, place.CountryISO)
-	fmt.Printf("%s, %s\n", place.Latitude, place.Longitude)
+	// Latitude and Longitude are Scalar: ok is false when the place has no coordinates.
+	if lat, ok := place.Latitude.Float64(); ok {
+		lon, _ := place.Longitude.Float64()
+		fmt.Printf("%.5f, %.5f\n", lat, lon)
+	}
 }
 ```

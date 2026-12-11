@@ -7,6 +7,8 @@ Add `go.ideal-postcodes.co.uk/sdk` to your module, then create a client with you
 go get go.ideal-postcodes.co.uk/sdk
 ```
 
+On an older Go, `go get` downloads Go 1.26 under the default `GOTOOLCHAIN=auto` and raises the `go` line in your `go.mod` to 1.26. With `GOTOOLCHAIN=local`, install Go 1.26 first.
+
 ## Create a client
 Pass your API key to `NewClient()`. The package name is `idealpostcodes`, so import it under that name.
 
@@ -34,7 +36,7 @@ func main() {
 A `Client` is safe for concurrent use. Create one and share it.
 
 ## Management Key
-Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Pass it with `WithManagementKey()`. It grants control of your account, so keep it on your server and out of version control.
+Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. Pass it with `WithManagementKey()`. It grants control of your account, so keep it on your server and out of version control.
 
 ```go title="management.go"
 package main
@@ -102,7 +104,52 @@ func main() {
 }
 ```
 
+## Web apps
+
+Create one client when the server starts and share it across handlers. Pass the request's context, so a call stops when the browser drops the request.
+
+This `net/http` server returns an empty list for an unknown postcode and a `502` for any other API error. For suggestions as the user types, see [server-side typeahead](https://docs.ideal-postcodes.co.uk/docs/sdks/go/autocomplete#server-side-typeahead).
+
+```go title="main.go"
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"log"
+	"net/http"
+	"os"
+
+	idealpostcodes "go.ideal-postcodes.co.uk/sdk"
+)
+
+var client = idealpostcodes.NewClient(os.Getenv("IDEAL_POSTCODES_API_KEY"))
+
+func main() {
+	http.HandleFunc("GET /addresses", addresses)
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+
+func addresses(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	res, err := client.Postcodes(r.Context(), r.URL.Query().Get("postcode"), nil)
+	var apiErr *idealpostcodes.APIError
+	switch {
+	case err == nil:
+		_ = json.NewEncoder(w).Encode(res.Result)
+	case errors.As(err, &apiErr) && apiErr.StatusCode == http.StatusNotFound:
+		_, _ = w.Write([]byte("[]"))
+	default:
+		w.WriteHeader(http.StatusBadGateway)
+		_, _ = w.Write([]byte(`{"error":"Upstream lookup failed"}`))
+	}
+}
+```
+
 ## Credentials
 The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. `KeyAvailability()` and `RetrieveConfig()` send no credentials.
 
 To bill requests to a [licensee](https://docs.ideal-postcodes.co.uk/docs/sdks/go/licensees), create a client with the licensee's key, which begins `sl_`, in place of your API key.
+
+## User-Agent
+Every request carries `User-Agent: ideal-postcodes-go-sdk/<version> go/<Go version>`, such as `ideal-postcodes-go-sdk/0.1.3 go/1.26.4`. `WithUserAgent()` puts your own product in front. The header holds no credentials or address data.

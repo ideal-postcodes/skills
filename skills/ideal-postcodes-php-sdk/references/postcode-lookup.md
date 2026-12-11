@@ -27,6 +27,18 @@ A `PostcodeLookup` object.
 | `suggestions` | The closest matching postcodes when not found, otherwise `[]` |
 | `total` | Addresses at the postcode across all pages. `0` when not found |
 
+Each address is an `AddressListItem`. The properties most forms need:
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `line1`, `line2`, `line3` | `string` | Address lines, empty strings when unused |
+| `postTown` | `string` | Royal Mail post town, a routing instruction rather than the nearest town |
+| `postcode` | `string` | Formatted postcode, e.g. `BR8 7RE` |
+| `uprn` | `string` | Unique Property Reference Number. Up to 12 digits, so store it as text or a 64-bit integer. Empty when unavailable |
+| `udprn` | `int\|string` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `''` outside the UK |
+
+The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
+
 An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still throw `ApiException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
 
 ## postcodes()

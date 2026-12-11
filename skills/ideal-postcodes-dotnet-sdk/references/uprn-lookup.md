@@ -11,11 +11,27 @@ var hits = (await client.AddressesAsync(new AddressesParams { Uprn = 50002012147
 
 if (hits.Count > 0)
 {
-    Console.WriteLine($"{hits[0].Line1}, {hits[0].PostTown}, {hits[0].Postcode}");
+    var address = hits[0];
+    string[] lines = [address.Line1, address.Line2, address.Line3, address.PostTown, address.Postcode];
+    Console.WriteLine(string.Join(", ", lines.Where(line => line != "")));
+    Console.WriteLine($"{address.Latitude} {address.Longitude}");
 }
 ```
 
-This prints `9 Malyons Road, Swanley, BR8 7RE`. `Query` is optional, so set the `Uprn` filter alone.
+This prints `9 Malyons Road, Hextable, Swanley, BR8 7RE`, then `51.4110222 0.1788442`. `Query` is optional, so set the `Uprn` filter alone.
+
+## Result
+`Hits` holds `AddressListItem` objects. The properties most integrations need:
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `Line1`, `Line2`, `Line3` | `string` | Address lines, empty strings when unused |
+| `PostTown`, `Postcode` | `string` | Royal Mail post town and formatted postcode |
+| `Uprn` | `string` | Up to 12 digits, so store it as text or a `long` |
+| `Udprn` | `Scalar` | Royal Mail delivery point reference for the same premise |
+| `Latitude`, `Longitude` | `Scalar` | WGS84 coordinates. Empty when the address has no location. Read them with `TryGetDouble()`; see [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/responses) |
+
+[Standard Address](https://docs.ideal-postcodes.co.uk/docs/address) lists every field.
 
 ## Several addresses per UPRN
 A key with PAF Alias returns the Royal Mail record plus each alias for the same property. UPRN `1`, Bristol City Council, returns three hits: the `paf` record and two `pafa` aliases with different department lines. Check `Dataset` on each hit if you want the Royal Mail record only.

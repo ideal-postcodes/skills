@@ -8,10 +8,27 @@ from ideal_postcodes import IdealPostcodes
 with IdealPostcodes("ak_test") as client:
     hits = client.addresses(uprn=50002012147).hits
     if hits:
-        print(hits[0].line_1, hits[0].post_town, hits[0].postcode)
+        address = hits[0]
+        lines = [address.line_1, address.line_2, address.line_3, address.post_town, address.postcode]
+        print(", ".join(line for line in lines if line))
+        print(address.latitude, address.longitude)
 ```
 
-This prints `9 Malyons Road Swanley BR8 7RE`.
+This prints `9 Malyons Road, Hextable, Swanley, BR8 7RE`, then `51.4110222 0.1788442`.
+
+## Result
+
+`hits` is a list of `AddressListItem` models. The fields most integrations need:
+
+| Field | Type | Notes |
+|---|---|---|
+| `line_1`, `line_2`, `line_3` | `str` | Address lines, empty strings when unused |
+| `post_town`, `postcode` | `str` | Royal Mail post town and formatted postcode |
+| `uprn` | `str` | Up to 12 digits, so store it as text or a 64-bit integer |
+| `udprn` | `int \| str` | Royal Mail delivery point reference for the same premise |
+| `latitude`, `longitude` | `float \| str` | WGS84 coordinates. Empty strings when the address has no location |
+
+[Standard Address](https://docs.ideal-postcodes.co.uk/docs/address) lists every field.
 
 ## Several addresses per UPRN
 

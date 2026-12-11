@@ -23,10 +23,10 @@ Task<ResolvePlaceResponse> ResolvePlaceAsync(string place, ResolvePlaceParams? q
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `place` | `string` | yes | ID of place suggestion |
-| `query` | `ResolvePlaceParams` | no | Query parameters. Fields under [Query Parameters](#query-parameters). |
+| `query` | `ResolvePlaceParams` | no | Query parameters. Fields under [Query parameters](#query-parameters). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 Set these on the `query` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments.
 

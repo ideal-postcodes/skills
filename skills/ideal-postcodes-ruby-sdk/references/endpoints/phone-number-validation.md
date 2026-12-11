@@ -29,25 +29,32 @@ def phone_number_validation(query:, current_carrier: nil, tags: nil)
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query:` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `current_carrier:` | `Boolean, String` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
 | `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 
-## Query Parameters
-
-Pass these as keyword arguments. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `query` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
-| `current_carrier` | `Boolean, String` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
-| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
-
 ## Response
 
 `IdealPostcodes::Responses::PhoneNumberResponse`. Read fields with readers named as the API names them, such as `response.result`, or with `response["result"]`. `to_h` returns the decoded body.
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `valid` | One of `true`, `false`. |
+| `national_format` | Phone number formatted to local standard. |
+| `international_format` | Phone number formatted to international standard. |
+| `iso_country` | Country code in 3 letter ISO format. |
+| `iso_country_2` | Country code in 2 letter ISO format. |
+| `country` | Full country name. |
+| `current_carrier` | Representation of current phone carrier information like network code, name, country, network type. |
+| `original_carrier` | Representation of original phone carrier information like network code, name, country, network type. |
 
 ## Errors
 

@@ -28,7 +28,7 @@ func (c *Client) EmailValidation(ctx context.Context, query string, params *Emai
 | `query` | `string` | yes | Specifies the email address to validate |
 | `params` | `*EmailValidationParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
@@ -40,6 +40,20 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 ## Response
 
 `*idealpostcodes.EmailResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses).
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `result` | One of `deliverable`, `not_deliverable`, `unknown`. |
+| `deliverable` | Returns `true` if the email can be delivered. |
+| `disposable` | Returns `true` if email comes from a disposable email service like temp-mail. |
+| `free` | Returns `true` if the email originates from a free service like Outlook or Gmail. |
+| `role` | Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc. |
+| `catchall` | Returns `true` if this domain accepts all emails regardless of username. |
+| `suggestions` | Returns an array of suggested email addresses if the email address is not deliverable. The suggested emails are not validated. |
 
 ## Errors
 

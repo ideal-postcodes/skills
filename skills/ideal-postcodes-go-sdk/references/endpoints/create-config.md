@@ -24,11 +24,11 @@ func (c *Client) CreateConfig(ctx context.Context, key string, body CreateConfig
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `body` | `CreateConfigBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
 

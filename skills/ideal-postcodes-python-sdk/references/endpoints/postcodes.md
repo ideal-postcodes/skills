@@ -58,13 +58,13 @@ from ideal_postcodes import IdealPostcodes
 
 Call `postcodes` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `postcode` | `str` | yes | Postcode to retrieve |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -75,7 +75,7 @@ Call `postcodes` on the `IdealPostcodes` client. Path parameters are positional;
 | `dataset` | `list[types.Dataset]` | no | Comma-separated list of datasets to search within. Filters results to only include addresses from the specified datasets. Useful for keys with multiple overlapping datasets enabled (e.g. `paf` and `abp`). |
 | `context` | `str` | no | Limits search results, typically within a country. |
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import PostcodesResult

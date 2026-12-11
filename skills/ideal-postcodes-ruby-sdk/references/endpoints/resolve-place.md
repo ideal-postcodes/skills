@@ -20,18 +20,12 @@ def resolve_place(place, tags: nil)
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `place` | `String` | yes | ID of place suggestion |
 | `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
-
-## Query Parameters
-
-Pass these as keyword arguments. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 
 ## Response
 

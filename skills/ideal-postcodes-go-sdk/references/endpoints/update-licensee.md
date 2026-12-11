@@ -25,11 +25,11 @@ func (c *Client) UpdateLicensee(ctx context.Context, key string, licensee string
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 | `body` | `UpdateLicenseeBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
 
@@ -66,12 +66,12 @@ import (
 func main() {
 	client := idealpostcodes.NewClient("ak_test",
 		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
-	res, err := client.UpdateLicensee(context.Background(), "ak_test", "YOUR_LICENSEE_ID", idealpostcodes.UpdateLicenseeBody{
-		Name: new("Acme Limited"),
+	res, err := client.UpdateLicensee(context.Background(), "ak_test", "YOUR_LICENSEE_KEY", idealpostcodes.UpdateLicenseeBody{
+		Whitelist: &[]string{"https://www.example.com"},
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(res.Result.Name)
+	fmt.Println(res.Result.Whitelist)
 }
 ```

@@ -61,10 +61,10 @@ Task<PostcodeResponse> PostcodesAsync(string postcode, PostcodesParams? query = 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `postcode` | `string` | yes | Postcode to retrieve |
-| `query` | `PostcodesParams` | no | Query parameters. Fields under [Query Parameters](#query-parameters). |
+| `query` | `PostcodesParams` | no | Query parameters. Fields under [Query parameters](#query-parameters). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 Set these on the `query` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments.
 

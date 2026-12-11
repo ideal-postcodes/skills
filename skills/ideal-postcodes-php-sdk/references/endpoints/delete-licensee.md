@@ -23,7 +23,7 @@ public function deleteLicensee(string $key, string $licensee): DeleteLicenseeRes
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -48,7 +48,7 @@ require 'vendor/autoload.php';
 
 $client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->deleteLicensee('ak_test', 'YOUR_LICENSEE_ID');
+$response = $client->deleteLicensee('ak_test', 'YOUR_LICENSEE_KEY');
 
 echo 'Deleted: ', $response->result->deleted, PHP_EOL;
 ```

@@ -29,11 +29,11 @@ See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-place) 
 import { findPlace } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -44,7 +44,7 @@ _None._
 | `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
 | `bias_ip` | `"true"` | no | Biases search based on approximate geolocation of IP address. Set to `true` to enable. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { FindPlaceResponse } from "@ideal-postcodes/sdk";

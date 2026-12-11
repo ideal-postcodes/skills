@@ -18,6 +18,8 @@ def create_licensee(key, name: nil, address: nil, postcode: nil, whitelist: nil,
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
@@ -26,22 +28,6 @@ def create_licensee(key, name: nil, address: nil, postcode: nil, whitelist: nil,
 | `postcode:` | `String` | no | Licensee's postcode |
 | `whitelist:` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. |
 | `daily:` | `Hash` | no |  |
-
-## Query Parameters
-
-_None._
-
-## Request Body
-
-Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `name` | `String` | no | Licensee individual or organisation name |
-| `address` | `String` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
-| `postcode` | `String` | no | Licensee's postcode |
-| `whitelist` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. |
-| `daily` | `Hash` | no |  |
 
 ## Response
 

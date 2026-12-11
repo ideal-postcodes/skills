@@ -10,6 +10,7 @@ references:
   - postcode-lookup.md
   - uprn-lookup.md
   - autocomplete.md
+  - filter-and-bias.md
   - address-cleanse.md
   - email-validation.md
   - phone-validation.md
@@ -65,7 +66,7 @@ Arguments come in a fixed order: `context.Context`, then path parameters and req
 - **Body fields are pointers.** Set optional ones with Go's built-in `new`: `Name: new("Example Ltd")`. Free-form objects are `map[string]any`.
 - **Response pointers mean absent or null.** A field the API may leave out or send as null is `*T`. Check for nil before dereferencing.
 - **Unions need an accessor.** A field with several shapes, such as an autocomplete hit or an address's `Native` record, is a struct with `As<Variant>()` methods that return a pointer or nil, plus `Variant()` and `Raw()`. Write `if s := hit.AsUkAddressSuggestion(); s != nil { ... }`, never a type assertion on the struct.
-- **`Scalar` fields** (`UDPRN`, `Longitude`, `Latitude` on some types) are a string from one dataset and a number from another. Read them with `String()`, `Float64()` or `Int64()`.
+- **`Scalar` fields** (`UDPRN`, `Longitude`, `Latitude` on some types) are a string from one dataset and a number from another. Read them with `String()`, or with `Float64()` or `Int64()`, which return the value and an `ok` that is false for null or a non-number.
 - **Decoding never fails on shape.** Unknown fields, unknown enum values and unknown datasets decode without error; `RawJSON()` on a response returns the body as received. Enum-like fields are plain strings, so always handle an unrecognised value.
 - **Names** are Studly case with Go initialisms: `ID`, `UPRN`, `CountryISO`, `AllowedURLs`, `APIKeyDetails`, `PostTown`. Country codes stay Studly: `UkAddressSuggestion`, `GbrCleanseMatch`. A JSON name that starts without a Latin letter gets an `X` prefix.
 - **Timestamps** such as `KeyUsageParams.Start` are `time.Time`; the SDK sends epoch milliseconds.
@@ -83,6 +84,7 @@ An HTTP error returns `*idealpostcodes.APIError` with `StatusCode`, the API erro
 - [Postcode lookup](./references/postcode-lookup.md)
 - [UPRN lookup](./references/uprn-lookup.md)
 - [Autocomplete](./references/autocomplete.md)
+- [Filter and bias](./references/filter-and-bias.md)
 - [Address cleanse](./references/address-cleanse.md)
 - [Email validation](./references/email-validation.md)
 - [Phone validation](./references/phone-validation.md)

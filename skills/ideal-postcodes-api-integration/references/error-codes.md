@@ -310,7 +310,7 @@ The key in a `/v1/keys/:key` path, or the licensee key it names, does not exist 
 
 **HTTP 404.** Message: `No licensee found`
 
-The `licensee` parameter, or the licensee id in a `/v1/keys/:key/licensees/:licensee` path, does not exist under this key. List licensees with `GET /v1/keys/:key/licensees`.
+The `licensee` parameter, or the licensee key in a `/v1/keys/:key/licensees/:licensee` path, does not exist under this key. List licensees with `GET /v1/keys/:key/licensees`.
 
 ### 4046 - UMPRN Not Found {#4046}
 

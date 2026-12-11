@@ -22,13 +22,13 @@ public function updateLicensee(string $key, string $licensee, array $body): Lice
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$licensee` | `string` | yes | Uniquely identifies a licensee. |
-| `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
+| `$body` | `array` | yes | The JSON request body. Keys under [Request body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Pass these as keys of `$body`.
 
@@ -61,9 +61,9 @@ require 'vendor/autoload.php';
 
 $client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->updateLicensee('ak_test', 'YOUR_LICENSEE_ID', [
-    'name' => 'Acme Limited',
+$response = $client->updateLicensee('ak_test', 'YOUR_LICENSEE_KEY', [
+    'whitelist' => ['https://www.example.com'],
 ]);
 
-echo $response->result->name, PHP_EOL;
+echo implode(', ', $response->result->whitelist), PHP_EOL;
 ```

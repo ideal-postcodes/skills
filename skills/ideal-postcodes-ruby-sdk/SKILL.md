@@ -10,6 +10,7 @@ references:
   - postcode-lookup.md
   - uprn-lookup.md
   - autocomplete.md
+  - filter-and-bias.md
   - address-cleanse.md
   - email-validation.md
   - phone-validation.md
@@ -67,6 +68,7 @@ Pass `transport:` any object with `call(request)` returning `IdealPostcodes::Res
 - [Postcode lookup](./references/postcode-lookup.md)
 - [UPRN lookup](./references/uprn-lookup.md)
 - [Autocomplete](./references/autocomplete.md)
+- [Filter and bias](./references/filter-and-bias.md)
 - [Address cleanse](./references/address-cleanse.md)
 - [Email validation](./references/email-validation.md)
 - [Phone validation](./references/phone-validation.md)

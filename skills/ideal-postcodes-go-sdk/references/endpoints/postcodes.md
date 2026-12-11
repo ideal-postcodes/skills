@@ -64,7 +64,7 @@ func (c *Client) Postcodes(ctx context.Context, postcode string, params *Postcod
 | `postcode` | `string` | yes | Postcode to retrieve |
 | `params` | `*PostcodesParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
@@ -73,7 +73,7 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | `filter` | `string` | no | Comma separated whitelist of address elements to return. |
 | `page` | `int` | no | 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. |
 | `tags` | `string` | no | A comma separated list of tags to query over. |
-| `remove_organisation` | `string` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `remove_organisation` | `bool` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `dataset` | `[]string` | no | Comma-separated list of datasets to search within. |
 | `context` | `string` | no | Limits search results, typically within a country. |
 

@@ -23,7 +23,7 @@ func (c *Client) ListConfigs(ctx context.Context, key string) (*ConfigsResponse,
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

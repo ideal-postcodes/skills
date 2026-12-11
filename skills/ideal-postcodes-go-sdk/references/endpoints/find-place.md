@@ -36,7 +36,7 @@ func (c *Client) FindPlace(ctx context.Context, params *FindPlaceParams) (*Place
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
 | `params` | `*FindPlaceParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
@@ -46,7 +46,7 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | `country_iso` | `string` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
 | `bias_country_iso` | `string` | no | Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`. |
 | `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `string` | no | Biases search based on approximate geolocation of IP address. |
+| `bias_ip` | `bool` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Response
 

@@ -66,7 +66,7 @@ func main() {
 The result has the same shape for every country, so a match elsewhere is still a `GbrCleanseMatch` and the check above works unchanged.
 
 ## Organisation in address lines
-Set `RemoveOrganisation` to `"true"`. The organisation and department names are dropped from the address lines and the remaining lines move up. Use it when you deliver to people rather than businesses.
+Set `RemoveOrganisation` to `true`. The organisation and department names are dropped from the address lines and the remaining lines move up. Use it when you deliver to people rather than businesses.
 
 ```go title="cleanse_lines.go"
 package main
@@ -83,7 +83,7 @@ func main() {
 	client := idealpostcodes.NewClient("ak_test")
 	res, err := client.AddressCleanse(context.Background(),
 		idealpostcodes.AddressCleanseBody{Query: "10 Downing Street, London, SW1A 2AA"},
-		&idealpostcodes.AddressCleanseParams{RemoveOrganisation: "true"})
+		&idealpostcodes.AddressCleanseParams{RemoveOrganisation: true})
 	if err != nil {
 		log.Fatal(err)
 	}

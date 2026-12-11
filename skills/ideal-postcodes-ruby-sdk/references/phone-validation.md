@@ -15,7 +15,7 @@ end
 
 Include the country code. A UK number can start `+44`, `44` or `0044`. Your key needs phone validation enabled.
 
-## Results
+## Result
 
 A valid number returns a `PhoneNumber` with:
 

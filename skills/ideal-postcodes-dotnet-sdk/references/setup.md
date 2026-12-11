@@ -17,7 +17,7 @@ using var client = new IdealPostcodesClient("ak_test");
 ```
 
 ## Management Key
-Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Pass it as the second argument. It grants control of your account, so keep it on your server and out of version control.
+Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. Pass it as the second argument. It grants control of your account, so keep it on your server and out of version control.
 
 ```csharp title="Management.cs"
 using var client = new IdealPostcodesClient("ak_test", Environment.GetEnvironmentVariable("IDPC_MANAGEMENT_KEY"));

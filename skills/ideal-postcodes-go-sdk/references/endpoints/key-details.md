@@ -23,7 +23,7 @@ func (c *Client) KeyDetails(ctx context.Context, key string) (*APIKeyDetailsResp
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

@@ -18,18 +18,18 @@ from ideal_postcodes import IdealPostcodes
 
 Call `delete_config` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 | `config` | `str` | yes | User-provided configuration object name. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import DeleteConfigResult
@@ -47,5 +47,5 @@ import os
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    result = client.delete_config("ak_test", "checkout", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
+    result = client.delete_config("ak_test", "checkout", user_token=os.environ["IDPC_MANAGEMENT_KEY"])
 ```

@@ -41,11 +41,11 @@ Task<CleanseResponse> AddressCleanseAsync(AddressCleanseBody body, AddressCleans
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `body` | `AddressCleanseBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
-| `query` | `AddressCleanseParams` | no | Query parameters. Fields under [Query Parameters](#query-parameters). |
+| `body` | `AddressCleanseBody` | yes | The JSON request body. Fields under [Request body](#request-body). |
+| `query` | `AddressCleanseParams` | no | Query parameters. Fields under [Query parameters](#query-parameters). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 Set these on the `query` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments.
 
@@ -55,7 +55,7 @@ Set these on the `query` argument. Each property is the name in PascalCase, such
 | `remove_organisation` | `string` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | `string` | no | Identify the country of the address to cleanse. Defaults to UK (GBR) |
 
-## Request Body
+## Request body
 
 Set these on the `body` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments. A property left `null` is not sent.
 
@@ -69,6 +69,24 @@ Set these on the `body` argument. Each property is the name in PascalCase, such 
 ## Response
 
 `CleanseResponse`. Fields are properties in PascalCase, such as `response.Result`; fields this SDK version does not know are kept in `AdditionalProperties`. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/responses).
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Originally submitted query. |
+| `match` | Nearest matching address. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `organisation_match` | Match indicator for the organisation. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `premise_match` | Match indicator for the premise. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `postcode_match` | Match indicator for the postcode. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `thoroughfare_match` | Match indicator for the street. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `locality_match` | Match indicator for the locality. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
+| `post_town_match` | Match indicator for the post_town. One of `FULL`, `PARTIAL`, `INCORRECT`, `MISSING`, `NA`, `NO_MATCH`. |
 
 ## Errors
 

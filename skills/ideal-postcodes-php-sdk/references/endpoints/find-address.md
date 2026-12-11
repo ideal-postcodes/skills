@@ -82,9 +82,9 @@ public function findAddress(array $params = []): AutocompleteResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | no | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 

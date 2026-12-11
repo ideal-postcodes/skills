@@ -22,14 +22,14 @@ Task<ConfigResponse> UpdateConfigAsync(string key, string config, UpdateConfigBo
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `config` | `string` | yes | User-provided configuration object name. |
-| `body` | `UpdateConfigBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
+| `body` | `UpdateConfigBody` | yes | The JSON request body. Fields under [Request body](#request-body). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Set these on the `body` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments. A property left `null` is not sent.
 

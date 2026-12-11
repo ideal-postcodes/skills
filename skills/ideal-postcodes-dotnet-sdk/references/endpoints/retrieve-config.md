@@ -22,7 +22,7 @@ Task<ConfigResponse> RetrieveConfigAsync(string key, string config, Cancellation
 | `config` | `string` | yes | User-provided configuration object name. |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

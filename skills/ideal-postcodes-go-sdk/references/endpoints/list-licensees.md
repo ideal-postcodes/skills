@@ -24,7 +24,7 @@ func (c *Client) ListLicensees(ctx context.Context, key string, params *ListLice
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `params` | `*ListLicenseesParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 

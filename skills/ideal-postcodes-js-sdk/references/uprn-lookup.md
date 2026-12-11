@@ -15,14 +15,20 @@ const { data } = await addresses({
   query: { uprn: 50002012147 },
 });
 const [address] = data.result.hits;
-console.log(address?.line_1, address?.post_town, address?.postcode);
+if (address) {
+  const { line_1, line_2, line_3, post_town, postcode } = address;
+  console.log([line_1, line_2, line_3, post_town, postcode].filter(Boolean).join(", "));
+  console.log(address.latitude, address.longitude);
+}
 ```
+
+This prints `9 Malyons Road, Hextable, Swanley, BR8 7RE`, then `51.4110222 0.1788442`.
 
 The `uprn` filter takes one UPRN per request. It does not accept a comma-separated list.
 
 ## Result
 
-The address sits in `result.hits`. This response is trimmed to the identifiers and postal fields:
+The address sits in `result.hits`. This response is trimmed to the identifiers, postal fields and coordinates:
 
 ```json
 {
@@ -36,18 +42,39 @@ The address sits in `result.hits`. This response is trimmed to the identifiers a
         "udprn": 2670849,
         "line_1": "9 Malyons Road",
         "line_2": "Hextable",
+        "line_3": "",
         "post_town": "Swanley",
         "postcode": "BR8 7RE",
-        "country": "England"
+        "country": "England",
+        "latitude": 51.4110222,
+        "longitude": 0.1788442
       }
     ]
   }
 }
 ```
 
-`dataset` names the source of the address, such as `paf` for Royal Mail's Postcode Address File. `udprn` is Royal Mail's delivery point reference for the same premise.
+Each hit is an `AddressListItem`. The fields most integrations need:
+
+| Field | Type | Notes |
+|---|---|---|
+| `line_1`, `line_2`, `line_3` | `string` | Address lines, empty strings when unused |
+| `post_town`, `postcode` | `string` | Royal Mail post town and formatted postcode |
+| `udprn` | `number \| ""` | Royal Mail delivery point reference for the same premise |
+| `latitude`, `longitude` | `number \| string` | WGS84 coordinates. Empty strings when the address has no location |
+
+`dataset` names the source of the address, such as `paf` for Royal Mail's Postcode Address File. [Standard Address](https://docs.ideal-postcodes.co.uk/docs/address) lists every field.
 
 The API returns `uprn` as a string. A UPRN runs to 12 digits, so store it as text or as a 64-bit integer. Spreadsheet applications such as Excel corrupt values of that length.
+
+## UPRN not found
+
+An unknown UPRN resolves with an empty `hits` array and costs nothing. It does not throw `ApiError`, so check for a hit:
+
+```ts title="uprn-not-found.ts"
+const [address] = data.result.hits;
+if (!address) console.log("UPRN not found");
+```
 
 ## Addresses with a UPRN
 

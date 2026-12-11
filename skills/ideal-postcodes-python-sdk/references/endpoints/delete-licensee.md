@@ -18,18 +18,18 @@ from ideal_postcodes import IdealPostcodes
 
 Call `delete_licensee` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `str` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import DeleteLicenseeResult
@@ -47,7 +47,5 @@ import os
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    result = client.delete_licensee(
-        "ak_test", "YOUR_LICENSEE_ID", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"]
-    )
+    result = client.delete_licensee("ak_test", "YOUR_LICENSEE_KEY", user_token=os.environ["IDPC_MANAGEMENT_KEY"])
 ```

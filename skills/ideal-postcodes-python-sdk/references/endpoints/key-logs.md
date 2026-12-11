@@ -48,13 +48,13 @@ from ideal_postcodes import IdealPostcodes
 
 Call `key_logs` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -62,7 +62,7 @@ Call `key_logs` on the `IdealPostcodes` client. Path parameters are positional; 
 | `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
 | `licensee` | `str` | no | Uniquely identifies a licensee. |
 
-## Response Type
+## Response type
 
 Returns the CSV text as a `str`.
 
@@ -78,5 +78,5 @@ import os
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    csv = client.key_logs("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
+    csv = client.key_logs("ak_test", user_token=os.environ["IDPC_MANAGEMENT_KEY"])
 ```

@@ -1,6 +1,6 @@
 # Setup
 
-Install `@ideal-postcodes/sdk`, then create a client with your API key. The SDK runs in browsers and Node.js 22 or later and uses the runtime's native `fetch`.
+Install `@ideal-postcodes/sdk`, then create a client with your API key. The SDK runs in browsers, Node.js 22 or later, Bun and Cloudflare Workers, and uses the runtime's native `fetch`.
 
 ## Create a client
 
@@ -9,6 +9,10 @@ Install the package, then pass your API key to `createIdpcClient`.
 ```bash
 npm install @ideal-postcodes/sdk
 ```
+
+With Yarn, run `yarn add @ideal-postcodes/sdk`. Under Yarn's default Plug'n'Play install, `tsc` cannot find the SDK's types and fails with TS2307. Run `yarn config set nodeLinker node-modules`, then `yarn install`.
+
+The examples are ES modules and some use top-level `await`. Set `"type": "module"` in your `package.json`, or name the files `.mts`.
 
 ```ts title="client.ts"
 import { createIdpcClient } from "@ideal-postcodes/sdk";
@@ -50,12 +54,12 @@ const client = createIdpcClient({
 
 ## Management Key
 
-Set `userToken` to a Management Key only to call the account operations that need it: key details, usage and logs, licensees and configs. Each [operation page](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints) says whether it needs one. A Management Key controls your account, so keep it on your server and never use it in a client that runs in the browser. The SDK sends it in the `Authorization` header, and only to operations that accept it.
+Set `userToken` to a Management Key only to call the account operations that need it: key details, usage and logs, licensees and configs. Each [operation page](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints) says whether it needs one. A Management Key begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. A Management Key controls your account, so keep it on your server and never use it in a client that runs in the browser. The SDK sends it in the `Authorization` header, and only to operations that accept it.
 
 A client used only for key operations needs no `apiKey`:
 
 ```ts title="management.ts"
-const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
+const client = createIdpcClient({ userToken: process.env.IDPC_MANAGEMENT_KEY });
 ```
 
 ## Web apps
@@ -79,6 +83,27 @@ export async function GET(request: Request) {
     return Response.json({ error: "Upstream lookup failed" }, { status: 502 });
   }
 }
+```
+
+## Cloudflare Workers
+
+The SDK runs in a Worker without the `nodejs_compat` flag. Store the API key as a secret with `npx wrangler secret put IDEAL_POSTCODES_API_KEY` and read it from `env`. Workers pass `env` to each request, so create the client in the handler.
+
+```ts title="src/index.ts"
+import { createIdpcClient, lookupPostcode } from "@ideal-postcodes/sdk";
+
+interface Env {
+  IDEAL_POSTCODES_API_KEY: string;
+}
+
+export default {
+  async fetch(request, env) {
+    const client = createIdpcClient({ apiKey: env.IDEAL_POSTCODES_API_KEY });
+    const postcode = new URL(request.url).searchParams.get("postcode") ?? "";
+    const { addresses } = await lookupPostcode({ client, postcode });
+    return Response.json(addresses);
+  },
+} satisfies ExportedHandler<Env>;
 ```
 
 ## Dependencies

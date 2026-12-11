@@ -23,9 +23,9 @@ public function resolvePlace(string $place, array $params = []): ResolvePlaceRes
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `$place` | `string` | yes | ID of place suggestion |
-| `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | no | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 

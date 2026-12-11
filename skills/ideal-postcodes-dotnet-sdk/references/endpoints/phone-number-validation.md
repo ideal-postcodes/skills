@@ -31,10 +31,10 @@ Task<PhoneNumberResponse> PhoneNumberValidationAsync(PhoneNumberValidationParams
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `query` | `PhoneNumberValidationParams` | yes | Query parameters. Fields under [Query Parameters](#query-parameters). |
+| `query` | `PhoneNumberValidationParams` | yes | Query parameters. Fields under [Query parameters](#query-parameters). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 Set these on the `query` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments.
 
@@ -47,6 +47,21 @@ Set these on the `query` argument. Each property is the name in PascalCase, such
 ## Response
 
 `PhoneNumberResponse`. Fields are properties in PascalCase, such as `response.Result`; fields this SDK version does not know are kept in `AdditionalProperties`. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/responses).
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `valid` | One of `true`, `false`. |
+| `national_format` | Phone number formatted to local standard. |
+| `international_format` | Phone number formatted to international standard. |
+| `iso_country` | Country code in 3 letter ISO format. |
+| `iso_country_2` | Country code in 2 letter ISO format. |
+| `country` | Full country name. |
+| `current_carrier` | Representation of current phone carrier information like network code, name, country, network type. |
+| `original_carrier` | Representation of original phone carrier information like network code, name, country, network type. |
 
 ## Errors
 

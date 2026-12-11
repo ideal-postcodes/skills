@@ -21,7 +21,7 @@ public function regenerateLicenseeKey(string $key, string $licensee): LicenseeRe
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -46,7 +46,7 @@ require 'vendor/autoload.php';
 
 $client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->regenerateLicenseeKey('ak_test', 'YOUR_LICENSEE_ID');
+$response = $client->regenerateLicenseeKey('ak_test', 'YOUR_LICENSEE_KEY');
 
 echo 'New licensee key: ', $response->result->key, PHP_EOL;
 ```

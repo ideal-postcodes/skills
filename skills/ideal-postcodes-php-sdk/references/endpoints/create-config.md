@@ -21,13 +21,13 @@ public function createConfig(string $key, array $body): ConfigResponse
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
-| `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
+| `$body` | `array` | yes | The JSON request body. Keys under [Request body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Pass these as keys of `$body`.
 

@@ -22,7 +22,7 @@ func (c *Client) RegenerateLicenseeKey(ctx context.Context, key string, licensee
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -51,7 +51,7 @@ import (
 func main() {
 	client := idealpostcodes.NewClient("ak_test",
 		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
-	res, err := client.RegenerateLicenseeKey(context.Background(), "ak_test", "YOUR_LICENSEE_ID")
+	res, err := client.RegenerateLicenseeKey(context.Background(), "ak_test", "YOUR_LICENSEE_KEY")
 	if err != nil {
 		log.Fatal(err)
 	}

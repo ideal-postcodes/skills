@@ -62,6 +62,8 @@ An invalid bias term has no effect.
 
 `country` never takes `United Kingdom`. Pass one of the seven values above.
 
+If your key has PAF Welsh, `country: "Wales"` can return a premise twice, once in English and once in Welsh. Add `dataset: ["paf"]` to keep English addresses only, or `dataset: ["pafw"]` for Welsh only.
+
 A small user postcode covers a group of delivery points, 19 on average and never more than 100. A large user postcode belongs to one address, because of the volume of mail it receives or because it has a PO Box or Selectapost service.
 
 ## Biases

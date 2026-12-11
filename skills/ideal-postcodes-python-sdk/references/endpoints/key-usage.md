@@ -22,13 +22,13 @@ from ideal_postcodes import IdealPostcodes
 
 Call `key_usage` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -37,7 +37,7 @@ Call `key_usage` on the `IdealPostcodes` client. Path parameters are positional;
 | `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 | `licensee` | `str` | no | Uniquely identifies a licensee. |
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import KeyUsageResult
@@ -55,5 +55,5 @@ import os
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
-    usage = client.key_usage("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
+    usage = client.key_usage("ak_test", user_token=os.environ["IDPC_MANAGEMENT_KEY"])
 ```

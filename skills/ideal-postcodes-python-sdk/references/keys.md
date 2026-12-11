@@ -26,7 +26,7 @@ import os
 from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
-    details = client.key_details("ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"])
+    details = client.key_details("ak_test", user_token=os.environ["IDPC_MANAGEMENT_KEY"])
     print(details.lookups_remaining)
 ```
 
@@ -42,7 +42,7 @@ from ideal_postcodes import IdealPostcodes
 with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
     client.update_key_details(
         "ak_test",
-        user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"],
+        user_token=os.environ["IDPC_MANAGEMENT_KEY"],
         daily_limit={"limit": 1000},
         allowed_urls=["https://www.example.com"],
     )
@@ -64,7 +64,7 @@ end = int(time.time() * 1000)
 start = end - 7 * 24 * 60 * 60 * 1000
 
 with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
-    token = os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"]
+    token = os.environ["IDPC_MANAGEMENT_KEY"]
     usage = client.key_usage("ak_test", user_token=token, start=start, end=end)
     csv = client.key_logs("ak_test", user_token=token, start=start, end=end)
 ```

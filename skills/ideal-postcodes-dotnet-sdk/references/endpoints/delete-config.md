@@ -24,7 +24,7 @@ Task<DeleteConfigResponse> DeleteConfigAsync(string key, string config, Cancella
 | `config` | `string` | yes | User-provided configuration object name. |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

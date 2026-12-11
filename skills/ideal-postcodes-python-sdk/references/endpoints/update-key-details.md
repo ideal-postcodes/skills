@@ -18,17 +18,17 @@ from ideal_postcodes import IdealPostcodes
 
 Call `update_key_details` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -97,7 +97,7 @@ class UpdateKeyDetailsDatasets(TypedDict):
     uspscleanse: NotRequired[bool]
 ```
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import UpdateKeyDetailsResult
@@ -118,6 +118,6 @@ from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
     details = client.update_key_details(
-        "ak_test", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"], daily_limit={"limit": 1000}
+        "ak_test", user_token=os.environ["IDPC_MANAGEMENT_KEY"], daily_limit={"limit": 1000}
     )
 ```

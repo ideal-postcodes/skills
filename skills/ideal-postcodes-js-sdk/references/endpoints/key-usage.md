@@ -20,13 +20,13 @@ This operation needs a Management Key. Set it as `userToken` on the client, whic
 import { keyUsage } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -35,7 +35,7 @@ import { keyUsage } from "@ideal-postcodes/sdk";
 | `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 | `licensee` | `string` | no | Uniquely identifies a licensee. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { KeyUsageResponse } from "@ideal-postcodes/sdk";
@@ -57,7 +57,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createIdpcClient, keyUsage } from "@ideal-postcodes/sdk";
 
 export const example = async () => {
-  const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
+  const client = createIdpcClient({ userToken: process.env.IDPC_MANAGEMENT_KEY });
   const { data } = await keyUsage({
     client,
     path: { key: "ak_test" },

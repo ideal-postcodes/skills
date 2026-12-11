@@ -16,18 +16,18 @@ This operation needs a Management Key. Set it as `userToken` on the client, whic
 import { deleteLicensee } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```ts
 import type { DeleteLicenseeResponse } from "@ideal-postcodes/sdk";
@@ -43,10 +43,10 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createIdpcClient, deleteLicensee } from "@ideal-postcodes/sdk";
 
 export const example = async () => {
-  const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
+  const client = createIdpcClient({ userToken: process.env.IDPC_MANAGEMENT_KEY });
   const { data } = await deleteLicensee({
     client,
-    path: { key: "ak_test", licensee: "YOUR_LICENSEE_ID" },
+    path: { key: "ak_test", licensee: "YOUR_LICENSEE_KEY" },
   });
   return data;
 };

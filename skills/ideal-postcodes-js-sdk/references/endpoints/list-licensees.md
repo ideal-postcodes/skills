@@ -16,13 +16,13 @@ This operation needs a Management Key. Set it as `userToken` on the client, whic
 import { listLicensees } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -30,7 +30,7 @@ import { listLicensees } from "@ideal-postcodes/sdk";
 | `limit` | `number` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
 | `query` | `string` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { ListLicenseesResponse } from "@ideal-postcodes/sdk";
@@ -46,7 +46,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createIdpcClient, listLicensees } from "@ideal-postcodes/sdk";
 
 export const example = async () => {
-  const client = createIdpcClient({ userToken: process.env.MANAGEMENT_KEY });
+  const client = createIdpcClient({ userToken: process.env.IDPC_MANAGEMENT_KEY });
   const { data } = await listLicensees({
     client,
     path: { key: "ak_test" },

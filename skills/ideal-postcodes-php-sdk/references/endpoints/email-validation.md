@@ -24,9 +24,9 @@ public function emailValidation(array $params): EmailResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$params` | `array` | yes | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | yes | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 
@@ -38,6 +38,20 @@ Pass these as keys of `$params`.
 ## Response
 
 `IdealPostcodes\Responses\EmailResponse`. Read fields as properties, such as `$response->result`, or as an array with the API's field names. `toArray()` returns the decoded body.
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `result` | One of `deliverable`, `not_deliverable`, `unknown`. |
+| `deliverable` | Returns `true` if the email can be delivered. |
+| `disposable` | Returns `true` if email comes from a disposable email service like temp-mail. |
+| `free` | Returns `true` if the email originates from a free service like Outlook or Gmail. |
+| `role` | Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc. |
+| `catchall` | Returns `true` if this domain accepts all emails regardless of username. |
+| `suggestions` | Returns an array of suggested email addresses if the email address is not deliverable. The suggested emails are not validated. |
 
 ## Errors
 

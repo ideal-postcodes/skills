@@ -23,7 +23,7 @@ Task<ApiKeyDetailsResponse> KeyDetailsAsync(string key, CancellationToken cancel
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

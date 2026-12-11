@@ -22,7 +22,7 @@ func (c *Client) RetrieveConfig(ctx context.Context, key string, config string) 
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `config` | `string` | yes | User-provided configuration object name. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

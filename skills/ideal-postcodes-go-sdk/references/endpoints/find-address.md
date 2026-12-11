@@ -85,7 +85,7 @@ func (c *Client) FindAddress(ctx context.Context, params *FindAddressParams) (*A
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
 | `params` | `*FindAddressParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
@@ -96,7 +96,7 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | `context` | `string` | no | Limits search results, typically within a country. |
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. |
 | `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `bias_ip` | `string` | no | Biases search based on approximate geolocation of IP address. |
+| `bias_ip` | `bool` | no | Biases search based on approximate geolocation of IP address. |
 | `box` | `string` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. |
 | `postcode_outward` | `string` | no | Restrict result set to addresses with a matching outward code. |
 | `postcode` | `string` | no | Restrict result set to matching postcodes only. Can be combined with query to perform a postcode and building number or name search. |
@@ -126,8 +126,8 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | `bias_city` | `string` | no | Boost addresses in the named city, town or locality. Case, spaces and accents are ignored. |
 | `bias_state` | `string` | no | Boost addresses in the named state, province or region. |
 | `bias_state_code` | `string` | no | Boost addresses with a matching state or region code, e.g. `CA`. |
-| `is_pobox` | `string` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
-| `is_business` | `string` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
+| `is_pobox` | `*bool` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
+| `is_business` | `*bool` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
 
 ## Response
 

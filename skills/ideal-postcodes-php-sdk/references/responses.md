@@ -54,7 +54,7 @@ A new value does not break your integration. Fields with a fixed set of values, 
 
 Reading a response never throws. A field the API leaves out or sends as `null` is `null`, or an empty array for a list, whatever its type says. A scalar of another type is converted when nothing is lost, as PHP itself does: `2.0` or `"2"` for an integer, `5` for a string. `2.5` for an integer stays as sent. Any other value of the wrong type is passed through as sent, so the declared types describe the API as documented, not a runtime guarantee.
 
-## Native record
+## Native records
 `native` on an `Address` is the raw record from the address's source dataset, as a class named for the dataset: `PafAddress` for Royal Mail PAF, `AbpAddress` for AddressBase Premium, `UspsAddress` for the United States and so on. The `dataset` field on the address says which. A dataset the SDK does not know yet comes back as a plain array, so a new dataset never breaks your integration. `native` is `null` when the API sends no record.
 
 ```php title="native.php"

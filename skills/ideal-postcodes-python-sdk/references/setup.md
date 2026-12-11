@@ -2,8 +2,12 @@
 
 Install `ideal-postcodes` from PyPI, create one `IdealPostcodes` client with your API key and reuse it for every request.
 
+Requires Python 3.12 or later. Releases are tested on Python 3.12 to 3.15.
+
 ```bash
 pip install ideal-postcodes
+poetry add ideal-postcodes
+uv add ideal-postcodes
 ```
 
 ```python title="client.py"
@@ -30,7 +34,7 @@ Every argument after `api_key` is keyword-only. The SDK sends the API key as `Au
 
 ## Management Key
 
-To read or change your account: key details, usage, logs, licensees and configs. A Management Key begins `uk_` and is on your [account page](https://account.ideal-postcodes.co.uk/account). Pass it to each of those methods as `user_token`. The SDK sends it as `Authorization: Bearer uk_...` in place of the API key, never in the URL.
+To read or change your account: key details, usage, logs, licensees and configs. A Management Key begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. Pass it to each of those methods as `user_token`. The SDK sends it as `Authorization: Bearer uk_...` in place of the API key, never in the URL.
 
 A Management Key controls your account. Load it from a secret store and never ship it to a browser or a mobile app.
 

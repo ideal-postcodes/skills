@@ -16,7 +16,7 @@ from ideal_postcodes import IdealPostcodes
 with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
     licensee = client.create_licensee(
         "ak_test",
-        user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"],
+        user_token=os.environ["IDPC_MANAGEMENT_KEY"],
         name="Example Ltd",
         address="9 Malyons Road, Swanley",
         postcode="BR8 7RE",
@@ -32,9 +32,9 @@ Your licensees must accept Royal Mail's terms of use. Including them in your own
 
 ## Update or cancel a licensee
 
-Pass the key and the licensee's `sl_` key:
+Pass your key and the licensee's `sl_` key:
 
-- `update_licensee` changes the address, postcode, allowed URLs (`whitelist`) or daily limit. The name is fixed once created
+- `update_licensee` changes the address, postcode, allowed URLs (`whitelist`) or daily limit. The name is fixed at creation: the API ignores a new one
 - `regenerate_licensee_key` issues a new `sl_` key. The old one stops working at once
 - `delete_licensee` cancels the licensee. Its key stops working. Contact us to reverse it
 

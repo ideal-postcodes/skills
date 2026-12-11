@@ -73,7 +73,7 @@ func (c *Client) Addresses(ctx context.Context, params *AddressesParams) (*Addre
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
 | `params` | `*AddressesParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
 
@@ -104,7 +104,7 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | `bias_country` | `string` | no | Possible values are England, Scotland, Wales, Northern Ireland, Jersey, Guernsey and Isle of Man. |
 | `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
 | `tags` | `string` | no | A comma separated list of tags to query over. |
-| `remove_organisation` | `string` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `remove_organisation` | `bool` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `dataset` | `[]string` | no | Comma-separated list of datasets to search within. |
 
 ## Response

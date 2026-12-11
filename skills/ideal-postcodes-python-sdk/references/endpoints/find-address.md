@@ -80,11 +80,11 @@ from ideal_postcodes import IdealPostcodes
 
 Call `find_address` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -126,7 +126,7 @@ _None._
 | `is_pobox` | `bool \| Literal['true', 'false'] \| str` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
 | `is_business` | `bool \| Literal['true', 'false'] \| str` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import FindAddressResult

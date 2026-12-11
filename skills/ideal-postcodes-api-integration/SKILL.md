@@ -103,6 +103,14 @@ See [`endpoints/`](./references/endpoints/) for one reference per operation.
 
 See [`mcp.md`](./references/mcp.md) for tool arguments, errors and a raw request.
 
+### Documentation MCP server
+
+`https://docs.ideal-postcodes.co.uk/mcp` is a second MCP server that searches and reads these docs: `search_docs`, then `get_doc` with a result's URL. No key, no cost, and any MCP client connects, not only `2026-07-28` ones. Connect it while writing an integration to check an endpoint, a parameter or an error code against the current docs:
+
+```bash
+claude mcp add --transport http ideal-postcodes-docs https://docs.ideal-postcodes.co.uk/mcp
+```
+
 ## Address Shapes
 
 - **`Address`** - returned by resolve, cleanse and every other single-address endpoint. Always carries `native`. See [`data/address.md`](./references/data/address.md)

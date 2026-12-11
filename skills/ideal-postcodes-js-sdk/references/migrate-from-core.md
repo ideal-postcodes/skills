@@ -1,6 +1,6 @@
 # Migrate from the core clients
 
-`@ideal-postcodes/core-node`, `@ideal-postcodes/core-axios`, `@ideal-postcodes/core-browser` and `@ideal-postcodes/core-interface` are deprecated. They receive no new features. Use [`@ideal-postcodes/sdk`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript) instead. It runs on native `fetch` in browsers and Node.js 22 or later, with no runtime dependencies.
+`@ideal-postcodes/core-node`, `@ideal-postcodes/core-axios`, `@ideal-postcodes/core-browser` and `@ideal-postcodes/core-interface` are deprecated. They receive no new features. Use [`@ideal-postcodes/sdk`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript) instead. It runs on native `fetch` in browsers, Node.js 22 or later, Bun and Cloudflare Workers, with no runtime dependencies.
 
 If you use Address Finder or Postcode Lookup, you need do nothing. The widgets manage their own API client.
 

@@ -22,14 +22,14 @@ Task<LicenseeResponse> UpdateLicenseeAsync(string key, string licensee, UpdateLi
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
-| `body` | `UpdateLicenseeBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
+| `body` | `UpdateLicenseeBody` | yes | The JSON request body. Fields under [Request body](#request-body). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Set these on the `body` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments. A property left `null` is not sent.
 
@@ -56,10 +56,10 @@ using IdealPostcodes;
 
 using var client = new IdealPostcodesClient("ak_test", "uk_test");
 
-var response = await client.UpdateLicenseeAsync("ak_test", "56a11209ebe230380bf104c3", new UpdateLicenseeBody
+var response = await client.UpdateLicenseeAsync("ak_test", "sl_hk71kco54zGSGvF9eXXrvvnMOLLNh", new UpdateLicenseeBody
 {
-    Name = "Acme Limited",
+    Whitelist = ["https://www.example.com"],
 });
 
-Console.WriteLine(response.Result.Name);
+Console.WriteLine(string.Join(", ", response.Result.Whitelist));
 ```

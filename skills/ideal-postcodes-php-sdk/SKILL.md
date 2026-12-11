@@ -10,6 +10,7 @@ references:
   - postcode-lookup.md
   - uprn-lookup.md
   - autocomplete.md
+  - filter-and-bias.md
   - address-cleanse.md
   - email-validation.md
   - phone-validation.md
@@ -55,7 +56,7 @@ Pass the API key to `IdealPostcodes::client()`. Key management (except `keyAvail
 
 ## Laravel
 
-`ideal-postcodes/laravel` reads `IDPC_API_KEY` and `IDPC_MANAGEMENT_KEY` from `.env`, binds the client in the container, so a controller type-hints `IdealPostcodes\Client`, and adds an `IdealPostcodes\Laravel\Facades\IdealPostcodes` facade with every client method as a static call, such as `IdealPostcodes::lookup('BR8 7RE')`. Package discovery registers both; `php artisan vendor:publish --tag=ideal-postcodes-config` exposes the other options. Laravel 12 and 13. See the [Laravel page](https://docs.ideal-postcodes.co.uk/docs/sdks/php/laravel).
+`ideal-postcodes/laravel` reads `IDPC_API_KEY` and `IDPC_MANAGEMENT_KEY` from `.env`, binds the client in the container, so a controller type-hints `IdealPostcodes\Client`, and adds an `IdealPostcodes\Laravel\Facades\IdealPostcodes` facade with every client method as a static call, such as `IdealPostcodes::lookup('BR8 7RE')`. Package discovery registers both; `php artisan vendor:publish --tag=ideal-postcodes-config` exposes the other options. Laravel 12 and 13. In tests, bind a mock PSR-18 client to `Psr\Http\Client\ClientInterface` before the first request; it covers the facade too. The SDK class shares the facade's short name, so build a client to `swap()` in with the fully qualified `\IdealPostcodes\IdealPostcodes::factory()`. See the [Laravel page](https://docs.ideal-postcodes.co.uk/docs/sdks/php/laravel).
 
 ## References
 
@@ -63,6 +64,7 @@ Pass the API key to `IdealPostcodes::client()`. Key management (except `keyAvail
 - [Postcode lookup](./references/postcode-lookup.md)
 - [UPRN lookup](./references/uprn-lookup.md)
 - [Autocomplete](./references/autocomplete.md)
+- [Filter and bias](./references/filter-and-bias.md)
 - [Address cleanse](./references/address-cleanse.md)
 - [Email validation](./references/email-validation.md)
 - [Phone validation](./references/phone-validation.md)

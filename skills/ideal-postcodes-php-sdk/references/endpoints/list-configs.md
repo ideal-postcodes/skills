@@ -22,7 +22,7 @@ public function listConfigs(string $key): ConfigsResponse
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

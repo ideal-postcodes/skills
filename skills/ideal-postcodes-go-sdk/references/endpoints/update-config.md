@@ -25,11 +25,11 @@ func (c *Client) UpdateConfig(ctx context.Context, key string, config string, bo
 | `config` | `string` | yes | User-provided configuration object name. |
 | `body` | `UpdateConfigBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
 

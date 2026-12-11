@@ -24,7 +24,7 @@ Task<LicenseeResponse> RetrieveLicenseeAsync(string key, string licensee, Cancel
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -43,7 +43,7 @@ using IdealPostcodes;
 
 using var client = new IdealPostcodesClient("ak_test", "uk_test");
 
-var response = await client.RetrieveLicenseeAsync("ak_test", "56a11209ebe230380bf104c3");
+var response = await client.RetrieveLicenseeAsync("ak_test", "sl_hk71kco54zGSGvF9eXXrvvnMOLLNh");
 
 Console.WriteLine($"{response.Result.Name}: {response.Result.Key}");
 ```

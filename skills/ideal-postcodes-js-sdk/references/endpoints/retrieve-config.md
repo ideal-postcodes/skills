@@ -14,18 +14,18 @@ See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/retrieve-con
 import { retrieveConfig } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `config` | `string` | yes | User-provided configuration object name. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```ts
 import type { RetrieveConfigResponse } from "@ideal-postcodes/sdk";

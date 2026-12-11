@@ -18,18 +18,18 @@ from ideal_postcodes import IdealPostcodes
 
 Call `update_licensee` on the `IdealPostcodes` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `str` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -46,7 +46,7 @@ class UpdateLicenseeDaily(TypedDict):
     limit: NotRequired[float | None]
 ```
 
-## Response Type
+## Response type
 
 ```python
 from ideal_postcodes.types import UpdateLicenseeResult
@@ -67,6 +67,9 @@ from ideal_postcodes import IdealPostcodes
 
 with IdealPostcodes("ak_test") as client:
     licensee = client.update_licensee(
-        "ak_test", "YOUR_LICENSEE_ID", user_token=os.environ["IDEAL_POSTCODES_MANAGEMENT_KEY"], name="Updated Company"
+        "ak_test",
+        "YOUR_LICENSEE_KEY",
+        user_token=os.environ["IDPC_MANAGEMENT_KEY"],
+        whitelist=["https://www.example.com"],
     )
 ```

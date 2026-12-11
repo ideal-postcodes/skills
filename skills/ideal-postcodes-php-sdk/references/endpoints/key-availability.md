@@ -26,7 +26,7 @@ public function keyAvailability(string $key): ApiKeyResponse
 | ---- | ---- | -------- | ----------- |
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

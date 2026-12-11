@@ -56,13 +56,13 @@ See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) f
 import { postcodes } from "@ideal-postcodes/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `postcode` | `string` | yes | Postcode to retrieve |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -74,7 +74,7 @@ import { postcodes } from "@ideal-postcodes/sdk";
 | `dataset` | `Array<Dataset>` | no | Comma-separated list of datasets to search within. Filters results to only include addresses from the specified datasets. Useful for keys with multiple overlapping datasets enabled (e.g. `paf` and `abp`). |
 | `context` | `string` | no | Limits search results, typically within a country. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { PostcodesResponse } from "@ideal-postcodes/sdk";
