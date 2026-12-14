@@ -36,8 +36,8 @@ Pass these as keys of `$body`.
 | `name` | `string` | no | Licensee individual or organisation name |
 | `address` | `string` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode` | `string` | no | Licensee's postcode |
-| `whitelist` | `string\|list<string>` | no | A list of allowed URLs. An empty list disables the check. |
-| `daily` | `array<string, mixed>` | no |  |
+| `whitelist` | `list<string>` | no | A list of allowed URLs. An empty list disables the check. |
+| `daily` | `array{limit?: int\|null}` | no |  |
 
 ## Response
 

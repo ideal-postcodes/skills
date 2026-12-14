@@ -97,6 +97,8 @@ func main() {
 }
 ```
 
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/go/address-cleanse#match-or-no-match).
+
 ## Strings or numbers
 A few fields arrive as a string from one dataset and a number from another, such as `Longitude`, `Latitude` and `UDPRN` on some types. These are `idealpostcodes.Scalar`, which has four methods:
 

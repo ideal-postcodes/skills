@@ -35,14 +35,14 @@ Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`).
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `name` | `string` | no | A name for the key |
-| `daily_limit` | `map[string]any` | no |  |
-| `monthly_limit` | `map[string]any` | no |  |
-| `individual_limit` | `map[string]any` | no |  |
+| `daily_limit` | `UpdateKeyDetailsDailyLimit` | no |  |
+| `monthly_limit` | `UpdateKeyDetailsMonthlyLimit` | no |  |
+| `individual_limit` | `UpdateKeyDetailsIndividualLimit` | no |  |
 | `allowed_urls` | `[]string` | no | A list of allowed URLs. An empty list disables the check. Up to 10 allowed. |
 | `redact_days` | `int` | no | Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage |
-| `notifications` | `map[string]any` | no |  |
+| `notifications` | `UpdateKeyDetailsNotifications` | no |  |
 | `ip_forwarding` | `bool` | no | Accept IP addresses forwarded in the `IDPC-Source-IP` header |
-| `datasets` | `map[string]any` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
+| `datasets` | `UpdateKeyDetailsDatasets` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
 
 ## Response
 

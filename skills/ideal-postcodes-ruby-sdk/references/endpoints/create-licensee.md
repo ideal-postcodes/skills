@@ -27,7 +27,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 | `address:` | `String` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode:` | `String` | no | Licensee's postcode |
 | `whitelist:` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. |
-| `daily:` | `Hash` | no |  |
+| `daily:` | `{ ?limit: Integer? }` | no |  |
 
 ## Response
 

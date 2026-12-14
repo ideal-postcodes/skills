@@ -44,7 +44,7 @@ $client->updateKeyDetails('ak_test', [
 ]);
 ```
 
-The body uses the API's own field names. `null` inside a nested setting becomes JSON `null`, so `['daily_limit' => ['limit' => null]]` removes the daily limit, `['allowed_urls' => []]` removes the URL restriction and `['notifications' => ['enabled' => false]]` stops notification emails. See [`updateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/update-key-details) for every field.
+The body uses the API's own field names, and its array shape types every nested key, so PHPStan and your IDE know `limit` is an `int` or `null`. A key left out keeps its setting; `null` becomes JSON `null`, so `['daily_limit' => ['limit' => null]]` removes the daily limit, `['allowed_urls' => []]` removes the URL restriction and `['notifications' => ['enabled' => false]]` stops notification emails. See [`updateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/update-key-details) for every field.
 
 ## Usage export
 `keyUsage()` returns totals and a daily breakdown. `keyLogs()` returns each billable lookup as a CSV string. Both take `start` and `end` as UNIX timestamps in milliseconds.

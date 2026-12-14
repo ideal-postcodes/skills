@@ -40,7 +40,24 @@ A Management Key controls your account. Load it from a secret store and never sh
 
 ## Async code
 
-The client is synchronous. From an async application, run calls in a worker thread with `asyncio.to_thread`.
+The client is synchronous. From an async application, run each call in a worker thread with `asyncio.to_thread`, which passes positional and keyword arguments through to the method. One client is safe to share across threads, so concurrent calls can share it.
+
+```python title="async_lookup.py"
+import asyncio
+import os
+
+from ideal_postcodes import IdealPostcodes
+
+async def main() -> None:
+    with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
+        addresses, suggestions = await asyncio.gather(
+            asyncio.to_thread(client.postcodes, "BR8 7RE"),
+            asyncio.to_thread(client.find_address, query="9 Malyons Road"),
+        )
+    print(addresses[0].line_1, suggestions.hits[0].suggestion)
+
+asyncio.run(main())
+```
 
 ## Web apps
 

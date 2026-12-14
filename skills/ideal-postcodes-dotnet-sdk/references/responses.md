@@ -41,6 +41,8 @@ if (result is GbrCleanseMatch match)
 }
 ```
 
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/address-cleanse#match-or-no-match).
+
 ## Values of more than one type
 A few fields can arrive as more than one JSON type, such as a number or a string. They are `Scalar`, which keeps the value as sent. Read it with `AsString()`, `TryGetInt64()`, `TryGetDouble()` or `TryGetBoolean()`, and check `Kind` for the JSON type. In a request body, a `Scalar` takes a number, string or boolean directly, and `Scalar.Null` sends `null`.
 

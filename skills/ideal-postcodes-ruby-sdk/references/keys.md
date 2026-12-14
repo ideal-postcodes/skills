@@ -43,7 +43,7 @@ client.update_key_details(
 )
 ```
 
-Nested settings use the API's own field names. A keyword left out, or passed as `nil`, is not sent. Inside a nested setting `nil` becomes JSON `null`, so `daily_limit: { "limit" => nil }` removes the daily limit, `allowed_urls: []` removes the URL restriction and `notifications: { "enabled" => false }` stops notification emails. See [`update_key_details`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/update-key-details) for every field.
+Nested settings use the API's own field names, as string or symbol keys, and the RBS signatures type every one: `limit` is an `Integer` or `nil`. A keyword left out, or passed as `nil`, is not sent. Inside a nested setting `nil` becomes JSON `null`, so `daily_limit: { "limit" => nil }` removes the daily limit, `allowed_urls: []` removes the URL restriction and `notifications: { "enabled" => false }` stops notification emails. See [`update_key_details`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/update-key-details) for every field.
 
 ## Usage export
 

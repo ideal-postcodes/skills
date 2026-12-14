@@ -34,14 +34,14 @@ Pass these as keys of `$body`.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `name` | `string` | no | A name for the key |
-| `daily_limit` | `array<string, mixed>` | no |  |
-| `monthly_limit` | `array<string, mixed>` | no |  |
-| `individual_limit` | `array<string, mixed>` | no |  |
-| `allowed_urls` | `string\|list<string>` | no | A list of allowed URLs. An empty list disables the check. Up to 10 allowed. |
+| `daily_limit` | `array{limit?: int\|null}` | no |  |
+| `monthly_limit` | `array{limit?: int\|null}` | no |  |
+| `individual_limit` | `array{limit?: int\|null}` | no |  |
+| `allowed_urls` | `list<string>` | no | A list of allowed URLs. An empty list disables the check. Up to 10 allowed. |
 | `redact_days` | `int` | no | Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage |
-| `notifications` | `array<string, mixed>` | no |  |
+| `notifications` | `array{emails?: list<string>, enabled?: bool, balance_threshold?: int\|null, no_balance?: bool, limit_reached?: bool}` | no |  |
 | `ip_forwarding` | `bool` | no | Accept IP addresses forwarded in the `IDPC-Source-IP` header |
-| `datasets` | `array<string, mixed>` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
+| `datasets` | `array{pafa?: bool, pafw?: bool, usps?: bool, hereap?: bool, herehk?: bool, herei?: bool, herem?: bool, heremea?: bool, heremeas?: bool, herena?: bool, hereo?: bool, heresa?: bool, heret?: bool, hereee?: bool, herewe?: bool, phone?: bool, email?: bool, gnaf?: bool, kadaster?: bool, kartverket?: bool, sdfi?: bool, cannar?: bool, fodbosa?: bool, mois?: bool, upujp?: bool, bev?: bool, ban?: bool, swt?: bool, ab?: bool, abp?: bool, nip?: bool, gbrcleanse?: bool, uspscleanse?: bool}` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
 
 ## Response
 

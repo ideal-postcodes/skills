@@ -35,14 +35,14 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `name:` | `String` | no | A name for the key |
-| `daily_limit:` | `Hash` | no |  |
-| `monthly_limit:` | `Hash` | no |  |
-| `individual_limit:` | `Hash` | no |  |
+| `daily_limit:` | `{ ?limit: Integer? }` | no |  |
+| `monthly_limit:` | `{ ?limit: Integer? }` | no |  |
+| `individual_limit:` | `{ ?limit: Integer? }` | no |  |
 | `allowed_urls:` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. Up to 10 allowed. |
 | `redact_days:` | `Integer` | no | Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage |
-| `notifications:` | `Hash` | no |  |
+| `notifications:` | `{ ?emails: Array[String], ?enabled: bool, ?balance_threshold: Integer?, ?no_balance: bool, ?limit_reached: bool }` | no |  |
 | `ip_forwarding:` | `Boolean` | no | Accept IP addresses forwarded in the `IDPC-Source-IP` header |
-| `datasets:` | `Hash` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
+| `datasets:` | `{ ?pafa: bool, ?pafw: bool, ?usps: bool, ?hereap: bool, ?herehk: bool, ?herei: bool, ?herem: bool, ?heremea: bool, ?heremeas: bool, ?herena: bool, ?hereo: bool, ?heresa: bool, ?heret: bool, ?hereee: bool, ?herewe: bool, ?phone: bool, ?email: bool, ?gnaf: bool, ?kadaster: bool, ?kartverket: bool, ?sdfi: bool, ?cannar: bool, ?fodbosa: bool, ?mois: bool, ?upujp: bool, ?bev: bool, ?ban: bool, ?swt: bool, ?ab: bool, ?abp: bool, ?nip: bool, ?gbrcleanse: bool, ?uspscleanse: bool }` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
 
 ## Response
 

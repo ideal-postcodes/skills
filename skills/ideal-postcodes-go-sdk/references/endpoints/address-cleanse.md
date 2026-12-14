@@ -114,12 +114,12 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	switch result := res.Result.Variant().(type) {
-	case *idealpostcodes.GbrCleanseMatch:
-		fmt.Printf("%s, %s\n", result.Match.Line1, result.Match.Postcode)
-		fmt.Println("Confidence:", result.Confidence)
-	case *idealpostcodes.GbrCleanseNoMatch:
-		fmt.Println("No match for", result.Query)
+	// Weak input still returns a GbrCleanseMatch, so check the scores too
+	if match := res.Result.AsGbrCleanseMatch(); match != nil && match.Fit >= 0.8 && match.Confidence >= 0.2 {
+		fmt.Printf("%s, %s\n", match.Match.Line1, match.Match.Postcode)
+		fmt.Println("Confidence:", match.Confidence)
+		return
 	}
+	fmt.Println("No match")
 }
 ```

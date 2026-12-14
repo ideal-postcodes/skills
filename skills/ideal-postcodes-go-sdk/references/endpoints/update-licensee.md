@@ -39,7 +39,7 @@ Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`).
 | `address` | `string` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode` | `string` | no | Licensee's postcode |
 | `whitelist` | `[]string` | no | A list of allowed URLs. An empty list disables the check. |
-| `daily` | `map[string]any` | no |  |
+| `daily` | `UpdateLicenseeDaily` | no |  |
 
 ## Response
 

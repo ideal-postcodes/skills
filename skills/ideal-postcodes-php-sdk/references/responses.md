@@ -46,6 +46,8 @@ if ($result instanceof GbrCleanseMatch) {
 }
 ```
 
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/php/address-cleanse#match-or-no-match).
+
 ## New API values
 
 A new value does not break your integration. Fields with a fixed set of values, such as `premise_match` on a cleanse result, are typed as that set for PHPStan and your IDE, but the SDK does not check them at runtime. A value added to the API after your SDK version arrives as a plain string, so compare against the values you handle and fall through for the rest. A field the API adds is left out of the object, `toArray()` and array access until an SDK version that knows it.

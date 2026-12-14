@@ -78,7 +78,7 @@ func main() {
 	client := idealpostcodes.NewClient("ak_test",
 		idealpostcodes.WithManagementKey(os.Getenv("IDPC_MANAGEMENT_KEY")))
 	_, err := client.UpdateKeyDetails(context.Background(), "ak_test", idealpostcodes.UpdateKeyDetailsBody{
-		DailyLimit:  map[string]any{"limit": 1000},
+		DailyLimit:  &idealpostcodes.UpdateKeyDetailsDailyLimit{Limit: idealpostcodes.Value(1000)},
 		AllowedURLs: new([]string{"https://www.example.com"}),
 	})
 	if err != nil {
@@ -87,7 +87,7 @@ func main() {
 }
 ```
 
-The nested settings (`DailyLimit`, `MonthlyLimit`, `IndividualLimit`, `Notifications`, `Datasets`) are maps keyed by the API's own field names, and a nil value in one is sent as JSON `null`. So `map[string]any{"limit": nil}` removes the daily limit, `new([]string{})` removes the URL restriction and `map[string]any{"enabled": false}` in `Notifications` stops notification emails. See [`UpdateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/update-key-details) for every field.
+The nested settings (`DailyLimit`, `MonthlyLimit`, `IndividualLimit`, `Notifications`, `Datasets`) are structs, and a nil one is left out. Each `Limit` is a `Nullable[int]`: leave it unset to keep the current limit, set `idealpostcodes.Value(1000)` to change it or `idealpostcodes.Null[int]()` to remove it. `new([]string{})` removes the URL restriction and `&idealpostcodes.UpdateKeyDetailsNotifications{Enabled: new(false)}` stops notification emails. See [`UpdateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/update-key-details) for every field.
 
 ## Usage export
 `KeyUsage()` returns totals and a daily breakdown. `KeyLogs()` returns each billable lookup as CSV text. Both take `Start` and `End` as `time.Time`.
