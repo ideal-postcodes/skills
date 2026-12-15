@@ -92,6 +92,44 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.KeyDetailsAsync("ak_test");
+
+Console.WriteLine($"{response.Result.Name}: {response.Result.LookupsRemaining} lookups remaining");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::KeyDetails;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = KeyDetails::new("ak_test");
+    let key = client
+        .key_details(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!(
+        "{}: {} lookups remaining",
+        key.name.unwrap_or_default(),
+        key.lookups_remaining.unwrap_or_default()
+    );
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -111,4 +149,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/key-details)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

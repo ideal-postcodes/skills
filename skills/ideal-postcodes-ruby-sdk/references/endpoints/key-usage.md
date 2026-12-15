@@ -12,7 +12,7 @@ Query at most three tags at once.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-usage) for this endpoint.
 
-This operation needs a Management Key. Pass it as `management_key:` to `IdealPostcodes::Client.new`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup).
+This operation needs a Management Key. Pass it as `management_key:` to `IdealPostcodes::Client.new`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -28,8 +28,8 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `start:` | `Integer` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end:` | `Integer` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
-| `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
+| `end:` | `Integer` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `tags:` | `String, Array<String>` | no | A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`. |
 | `licensee:` | `String` | no | Uniquely identifies a licensee. |
 
 ## Response
@@ -38,7 +38,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
+An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](../errors.md).
 
 ## Example
 

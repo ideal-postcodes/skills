@@ -26,10 +26,10 @@ The postcode and address list endpoints return the older `AddressListItem` shape
 |---|---|---|---|---|
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | string | Indicates the provenance of an address. |  |
-| `country_iso` | yes | string | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | string | 2 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | string | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | string | 2-letter country code (ISO 3166-1) |  |
 | `country` | yes | string | Full country names (ISO 3166) |  |
-| `language` | yes | string | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | string | Language represented by 2-letter ISO Code (639-1) |  |
 | `line_1` | yes | string | First address line. Often contains premise and thoroughfare information. For a commercial premise the first line is the full name of the registered organisation. Never empty. |  |
 | `line_2` | yes | string | Second address line. Often contains thoroughfare and locality information. May be empty. |  |
 | `line_3` | yes | string | Third address line. Takes the address elements left after `line_1` and `line_2` are filled; where the address needs more than three lines the remaining elements are joined into `line_3`, comma separated. May be empty. |  |
@@ -37,7 +37,7 @@ The postcode and address list endpoints return the older `AddressListItem` shape
 | `postcode` | yes | string | Correctly formatted postcode. Capitalised and spaced. Empty (`""`) where the address has no postcode. |  |
 | `county` | yes | string | Whatever county data is available for the address. Normally the postal county. If that is not present it falls back to the administrative county, then to the traditional county. May be empty where none of the three is present. |  |
 | `county_code` | yes | string | Short code representing the county or province. May be empty (`""`) |  |
-| `uprn` | yes | string | UPRN stands for Unique Property Reference Number and is maintained by the Ordnance Survey (OS). Local governments in the UK have allocated a unique number for each land or property. |  |
+| `uprn` | yes | string | UPRN stands for Unique Property Reference Number and is maintained by the Ordnance Survey (OS). Local governments in the UK have allocated a unique number for each piece of land or property. |  |
 | `udprn` | yes | integer \| `""` | UDPRN stands for 'Unique Delivery Point Reference Number'. Royal Mail assigns a unique UDPRN code for each premise on PAF. Simple, unique reference number for each Delivery Point. Unlikely to be reused when an address expires. |  |
 | `umprn` | yes | string \| number | A small minority of individual premises (as identified by a UDPRN) may have multiple occupants behind the same letterbox. These are known as Multiple Residence occupants and can be queried via the Multiple Residence dataset. Simple, unique reference number for each Multiple Residence occupant. |  |
 | `postcode_outward` | yes | string | The first part of a postcode is known as the outward code. e.g. The outward code of BR8 7RE is BR8. Enables mail to be sorted to the correct local area for delivery. This part of the code contains the area and the district to which the mail is to be delivered, e.g. 'PO1', 'SW1A' or 'B23'. |  |

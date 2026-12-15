@@ -6,9 +6,9 @@
 
 **Tags:** Keys
 
-Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`).
+Returns whether an API key can be used now, the search contexts it is licensed for and the context that best matches the caller's IP address. The response reports these as `available`, `contexts` and `context`.
 
-The endpoint accepts API Keys (beginning `ak_`) and sub-licensed keys (beginning `sl_`), and needs no Management Key.
+The endpoint accepts API keys (beginning `ak_`) and sub-licensed keys (beginning `sl_`), and needs no Management Key.
 
 A key that exists but cannot be used, because it has no lookups left or has breached a limit, returns `200` with `"available": false`. An unknown or malformed key returns an error.
 
@@ -96,6 +96,40 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.KeyAvailabilityAsync("ak_test");
+
+Console.WriteLine($"Available: {response.Result.Available}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::KeyAvailability;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let request = KeyAvailability::new("ak_test");
+    let key = client
+        .key_availability(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("Available: {}", key.available.unwrap_or_default());
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -115,4 +149,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/key-availability)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

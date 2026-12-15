@@ -12,7 +12,7 @@ UK postcodes need PAF, Multiple Residence, Not Yet Built, PAF Alias, PAF Welsh, 
 
 An unfound postcode costs no lookup. A postcode that returns addresses costs one.
 
-## Postcode Not Found
+## Postcode not found
 
 Invalid postcodes do not affect your lookup balance. The API returns a `404` response with this body:
 
@@ -40,7 +40,7 @@ A small number of postcodes return more than 100 premises. The API returns 100 a
 
 With Multiple Residence on your key, each household in a shared building is its own row after the building's PAF row. The rows share the building's `udprn` and usually its `uprn`, and differ by `umprn`. Key each row on `umprn` where it is set, not `udprn`.
 
-## Welsh Addresses
+## Welsh addresses
 
 With PAF Welsh on your key, a premise in Wales that has a Welsh address appears twice: once in English and once in Welsh (e.g. post town `Newport` and `Casnewydd`). The two rows share `udprn` and `uprn`. `language` tells them apart (`en` or `cy`). Keep one row per `udprn` and `language` pair, or filter on the language you need.
 
@@ -70,20 +70,20 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `filter` | `string` | no | Comma separated whitelist of address elements to return. |
+| `filter` | `string` | no | Comma-separated list of the address elements to return. |
 | `page` | `int` | no | 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. |
-| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `tags` | `string` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 | `remove_organisation` | `bool` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `dataset` | `[]string` | no | Comma-separated list of datasets to search within. |
 | `context` | `string` | no | Limits search results, typically within a country. |
 
 ## Response
 
-`*idealpostcodes.PostcodeResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses).
+`*idealpostcodes.PostcodeResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](../errors.md).
 
 ## Example
 

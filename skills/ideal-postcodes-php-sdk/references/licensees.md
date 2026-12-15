@@ -2,7 +2,7 @@
 
 A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. `createLicensee()`, `listLicensees()`, `retrieveLicensee()`, `updateLicensee()`, `regenerateLicenseeKey()` and `deleteLicensee()` create, list, read, update, rekey and cancel them.
 
-Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup#management-key).
+Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](./setup.md#management-key).
 
 ## Add a licensee
 Call `createLicensee()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `key`. The other methods identify the licensee by that key.
@@ -44,13 +44,13 @@ do {
 ## Change or cancel
 Pass your key and the licensee's `sl_` key:
 
-- `updateLicensee()` changes the `address`, `postcode`, allowed URLs (`whitelist`) or `daily` limit. The name is fixed at creation: the API ignores a new one
+- `updateLicensee()` changes the `address`, `postcode`, allowed URLs (`whitelist`) or `daily` limit. The name is fixed at creation
 - `regenerateLicenseeKey()` issues a new `sl_` key. The old one stops working at once
 - `deleteLicensee()` cancels the licensee. Its key stops working. Contact us to reverse it
 
 `retrieveLicensee()` returns one licensee by its `sl_` key.
 
 ## Billing
-Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by passing `licensee` to `keyUsage()` or `keyLogs()`. See [API keys](https://docs.ideal-postcodes.co.uk/docs/sdks/php/keys).
+Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by passing `licensee` to `keyUsage()` or `keyLogs()`. See [API keys](./keys.md).
 
-See [`createLicensee()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/create-licensee) and [`listLicensees()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/list-licensees) for the body and parameters.
+See [`createLicensee()`](./endpoints/create-licensee.md) and [`listLicensees()`](./endpoints/list-licensees.md) for the body and parameters.

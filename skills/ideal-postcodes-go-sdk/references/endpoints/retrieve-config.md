@@ -1,6 +1,6 @@
 # `client.RetrieveConfig()`
 
-Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
+Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
 
@@ -28,11 +28,11 @@ _None._
 
 ## Response
 
-`*idealpostcodes.ConfigResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses).
+`*idealpostcodes.ConfigResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](../errors.md).
 
 ## Example
 

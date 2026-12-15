@@ -8,7 +8,7 @@ Returns a key's licensees, oldest first, up to 100 per request. The list omits c
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/list-licensees) for this endpoint.
 
-This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup).
+This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -40,7 +40,7 @@ from ideal_postcodes.types import ListLicenseesResult
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

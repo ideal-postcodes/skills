@@ -92,6 +92,40 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.DeleteConfigAsync("ak_test", "woocommerce");
+
+Console.WriteLine($"Deleted: {response.Result.Deleted}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::DeleteConfig;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = DeleteConfig::new("ak_test", "woocommerce");
+    let result = client
+        .delete_config(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("Deleted: {}", result.deleted.unwrap_or_default());
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -111,4 +145,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/delete-config)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

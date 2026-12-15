@@ -93,4 +93,4 @@ Every method returns `Result<T, ideal_postcodes::Error>`. `Error::Api { status, 
 - [Licensees](./references/licensees.md)
 - [Responses](./references/responses.md): options, `extra`, union and open enums, `StringOrNumber` and native records
 - [Error handling](./references/errors.md)
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

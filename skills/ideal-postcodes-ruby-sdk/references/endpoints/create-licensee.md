@@ -8,7 +8,7 @@ Creates a licensee on a key and returns it with its generated `sl_` key. The key
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/create-licensee) for this endpoint.
 
-This operation needs a Management Key. Pass it as `management_key:` to `IdealPostcodes::Client.new`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup).
+This operation needs a Management Key. Pass it as `management_key:` to `IdealPostcodes::Client.new`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -23,7 +23,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
-| `name:` | `String` | no | Licensee individual or organisation name |
+| `name:` | `String` | no | Licensee individual or company name |
 | `address:` | `String` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode:` | `String` | no | Licensee's postcode |
 | `whitelist:` | `Array<String>` | no | A list of allowed URLs. An empty list disables the check. |
@@ -35,7 +35,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
+An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](../errors.md).
 
 ## Example
 

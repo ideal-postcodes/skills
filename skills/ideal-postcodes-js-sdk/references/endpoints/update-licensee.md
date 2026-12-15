@@ -8,7 +8,7 @@ Updates a licensee's address, postcode, allowed URLs and daily limit. Returns th
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-licensee) for this endpoint.
 
-This operation needs a Management Key. Set it as `userToken` on the client, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/setup).
+This operation needs a Management Key. Set it as `userToken` on the client, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -30,7 +30,7 @@ _None._
 ## Request body
 
 ```ts
-import type { LicenseeEditable } from "@ideal-postcodes/sdk";
+import type { LicenseeUpdate } from "@ideal-postcodes/sdk";
 ```
 
 ## Response type
@@ -47,7 +47,7 @@ import type { Licensee } from "@ideal-postcodes/sdk";
 
 ## Errors
 
-HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` and `message`. Network failures and aborts reject with the runtime's native error. Pass `throwOnError: false` to get `{ data, error }` instead. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
+HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` and `message`. Network failures and aborts reject with the runtime's native error. Pass `throwOnError: false` to get `{ data, error }` instead. See [error handling](../errors.md).
 
 ## Example
 

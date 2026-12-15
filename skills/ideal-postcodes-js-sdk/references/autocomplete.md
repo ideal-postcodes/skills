@@ -39,20 +39,20 @@ Call `find` with the partial address as `query`. It waits for typing to pause, t
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | What `resolve` and [`resolveAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/resolve-address) take |
+| `id` | `string` | What `resolve` and [`resolveAddress`](./endpoints/resolve-address.md) take |
 | `suggestion` | `string` | Text to show the user. Do not parse it: the format may change |
 | `udprn` | `number` | Royal Mail Unique Delivery Point Reference Number. UK hits only |
 | `urls` | `object` | API paths for the full address. Empty outside the UK |
 
 Hits outside the UK carry `id`, `suggestion` and an empty `urls`, with no `udprn`. Check `"udprn" in hit` before reading it.
 
-`find` also takes any other [`findAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/find-address) parameter in the same object, such as `limit`, `context` or a filter. See [filter and bias](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/filter-and-bias) to restrict or rank suggestions by postcode, post town or location.
+`find` also takes any other [`findAddress`](./endpoints/find-address.md) parameter in the same object, such as `limit`, `context` or a filter. See [filter and bias](./filter-and-bias.md) to restrict or rank suggestions by postcode, post town or location.
 
 A newer `find` resolves the previous pending call with `undefined` and aborts its request. `cancel()` does the same without starting another. Superseded calls never reject, so check for `undefined` and return early.
 
 ## Switch country
 
-Load the countries your key can search with [`keyAvailability`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/key-availability), show them in a picker, then pass the chosen code as `context`. A key can be licensed for several countries, such as the UK (`GBR`) and Ireland (`IRL`). The check needs only the API key, so it can run in the browser.
+Load the countries your key can search with [`keyAvailability`](./endpoints/key-availability.md), show them in a picker, then pass the chosen code as `context`. A key can be licensed for several countries, such as the UK (`GBR`) and Ireland (`IRL`). The check needs only the API key, so it can run in the browser.
 
 ```ts title="country-switch.ts"
 import { createIdpcClient, keyAvailability } from "@ideal-postcodes/sdk";
@@ -79,7 +79,7 @@ Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description
 
 ## Resolve a suggestion
 
-Pass the hit to `resolve`. It requests the full address from [`resolveAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/resolve-address) at once, without a debounce.
+Pass the hit to `resolve`. It requests the full address from [`resolveAddress`](./endpoints/resolve-address.md) at once, without a debounce.
 
 `resolve` returns the flat `Address` model, with `line_1`, `line_2`, `line_3`, `post_town` and `postcode`. Its identifiers are `uprn`, a `string` of up to 12 digits, and `udprn`, a `number`, or `""` outside the UK. Use `native` for dataset-specific fields and narrow the union before accessing them. See the [API reference](https://openapi.ideal-postcodes.co.uk) for field definitions.
 
@@ -150,9 +150,9 @@ The cache belongs to one helper instance. Create a new client and helper when cr
 
 ## Errors
 
-HTTP errors reject with [`ApiError`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors). Network failures reject with the runtime's native error. The helper does not cache failed requests. Pass `signal` to `find` or `resolve` to abort a request yourself, and the call rejects with `AbortError`.
+HTTP errors reject with [`ApiError`](./errors.md). Network failures reject with the runtime's native error. The helper does not cache failed requests. Pass `signal` to `find` or `resolve` to abort a request yourself, and the call rejects with `AbortError`.
 
-React and Preact apps can use [TanStack Query](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/react#tanstack-query) for query caching instead.
+React and Preact apps can use [TanStack Query](./react.md#tanstack-query) for query caching instead.
 
 ## Try it
 

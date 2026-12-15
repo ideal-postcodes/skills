@@ -15,12 +15,12 @@ Field names follow the Danish source. Fields the source spells with ASCII substi
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `sdfi` |  |  |
 | `country` | yes | `Denmark` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `DNK` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `DK` | 2 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | `DNK` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `DK` | 2-letter country code (ISO 3166-1) |  |
 | `address` | yes | string | House number uniquely identifying the address along the street. Same value as `husnr`. |  |
 | `line_1` | yes | string | First address line: street name and house number, followed by floor and door for a unit address. |  |
 | `line_2` | yes | string | Second address line: the supplementary city name (`supplerendebynavn`) where present. |  |
-| `language` | yes | `da` | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | `da` | Language represented by 2-letter ISO Code (639-1) |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |
 | `longitude` | yes | string \| number | The longitude of the address or postcode (WGS84). |  |
 | `adresse_id` | yes | string | Unique address identifier assigned by the data supplier. |  |
@@ -33,7 +33,7 @@ Field names follow the Danish source. Fields the source spells with ASCII substi
 | `ændret` | yes | string | Date and time of the last change to the address in Danmarks Adresseregister (DAR). |  |
 | `ikrafttrædelse` | yes | string | Date and time at which the address became valid. |  |
 | `nedlagt` | yes | string | Date and time from which the address is retired or suspended (may be in the future). |  |
-| `vejkode` | yes | string | Four digit street identifier. |  |
+| `vejkode` | yes | string | Four-digit street identifier. |  |
 | `vejnavn` | yes | string | Street name. |  |
 | `adresseringsvejnavn` | yes | string | A possibly shortened version of the street name of no more than 20 characters, used where there is no space for the full street name. |  |
 | `husnr` | yes | string | House number. |  |
@@ -59,11 +59,11 @@ Field names follow the Danish source. Fields the source spells with ASCII substi
 | `ddkn_m100` | yes | string | Identifier of the 100m cell in which the address is located in Det Danske Kvadratnet (DDKN). |  |
 | `ddkn_km1` | yes | string | Identifier of the 1km cell in which the address is located in Det Danske Kvadratnet (DDKN). |  |
 | `ddkn_km10` | yes | string | Identifier of the 10km cell in which the address is located in Det Danske Kvadratnet (DDKN). |  |
-| `kommunekode` | yes | string | Four digit identifier of the municipality in which the address is located. |  |
+| `kommunekode` | yes | string | Four-digit identifier of the municipality in which the address is located. |  |
 | `kommunenavn` | yes | string | Name of the municipality in which the address is located. |  |
 | `landsdelsnuts3` | yes | string | NUTS 3 code of the province in which the address is located. |  |
 | `landsdelsnavn` | yes | string | Name of the province in which the address is located. |  |
-| `regionskode` | yes | string | Four digit identifier of the region in which the address is located. |  |
+| `regionskode` | yes | string | Four-digit identifier of the region in which the address is located. |  |
 | `regionsnavn` | yes | string | Name of the region in which the address is located. |  |
 | `afstemningsområdenummer` | yes | string | Identifier of the polling district in which the address is located. |  |
 | `afstemningsområdenavn` | yes | string | Unique name of the polling district in which the address is located. |  |
@@ -79,7 +79,7 @@ Field names follow the Danish source. Fields the source spells with ASCII substi
 | `sognenavn` | yes | string | Name of the parish in which the address is located. |  |
 | `politikredskode` | yes | string | Identifier of the police district in which the address is located. |  |
 | `politikredsnavn` | yes | string | Name of the police district in which the address is located. |  |
-| `retskredskode` | yes | string | Four digit identifier of the judicial district in which the address is located. |  |
+| `retskredskode` | yes | string | Four-digit identifier of the judicial district in which the address is located. |  |
 | `retskredsnavn` | yes | string | Name of the judicial district in which the address is located. |  |
 | `jordstykke_ejerlavkode` | yes | string | Identifier of a cadastral unit with a single owner. |  |
 | `jordstykke_ejerlavnavn` | yes | string | Name of a cadastral unit with a single owner. |  |

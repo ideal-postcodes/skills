@@ -6,7 +6,7 @@
 
 **Tags:** Configs
 
-Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
+Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.
 
 ## Parameters
 
@@ -92,6 +92,40 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.RetrieveConfigAsync("ak_test", "woocommerce");
+
+Console.WriteLine(response.Result.Payload);
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::RetrieveConfig;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let request = RetrieveConfig::new("ak_test", "woocommerce");
+    let config = client
+        .retrieve_config(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("{}", config.payload.unwrap_or_default());
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -111,4 +145,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/retrieve-config)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

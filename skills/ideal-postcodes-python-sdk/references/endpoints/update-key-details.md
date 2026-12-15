@@ -8,7 +8,7 @@ Updates a key's settings and returns its private details. Only the fields you se
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-key-details) for this endpoint.
 
-This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup).
+This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -95,6 +95,7 @@ class UpdateKeyDetailsDatasets(TypedDict):
     nip: NotRequired[bool]
     gbrcleanse: NotRequired[bool]
     uspscleanse: NotRequired[bool]
+    serp: NotRequired[bool]
 ```
 
 ## Response type
@@ -107,7 +108,7 @@ from ideal_postcodes.types import UpdateKeyDetailsResult
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

@@ -4,49 +4,49 @@ Each API operation is one method on the client, named from its operation ID and 
 
 ## Address Search
 
-- [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/find-address): Returns address suggestions for a partial address, ordered by relevance.
-- [`resolve_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/resolve-address): Returns the complete address for an autocomplete suggestion, identified by its address ID.
+- [`find_address`](./find-address.md): Returns address suggestions for a partial address, ordered by relevance.
+- [`resolve_address`](./resolve-address.md): Returns the complete address for an autocomplete suggestion, identified by its address ID.
 
 ## UK
 
-- [`postcodes`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/postcodes): Returns the complete list of addresses for a postcode.
-- [`address_cleanse`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/address-cleanse): Returns the closest matching address for a freeform address input, with Match Level indicators describing how closely each element of the suggested address matches the input.
-- [`addresses`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/addresses): Returns a list of UK addresses matching the query, ordered by relevance score.
+- [`postcodes`](./postcodes.md): Returns the complete list of addresses for a postcode.
+- [`address_cleanse`](./address-cleanse.md): Returns the closest match for a freeform address, with match levels for each element.
+- [`addresses`](./addresses.md): Returns a list of UK addresses matching the query, ordered by relevance score.
 
 ## Keys
 
-- [`key_availability`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/key-availability): Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`).
-- [`key_details`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/key-details): Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
-- [`update_key_details`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/update-key-details): Updates a key's settings and returns its private details.
-- [`key_usage`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/key-usage): Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
-- [`key_logs`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/key-logs): Returns a CSV of the paid lookups made on a key, with the information recorded against each one.
+- [`key_availability`](./key-availability.md): Returns whether an API key can be used now, the search contexts it is licensed for and the context that best matches the caller's IP address.
+- [`key_details`](./key-details.md): Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
+- [`update_key_details`](./update-key-details.md): Updates a key's settings and returns its private details.
+- [`key_usage`](./key-usage.md): Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
+- [`key_logs`](./key-logs.md): Returns a CSV of the paid lookups made on a key, with the information recorded against each one.
 
 ## Licensees
 
-- [`list_licensees`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/list-licensees): Returns a key's licensees, oldest first, up to 100 per request.
-- [`create_licensee`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/create-licensee): Creates a licensee on a key and returns it with its generated `sl_` key.
-- [`retrieve_licensee`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/retrieve-licensee): Returns a licensee by its `sl_` key.
-- [`delete_licensee`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/delete-licensee): Cancels a licensee.
-- [`update_licensee`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/update-licensee): Updates a licensee's address, postcode, allowed URLs and daily limit.
-- [`regenerate_licensee_key`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/regenerate-licensee-key): Regenerates a licensee's key and returns the licensee with the new key.
+- [`list_licensees`](./list-licensees.md): Returns a key's licensees, oldest first, up to 100 per request.
+- [`create_licensee`](./create-licensee.md): Creates a licensee on a key and returns it with its generated `sl_` key.
+- [`retrieve_licensee`](./retrieve-licensee.md): Returns a licensee by its `sl_` key.
+- [`delete_licensee`](./delete-licensee.md): Cancels a licensee.
+- [`update_licensee`](./update-licensee.md): Updates a licensee's address, postcode, allowed URLs and daily limit.
+- [`regenerate_licensee_key`](./regenerate-licensee-key.md): Regenerates a licensee's key and returns the licensee with the new key.
 
 ## Configs
 
-- [`list_configs`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/list-configs): Returns every configuration stored against a key, oldest first.
-- [`create_config`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/create-config): Creates a named configuration on a key and returns it.
-- [`retrieve_config`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/retrieve-config): Returns a configuration by name.
-- [`delete_config`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/delete-config): Permanently deletes a configuration object.
-- [`update_config`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/update-config): Replaces a configuration's payload and returns the updated configuration.
+- [`list_configs`](./list-configs.md): Returns every configuration stored against a key, oldest first.
+- [`create_config`](./create-config.md): Creates a named configuration on a key and returns it.
+- [`retrieve_config`](./retrieve-config.md): Returns a configuration by name.
+- [`delete_config`](./delete-config.md): Permanently deletes a configuration object.
+- [`update_config`](./update-config.md): Replaces a configuration's payload and returns the updated configuration.
 
 ## Emails
 
-- [`email_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/email-validation): Validates an email address and reports whether it is deliverable.
+- [`email_validation`](./email-validation.md): Validates an email address and reports whether it is deliverable.
 
 ## Phone Numbers
 
-- [`phone_number_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/phone-number-validation): Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
+- [`phone_number_validation`](./phone-number-validation.md): Validates a phone number and returns its country, its national and international formats and the network it was originally assigned to.
 
 ## Place Search
 
-- [`find_place`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/find-place): Returns place suggestions for a query, ranked by relevance.
-- [`resolve_place`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/resolve-place): Returns the full place for a place ID taken from a `/places` suggestion.
+- [`find_place`](./find-place.md): Returns place suggestions for a query, ranked by relevance.
+- [`resolve_place`](./resolve-place.md): Returns the full place for a place ID taken from a `/places` suggestion.

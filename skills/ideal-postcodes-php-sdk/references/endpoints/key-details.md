@@ -8,7 +8,7 @@ Returns private data on a key: remaining lookups, licensed datasets, usage limit
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-details) for this endpoint.
 
-This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup).
+This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -32,7 +32,7 @@ _None._
 
 ## Errors
 
-An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](../errors.md).
 
 ## Example
 

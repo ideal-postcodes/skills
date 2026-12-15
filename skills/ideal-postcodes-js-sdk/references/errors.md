@@ -56,3 +56,16 @@ if (result.error) {
   console.log(result.data.result);
 }
 ```
+
+## Retries
+
+The SDK never retries. A timed-out request may still have been processed, so retries are left to you. Decide from the `ApiError`'s `status` and `code`:
+
+| Status | `code` | Cause | Retry |
+| --- | --- | --- | --- |
+| `429` | `4292` | Too many requests from your IP address | Yes, after its `Retry-After` delay (1 second) |
+| `429` | `4290` | Address cleanse or phone validation ran past its time limit | Once, after a short pause |
+| `429` | `4291` | A key under two days old was flagged as high risk | Never. See [4291](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4291) |
+| `5xx` | any | Server or gateway error | Yes, a bounded number of times |
+
+Retry a network error, such as a `TypeError`, like a `5xx`. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4292) explains each code.

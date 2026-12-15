@@ -6,13 +6,13 @@
 
 **Tags:** Phone Numbers
 
-Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
+Validates a phone number and returns its country, its national and international formats and the network it was originally assigned to.
 
-Requires an API Key licensed for phone validation.
+Requires an API key licensed for phone validation.
 
 Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
 
-Use a test number to test your integration. Each always returns the same response, costs no lookup and needs no phone validation licence.
+Use a test number to test your integration. Each always returns the same response, costs no lookup and works on a key without phone validation.
 
 | Test number | Response |
 | --- | --- |
@@ -27,7 +27,7 @@ Any format of a test number is accepted, such as `447700900000`, `00447700900000
 |---|---|---|---|---|
 | `query` | query | yes | string | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `current_carrier` | query | no | `true` | When set to `true`, the API retrieves and populates the current network of the phone number. |
-| `tags` | query | no | string | A comma separated list of tags to query over. |
+| `tags` | query | no | string | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 
 ## Request Samples
 
@@ -107,6 +107,51 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.PhoneNumberValidationAsync(new PhoneNumberValidationParams("02071128019"));
+
+if (response.Result is PhoneNumber result)
+{
+    Console.WriteLine($"{result.InternationalFormat} ({result.Country})");
+}
+else
+{
+    Console.WriteLine("Invalid phone number");
+}
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::models::PhoneNumberResponseResult;
+use ideal_postcodes::requests::PhoneNumberValidation;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let request = PhoneNumberValidation::new("02071128019");
+    let response = client.phone_number_validation(request).await?;
+    match response.result {
+        Some(PhoneNumberResponseResult::PhoneNumber(phone)) => println!(
+            "{} ({})",
+            phone.international_format.unwrap_or_default(),
+            phone.country.unwrap_or_default()
+        ),
+        _ => println!("Invalid phone number"),
+    }
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -149,4 +194,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/phone-number-validation)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

@@ -1,6 +1,6 @@
 # Filter and bias
 
-Filters restrict address suggestions to matching addresses. Biases rank matching addresses first but still return the rest. Both are keyword arguments to [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/find-address), alongside `query`. See [autocomplete](https://docs.ideal-postcodes.co.uk/docs/sdks/python/autocomplete) for the rest of the flow.
+Filters restrict address suggestions to matching addresses. Biases rank matching addresses first but still return the rest. Both are keyword arguments to [`find_address`](./endpoints/find-address.md), alongside `query`. See [autocomplete](./autocomplete.md) for the rest of the flow.
 
 ## Filter to an area
 
@@ -72,4 +72,4 @@ The API accepts at most 8 filter terms and 5 bias terms per request. `uprn` take
 
 Filters and biases do not change the cost: suggestions are free, and each `resolve_address` costs one lookup.
 
-See [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/find-address) for every parameter and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.
+See [`find_address`](./endpoints/find-address.md) for every parameter and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.

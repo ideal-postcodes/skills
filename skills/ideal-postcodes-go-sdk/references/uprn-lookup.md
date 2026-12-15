@@ -49,7 +49,7 @@ This prints `9 Malyons Road, Hextable, Swanley, BR8 7RE`, then `51.41102, 0.1788
 | `PostTown`, `Postcode` | `string` | Royal Mail post town and formatted postcode |
 | `UPRN` | `string` | Up to 12 digits, so store it as text or an `int64` |
 | `UDPRN` | `Scalar` | Royal Mail delivery point reference for the same premise |
-| `Latitude`, `Longitude` | `Scalar` | WGS84 coordinates. Empty when the address has no location. Read them with `Float64()`; see [strings or numbers](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses#strings-or-numbers) |
+| `Latitude`, `Longitude` | `Scalar` | WGS84 coordinates. Empty when the address has no location. Read them with `Float64()`; see [strings or numbers](./responses.md#strings-or-numbers) |
 
 [Standard Address](https://docs.ideal-postcodes.co.uk/docs/address) lists every field.
 
@@ -65,4 +65,4 @@ Send one request per UPRN: the `UPRN` filter takes a single value. A `Client` is
 ## Cost
 One lookup when the UPRN matches an address. Your key needs one of PAF, Multiple Residence, Not Yet Built, PAF Alias, PAF Welsh, AddressBase or AddressBase Premium.
 
-See [`Addresses()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/addresses) for the other filters, such as `PostcodeOutward` and `PostTown`.
+See [`Addresses()`](./endpoints/addresses.md) for the other filters, such as `PostcodeOutward` and `PostTown`.

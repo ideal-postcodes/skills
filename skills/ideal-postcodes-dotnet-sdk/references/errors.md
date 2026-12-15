@@ -32,7 +32,7 @@ catch (ApiException e)
 }
 ```
 
-The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `LookupAsync()` handles the `4040` case for you and returns the suggestions instead of throwing. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/postcode-lookup).
+The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `LookupAsync()` handles the `4040` case for you and returns the suggestions instead of throwing. See [postcode lookup](./postcode-lookup.md).
 
 ## Other exceptions
 | Exception | When |
@@ -61,3 +61,16 @@ catch (HttpRequestException e)
     Console.Error.WriteLine($"Network: {e.Message}");
 }
 ```
+
+## Retries
+
+The SDK never retries. A timed-out request may still have been processed, so retries are left to you. Decide from the `ApiException`'s `StatusCode` and `Code`:
+
+| Status | `Code` | Cause | Retry |
+| --- | --- | --- | --- |
+| `429` | `4292` | Too many requests from your IP address | Yes, after its `Retry-After` delay (1 second) |
+| `429` | `4290` | Address cleanse or phone validation ran past its time limit | Once, after a short pause |
+| `429` | `4291` | A key under two days old was flagged as high risk | Never. See [4291](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4291) |
+| `5xx` | any | Server or gateway error | Yes, a bounded number of times |
+
+Retry an `HttpRequestException` like a `5xx`, or add a resilience handler to the `HttpClient` you pass in. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4292) explains each code.

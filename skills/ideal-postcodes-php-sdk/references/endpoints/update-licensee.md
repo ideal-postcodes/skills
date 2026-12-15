@@ -8,7 +8,7 @@ Updates a licensee's address, postcode, allowed URLs and daily limit. Returns th
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-licensee) for this endpoint.
 
-This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup).
+This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -34,7 +34,6 @@ Pass these as keys of `$body`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `name` | `string` | no | Licensee individual or organisation name |
 | `address` | `string` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode` | `string` | no | Licensee's postcode |
 | `whitelist` | `list<string>` | no | A list of allowed URLs. An empty list disables the check. |
@@ -46,7 +45,7 @@ Pass these as keys of `$body`.
 
 ## Errors
 
-An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](../errors.md).
 
 ## Example
 

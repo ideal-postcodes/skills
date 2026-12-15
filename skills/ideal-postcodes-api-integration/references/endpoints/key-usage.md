@@ -19,8 +19,8 @@ Query at most three tags at once.
 | `key` | path | yes | string | The API Key. Begins `ak_`. |
 | `user_token` | query | no | string | A secret key used to manage your account and API Keys. It was previously called the user token. |
 | `start` | query | no | integer | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | query | no | integer | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
-| `tags` | query | no | string | A comma separated list of tags to query over. |
+| `end` | query | no | integer | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `tags` | query | no | string | A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`. |
 | `licensee` | query | no | string | Uniquely identifies a licensee. |
 
 ## Request Samples
@@ -100,6 +100,45 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.KeyUsageAsync("ak_test");
+
+foreach (var day in response.Result.DailyCount)
+{
+    Console.WriteLine($"{day.Date}: {day.Count}");
+}
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::KeyUsage;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = KeyUsage::new("ak_test");
+    let usage = client.key_usage(request).await?.result.unwrap_or_default();
+    for day in usage.daily_count.unwrap_or_default() {
+        println!(
+            "{}: {}",
+            day.date.unwrap_or_default(),
+            day.count.unwrap_or_default()
+        );
+    }
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -113,4 +152,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/key-usage)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

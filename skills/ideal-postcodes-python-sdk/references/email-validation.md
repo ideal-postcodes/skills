@@ -41,4 +41,4 @@ One lookup for a checked address. An `unknown` result costs nothing, and neither
 
 Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` result, costs no lookup and needs no email validation licence.
 
-See [`email_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/email-validation) for the parameters.
+See [`email_validation`](./endpoints/email-validation.md) for the parameters.

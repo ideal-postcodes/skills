@@ -1,6 +1,6 @@
 # `client.retrieve_config`
 
-Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
+Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
 
@@ -29,7 +29,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
+An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](../errors.md).
 
 ## Example
 

@@ -40,7 +40,7 @@ Each address is an `AddressListItem`. The readers most forms need:
 
 The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
 
-An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still raise `IdealPostcodes::ApiError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
+An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still raise `IdealPostcodes::ApiError`. See [error handling](./errors.md).
 
 ## Raw response
 
@@ -82,4 +82,4 @@ Pass `filter:` with the fields you need, as a comma-separated string or an array
 lookup = client.lookup("BR8 7RE", filter: %w[line_1 line_2 post_town postcode])
 ```
 
-`lookup` takes every keyword `postcodes` does. Each one is on the [`postcodes`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/postcodes) reference page.
+`lookup` takes every keyword `postcodes` does. Each one is on the [`postcodes`](./endpoints/postcodes.md) reference page.

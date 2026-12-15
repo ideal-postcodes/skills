@@ -61,4 +61,4 @@ Pass the API key to the client. Key management (except `key_availability`), lice
 - [Licensees](./references/licensees.md)
 - [Error handling](./references/errors.md)
 - [Responses, arguments and testing](./references/common.md)
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

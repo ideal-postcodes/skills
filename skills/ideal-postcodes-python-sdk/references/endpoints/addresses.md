@@ -10,7 +10,7 @@ Your key needs at least one of PAF, Multiple Residence, Not Yet Built, PAF Alias
 
 A request that returns at least one address costs a lookup. Empty result sets are free.
 
-## Reverse Geocoding
+## Reverse geocoding
 
 Return the addresses around a point with the `lon` and `lat` parameters. The search radius is 100m and the API sorts addresses by distance from the point.
 
@@ -18,15 +18,15 @@ Return the addresses around a point with the `lon` and `lat` parameters. The sea
 
 Narrow your results with filter parameters that correspond with an address attribute.
 
-For instance, `postcode=sw1a2aa` restricts results to postcode `SW1A 2AA`.
+For instance, a `postcode` filter of `sw1a2aa` restricts results to postcode `SW1A 2AA`.
 
-If a filter term is invalid, e.g. `postcode=SW1A2AAA`, the API returns an empty result set and charges no lookup.
+If a filter term is invalid, such as a `postcode` of `SW1A2AAA`, the API returns an empty result set and charges no lookup.
 
-You can also scope using multiple terms for the same filter with a comma-separated list of terms. E.g. Restrict results to E1, E2 and E3 outward codes: `postcode_outward=e1,e2,e3`. Multiple terms are `OR`'ed, i.e. the matching result sets are combined.
+You can also scope using multiple terms for the same filter with a comma-separated list of terms. For example, a `postcode_outward` of `e1,e2,e3` restricts results to the E1, E2 and E3 outward codes. Multiple terms are `OR`'ed, i.e. the matching result sets are combined.
 
 All filters can accept multiple terms unless stated otherwise below.
 
-Multiple filters can also be combined. E.g. Restrict results to small user organisations in the N postcode area: `su_organisation_indicator=Y&postcode_area=n`. Multiple filters are `AND`'ed, i.e. each additional filter narrows the result set.
+Multiple filters can also be combined. For example, `su_organisation_indicator` set to `Y` with `postcode_area` set to `n` restricts results to small user organisations in the N postcode area. Multiple filters are `AND`'ed, i.e. each additional filter narrows the result set.
 
 A combined maximum of 8 terms is allowed across all filters.
 
@@ -36,25 +36,25 @@ You can boost address results that correspond with a given address attribute. Al
 
 Biased searches, unlike filtered searches, still allow unmatched addresses to appear. They rank lower.
 
-For instance, you can boost addresses with postcode areas `SW` and `SE` by appending `bias_postcode_area=SW,SE`.
+For instance, you can boost addresses in postcode areas `SW` and `SE` by setting `bias_postcode_area` to `SW,SE`.
 
-If a bias term is invalid, e.g. `bias_postcode=SW1A2AAA`, no bias is applied.
+If a bias term is invalid, such as a `bias_postcode` of `SW1A2AAA`, no bias is applied.
 
-You may scope using multiple terms for the same bias with a comma-separated list of terms. E.g. Prefer results in the `E1`, `E2` and `E3` outward codes: `bias_postcode_outward=e1,e2,e3`.
+You may scope using multiple terms for the same bias with a comma-separated list of terms. For example, a `bias_postcode_outward` of `e1,e2,e3` prefers results in the `E1`, `E2` and `E3` outward codes.
 
 All biases can accept multiple terms unless stated otherwise below.
 
 A combined maximum of 5 terms is allowed across all biases.
 
-## Search by Postcode and Building Name or Number
+## Search by postcode and building name or number
 
-Search by postcode and building attribute with the postcode filter and query argument. E.g. For "SW1A 2AA Prime Minister" `/v1/addresses?postcode=sw1a2aa&q=prime minister`.
+Search by postcode and building attribute with the `postcode` filter and the query. For example, to find "SW1A 2AA Prime Minister", set `postcode` to `sw1a2aa` and the query to `prime minister`.
 
 Using a filter means a postcode mismatch returns no results and costs no lookup.
 
 ### Search by UPRN
 
-Search by UPRN using the `uprn` filter and excluding the query argument. E.g. `/v1/addresses?uprn=100`.
+Search by UPRN with the `uprn` filter and no query. For example, set `uprn` to `100`.
 
 ## Endpoint
 
@@ -79,7 +79,7 @@ _None._
 | `query` | `str` | no | Specifies the address to query. |
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
 | `page` | `int` | no | 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. A small number of Multiple Residence postcodes may need pagination (i.e. have more than 100 premises). |
-| `filter` | `str` | no | Comma separated whitelist of address elements to return. E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response. |
+| `filter` | `str` | no | Comma-separated list of the address elements to return. For example, `line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response. |
 | `lon` | `float` | no | Longitude query for reverse geocoding. A valid reverse geocode query also needs a latitude (lat=) query. |
 | `lat` | `float` | no | Latitude query for reverse geocoding. A valid reverse geocode query also needs a longitude (lon=) query. |
 | `postcode_outward` | `str` | no | Restrict result set to addresses with a matching outward code. The outward code is the first half of a postcode. E.g. the outward code for `SW1A 2AA` is `SW1A`. |
@@ -87,11 +87,11 @@ _None._
 | `postcode_area` | `str` | no | Postcode area represents the first one or two non-numeric characters of a postcode. E.g. the postcode area of `SW1A 2AA` is `SW`. Can be combined with query to perform a postcode and building search. |
 | `postcode_sector` | `str` | no | Postcode sector is the outward code plus first numeric of the inward code. E.g. postcode sector of `SW1A 2AA` is `SW1A 2` |
 | `post_town` | `str` | no | Restrict addresses to matching town, city or other locality identifier. |
-| `uprn` | `int` | no | Does not accept comma separated terms. Only a single term is permitted. |
+| `uprn` | `int` | no | Does not accept comma-separated terms. Only a single term is permitted. |
 | `country` | `str` | no | Filters by country name. In the GBR context, the country is never United Kingdom. It is England, Scotland, Wales, Northern Ireland, Jersey, Guernsey or Isle of Man. |
 | `postcode_type` | `str` | no | Useful for separating organisational and residential addresses. |
 | `su_organisation_indicator` | `str` | no | Useful for separating organisational and residential addresses. |
-| `box` | `str` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored. Only one geospatial box can be provided. |
+| `box` | `str` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. Supply 4 comma-separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored. Only one geospatial box can be provided. |
 | `bias_postcode_outward` | `str` | no | Boosts addresses with a matching outward code. The outward code is the first half of a postcode. For instance, the outward code of `SW1A 2AA` is `SW1A`. |
 | `bias_postcode` | `str` | no | Boost addresses which match postcode. Can be combined with query to perform a postcode and building number or name search. |
 | `bias_postcode_area` | `str` | no | Boosts if the first one or two non-numeric characters of a postcode match The postcode areas of SW1A 2AA and N1 6RT are SW and N respectively. |
@@ -100,7 +100,7 @@ _None._
 | `bias_thoroughfare` | `str` | no | Bias by street or thoroughfare name. |
 | `bias_country` | `str` | no | Possible values are England, Scotland, Wales, Northern Ireland, Jersey, Guernsey and Isle of Man. |
 | `bias_lonlat` | `str` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
-| `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `tags` | `str` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. They appear in key logs, and key usage can be filtered by them. |
 | `remove_organisation` | `bool \| Literal['true'] \| str` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, SW1A 1AA`), they are kept and the lines are returned unchanged. Building and farm names (e.g. `hofname`, `adressetilleggsnavn`, `bdg_name`) are not removed. |
 | `dataset` | `list[types.Dataset]` | no | Comma-separated list of datasets to search within. Filters results to only include addresses from the specified datasets. Useful for keys with multiple overlapping datasets enabled (e.g. `paf` and `abp`). |
 
@@ -114,7 +114,7 @@ With `filter`, returns `ProjectedAddressesResult`, whose `hits` are dictionaries
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

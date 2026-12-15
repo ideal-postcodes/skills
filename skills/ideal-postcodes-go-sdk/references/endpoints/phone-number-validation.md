@@ -1,12 +1,12 @@
 # `client.PhoneNumberValidation()`
 
-Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
+Validates a phone number and returns its country, its national and international formats and the network it was originally assigned to.
 
-Requires an API Key licensed for phone validation.
+Requires an API key licensed for phone validation.
 
 Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
 
-Use a test number to test your integration. Each always returns the same response, costs no lookup and needs no phone validation licence.
+Use a test number to test your integration. Each always returns the same response, costs no lookup and works on a key without phone validation.
 
 | Test number | Response |
 | --- | --- |
@@ -43,11 +43,11 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `current_carrier` | `bool` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
-| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `tags` | `string` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 
 ## Response
 
-`*idealpostcodes.PhoneNumberResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses).
+`*idealpostcodes.PhoneNumberResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](../responses.md).
 
 ## Result fields
 
@@ -55,18 +55,18 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 
 | Name | Description |
 | ---- | ----------- |
-| `valid` | One of `true`, `false`. |
+| `valid` | `true`: the number is a valid phone number, described by the other fields. One of `true`, `false`. |
 | `national_format` | Phone number formatted to local standard. |
 | `international_format` | Phone number formatted to international standard. |
-| `iso_country` | Country code in 3 letter ISO format. |
-| `iso_country_2` | Country code in 2 letter ISO format. |
+| `iso_country` | Country code in 3-letter ISO format. |
+| `iso_country_2` | Country code in 2-letter ISO format. |
 | `country` | Full country name. |
 | `current_carrier` | Representation of current phone carrier information like network code, name, country, network type. |
 | `original_carrier` | Representation of original phone carrier information like network code, name, country, network type. |
 
 ## Errors
 
-An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](../errors.md).
 
 ## Example
 

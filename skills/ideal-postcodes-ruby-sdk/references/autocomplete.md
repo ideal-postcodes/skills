@@ -29,7 +29,7 @@ Call `find_address` with the partial address as `query:`. The response holds `re
 
 `id` (`String`) is what `resolve_address` takes. `suggestion` (`String`) is the text to show. `udprn` (`Integer`) is Royal Mail's Unique Delivery Point Reference Number. Hits outside the UK are `Types::AddressSuggestion` objects, with `id`, `suggestion` and an empty `urls` but no `udprn`.
 
-It takes every other [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/find-address) keyword too: `limit:`, `context:` to search another country, and the filters and biases in [filter and bias](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/filter-and-bias), such as `post_town:` or `bias_post_town:`. See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for each one.
+It takes every other [`find_address`](./endpoints/find-address.md) keyword too: `limit:`, `context:` to search another country, and the filters and biases in [filter and bias](./filter-and-bias.md), such as `post_town:` or `bias_post_town:`. See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for each one.
 
 The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `find_address`, so your key never leaves the server. [Server-side typeahead](#server-side-typeahead) shows the routes.
 
@@ -56,7 +56,7 @@ Each entry in `contexts` has `iso_3` (the `context:` code), `iso_2`, `descriptio
 
 ## Resolve a suggestion
 
-Pass the hit's `id` to `resolve_address`. The result is an `Address` with `line_1`, `line_2`, `line_3`, `post_town`, `postcode` and the other standard fields. Its identifiers are `uprn`, a `String` of up to 12 digits, and `udprn`, an `Integer`, or `""` outside the UK. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/responses) for how to read it.
+Pass the hit's `id` to `resolve_address`. The result is an `Address` with `line_1`, `line_2`, `line_3`, `post_town`, `postcode` and the other standard fields. Its identifiers are `uprn`, a `String` of up to 12 digits, and `udprn`, an `Integer`, or `""` outside the UK. See [responses](./responses.md) for how to read it.
 
 `native` holds the raw record from the address's source dataset, when the API returns one. It is `nil` otherwise, so check its class before reading dataset-specific fields.
 
@@ -106,4 +106,4 @@ Suggestions are free. Each `resolve_address` costs one lookup. The API rate limi
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError`. A failed connection raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors). See [`resolve_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/resolve-address) for the parameters.
+An HTTP error raises `IdealPostcodes::ApiError`. A failed connection raises `IdealPostcodes::TransportError`. See [error handling](./errors.md). See [`resolve_address`](./endpoints/resolve-address.md) for the parameters.

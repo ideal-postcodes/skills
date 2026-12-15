@@ -28,7 +28,7 @@ async fn main() {
 }
 ```
 
-`Error` and `Error::Api` are `#[non_exhaustive]`, so patterns end in `..` and a match needs a catch-all arm. [`lookup_postcode()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/postcode-lookup) turns code `4040` into a result with the closest postcodes.
+`Error` and `Error::Api` are `#[non_exhaustive]`, so patterns end in `..` and a match needs a catch-all arm. [`lookup_postcode()`](./postcode-lookup.md) turns code `4040` into a result with the closest postcodes.
 
 The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it.
 
@@ -41,10 +41,10 @@ The message and body can echo the address or postcode you sent, so treat them as
 | `Decode` | A success response whose body is not JSON, or not a JSON object. Holds the body |
 | `Config` | The builder got a base URL or User-Agent that cannot be sent |
 
-A response whose JSON has an unexpected shape is not an error. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses).
+A response whose JSON has an unexpected shape is not an error. See [responses](./responses.md).
 
 ## Timeouts
-A request that runs past the client's [timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/setup#client-options), 30 seconds by default, returns `Error::Transport`. Check `is_timeout()` on the inner error.
+A request that runs past the client's [timeout](./setup.md#client-options), 30 seconds by default, returns `Error::Transport`. Check `is_timeout()` on the inner error.
 
 ```rust title="src/main.rs"
 use std::time::Duration;
@@ -69,4 +69,13 @@ async fn main() -> Result<(), Error> {
 Dropping the future cancels the request, so `tokio::time::timeout` also works for a single call.
 
 ## Retries
-The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Retry `Error::Api` with status `429` or `5xx`, and `Error::Transport`, with a bounded number of attempts.
+The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Decide from `Error::Api`'s `status` and `code`:
+
+| Status | `code` | Cause | Retry |
+| --- | --- | --- | --- |
+| `429` | `4292` | Too many requests from your IP address | Yes, after its `Retry-After` delay (1 second) |
+| `429` | `4290` | Address cleanse or phone validation ran past its time limit | Once, after a short pause |
+| `429` | `4291` | A key under two days old was flagged as high risk | Never. See [4291](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4291) |
+| `5xx` | any | Server or gateway error | Yes, a bounded number of times |
+
+Retry `Error::Transport` like a `5xx`. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4292) explains each code.

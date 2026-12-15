@@ -12,7 +12,7 @@ Query at most three tags at once.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-usage) for this endpoint.
 
-This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup).
+This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -34,8 +34,8 @@ Pass these as keys of `$params`.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
-| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `tags` | `string\|list<string>` | no | A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`. |
 | `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
@@ -44,7 +44,7 @@ Pass these as keys of `$params`.
 
 ## Errors
 
-An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](../errors.md).
 
 ## Example
 

@@ -1,6 +1,6 @@
 # `client.retrieve_config()`
 
-Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
+Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
 
@@ -28,11 +28,11 @@ _None._
 
 ## Response
 
-`models::ConfigResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses).
+`models::ConfigResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors).
+An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](../errors.md).
 
 ## Example
 

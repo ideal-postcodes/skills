@@ -26,7 +26,7 @@ inputs:
 
 # Address Finder for React
 
-React component for the Ideal Postcodes address autocomplete widget. Thin wrapper around the vanilla [`@ideal-postcodes/address-finder`](../ideal-postcodes-address-finder) library — same callbacks, same behavioural options, React-idiomatic surface.
+React component for the Ideal Postcodes address autocomplete widget. Thin wrapper around the vanilla [`@ideal-postcodes/address-finder`](../ideal-postcodes-address-finder/SKILL.md) library — same callbacks, same behavioural options, React-idiomatic surface.
 
 ## Quick Start (default mode — component renders its own input)
 
@@ -84,7 +84,7 @@ Works with shadcn `<Input>`, MUI `<TextField>` (via `inputProps`/`InputProps`), 
 - **`children`** *(optional)* — single React element. When present, wraps that element instead of rendering a default input.
 - **`inputRef`** — ref forwarded to the rendered `<input>`. Ignored when `children` is provided (put your ref on the child instead).
 - **All callbacks** from the underlying `ControllerOptions`: `onAddressRetrieved`, `onAddressSelected`, `onSearchError`, `onSuggestionError`, `onSuggestionsRetrieved`, `onLoaded`, `onFailedCheck`, `onCountrySelected`, `onContextChange`, `onOpen`, `onClose`, `onFocus`, `onBlur`, `onInput`, `onKeyDown`, `onMouseDown`, `onSelect`, `onMounted`, `onRemove`, `onUnhide`, `onAddressPopulated`.
-- **Behavioural options**: `defaultCountry`, `restrictCountries`, `queryOptions`, `resolveOptions`, `removeOrganisation`, `titleizePostTown`, `checkKey`, `format`, `hideToolbar`, `detectCountry`, `injectStyle`, `populateCounty`, `populateOrganisation`, `alignToInput`, `offset`, `fixed`, `aria`, and all `msg*` / `*Class` strings. These map 1:1 to the legacy `ControllerOptions` — see the [`address-finder`](../ideal-postcodes-address-finder) skill for full descriptions.
+- **Behavioural options**: `defaultCountry`, `restrictCountries`, `queryOptions`, `resolveOptions`, `removeOrganisation`, `titleizePostTown`, `checkKey`, `format`, `hideToolbar`, `detectCountry`, `injectStyle`, `populateCounty`, `populateOrganisation`, `alignToInput`, `offset`, `fixed`, `aria`, and all `msg*` / `*Class` strings. These map 1:1 to the legacy `ControllerOptions` — see the [`address-finder`](../ideal-postcodes-address-finder/SKILL.md) skill for full descriptions.
 - **HTML input props** (default mode only): `id`, `name`, `className`, `placeholder`, `disabled`, `required`, `aria-label`, `aria-describedby`, `aria-labelledby`.
 
 ## What's different from the vanilla library
@@ -140,7 +140,7 @@ Everything else carries across unchanged.
 }
 ```
 
-For US addresses (when `format="usa"`), the shape differs — see the `additional-data` reference in the sibling [`address-finder`](../ideal-postcodes-address-finder) skill or the [UK address data guide](https://docs.ideal-postcodes.co.uk/docs/data/paf).
+For US addresses (when `format="usa"`), the shape differs — see the `additional-data` reference in the sibling [`address-finder`](../ideal-postcodes-address-finder/SKILL.md) skill or the [UK address data guide](https://docs.ideal-postcodes.co.uk/docs/data/paf).
 
 ## Country handling
 
@@ -157,7 +157,7 @@ Same options as the vanilla library. Most useful:
 />
 ```
 
-See the [`address-finder`](../ideal-postcodes-address-finder) skill for the full set of country options (`filter-by-country`, `bias-by-postcode`, etc.) — they all work as React props.
+See the [`address-finder`](../ideal-postcodes-address-finder/SKILL.md) skill for the full set of country options (`filter-by-country`, `bias-by-postcode`, etc.) — they all work as React props.
 
 ## Server Components and Streaming
 
@@ -175,7 +175,7 @@ If you need a fully custom UI (your own dropdown, your own suggestion rendering)
 ## Linking out
 
 - Package: [`@ideal-postcodes/react`](https://www.npmjs.com/package/@ideal-postcodes/react) on npm; React guide: [docs.ideal-postcodes.co.uk/docs/address-finder/react](https://docs.ideal-postcodes.co.uk/docs/address-finder/react)
-- Vanilla library skill: [`../ideal-postcodes-address-finder`](../ideal-postcodes-address-finder) — read this for the full options reference, filters, biases, and styling
+- Vanilla library skill: [`../ideal-postcodes-address-finder`](../ideal-postcodes-address-finder/SKILL.md) — read this for the full options reference, filters, biases, and styling
 - Live API docs: [docs.ideal-postcodes.co.uk](https://docs.ideal-postcodes.co.uk)
 - Address types: [UK address data guide](https://docs.ideal-postcodes.co.uk/docs/data/paf)
 

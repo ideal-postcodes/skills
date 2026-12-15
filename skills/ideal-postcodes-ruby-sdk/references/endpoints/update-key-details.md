@@ -8,7 +8,7 @@ Updates a key's settings and returns its private details. Only the fields you se
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-key-details) for this endpoint.
 
-This operation needs a Management Key. Pass it as `management_key:` to `IdealPostcodes::Client.new`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup).
+This operation needs a Management Key. Pass it as `management_key:` to `IdealPostcodes::Client.new`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -42,7 +42,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 | `redact_days:` | `Integer` | no | Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage |
 | `notifications:` | `{ ?emails: Array[String], ?enabled: bool, ?balance_threshold: Integer?, ?no_balance: bool, ?limit_reached: bool }` | no |  |
 | `ip_forwarding:` | `Boolean` | no | Accept IP addresses forwarded in the `IDPC-Source-IP` header |
-| `datasets:` | `{ ?pafa: bool, ?pafw: bool, ?usps: bool, ?hereap: bool, ?herehk: bool, ?herei: bool, ?herem: bool, ?heremea: bool, ?heremeas: bool, ?herena: bool, ?hereo: bool, ?heresa: bool, ?heret: bool, ?hereee: bool, ?herewe: bool, ?phone: bool, ?email: bool, ?gnaf: bool, ?kadaster: bool, ?kartverket: bool, ?sdfi: bool, ?cannar: bool, ?fodbosa: bool, ?mois: bool, ?upujp: bool, ?bev: bool, ?ban: bool, ?swt: bool, ?ab: bool, ?abp: bool, ?nip: bool, ?gbrcleanse: bool, ?uspscleanse: bool }` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
+| `datasets:` | `{ ?pafa: bool, ?pafw: bool, ?usps: bool, ?hereap: bool, ?herehk: bool, ?herei: bool, ?herem: bool, ?heremea: bool, ?heremeas: bool, ?herena: bool, ?hereo: bool, ?heresa: bool, ?heret: bool, ?hereee: bool, ?herewe: bool, ?phone: bool, ?email: bool, ?gnaf: bool, ?kadaster: bool, ?kartverket: bool, ?sdfi: bool, ?cannar: bool, ?fodbosa: bool, ?mois: bool, ?upujp: bool, ?bev: bool, ?ban: bool, ?swt: bool, ?ab: bool, ?abp: bool, ?nip: bool, ?gbrcleanse: bool, ?uspscleanse: bool, ?serp: bool }` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
 
 ## Response
 
@@ -50,7 +50,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
+An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](../errors.md).
 
 ## Example
 

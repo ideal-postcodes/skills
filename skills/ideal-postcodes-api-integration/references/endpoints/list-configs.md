@@ -92,6 +92,49 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.ListConfigsAsync("ak_test");
+
+foreach (var config in response.Result.Configs)
+{
+    Console.WriteLine($"{config.Name}: {config.Payload}");
+}
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::ListConfigs;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = ListConfigs::new("ak_test");
+    let result = client
+        .list_configs(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    for config in result.configs.unwrap_or_default() {
+        println!(
+            "{}: {}",
+            config.name.unwrap_or_default(),
+            config.payload.unwrap_or_default()
+        );
+    }
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -105,4 +148,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/list-configs)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

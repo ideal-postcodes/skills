@@ -13,11 +13,11 @@ Covers Norway (`NOR`) and Svalbard and Jan Mayen (`SJM`). Records come from the 
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `kartverket` |  |  |
 | `country` | yes | `Norway` \| `Svalbard and Jan Mayen` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `NOR` \| `SJM` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `NO` \| `SJ` | 2 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | `NOR` \| `SJM` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `NO` \| `SJ` | 2-letter country code (ISO 3166-1) |  |
 | `line_1` | yes | string | First address line. `adressetilleggsnavn` where present, otherwise the official address text without it. |  |
 | `line_2` | yes | string | Second address line. The official address text without `adressetilleggsnavn`, where line 1 carries that name. |  |
-| `language` | yes | `no` | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | `no` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | Number uniquely identifying the address within its street or farm. `nummer` and `bokstav` for a vegadresse, otherwise the cadastral `gardsnummer`/`bruksnummer`. Any `bruksenhetsnummer_tekst` is appended after a hyphen. |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |
 | `longitude` | yes | string \| number | The longitude of the address or postcode (WGS84). |  |
@@ -49,10 +49,10 @@ Covers Norway (`NOR`) and Svalbard and Jan Mayen (`SJM`). Records come from the 
 | `poststed` | yes | string | Name of postal town according to Posten. |  |
 | `grunnkretsnummer` | yes | string | Identifier consisting of 8 digits, where the first four are the kommunenummer, the next two are the delområdenummer and the last two indicate the grunnkrets. |  |
 | `grunnkretsnavn` | yes | string | Official grunnkrets name from Statistics Norway (SSB). |  |
-| `soknenummer` | yes | string | Unique 8 digit identifier of a parish. |  |
+| `soknenummer` | yes | string | Unique 8-digit identifier of a parish. |  |
 | `soknenavn` | yes | string | Parish name. |  |
 | `organisasjonsnummer` | yes | string | Unique identifier of organisation in the Brønnøysund Register. |  |
-| `tettstednummer` | yes | string | 4 digit code for tettsted (urban settlement). |  |
+| `tettstednummer` | yes | string | 4-digit code for tettsted (urban settlement). |  |
 | `tettstednavn` | yes | string | Name of tettsted (urban settlement). |  |
 | `valgkretsnummer` | yes | string \| integer |  |  |
 | `valgkretsnavn` | yes | string | Name of constituency. |  |

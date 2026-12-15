@@ -1,6 +1,6 @@
 # API keys
 
-The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `KeyAvailability()` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/go/setup#management-key), passed with `WithManagementKey()`.
+The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `KeyAvailability()` need a [Management Key](./setup.md#management-key), passed with `WithManagementKey()`.
 
 ## Key status
 Call `KeyAvailability()`. It needs no credentials and costs nothing, so it suits a health check.
@@ -87,7 +87,7 @@ func main() {
 }
 ```
 
-The nested settings (`DailyLimit`, `MonthlyLimit`, `IndividualLimit`, `Notifications`, `Datasets`) are structs, and a nil one is left out. Each `Limit` is a `Nullable[int]`: leave it unset to keep the current limit, set `idealpostcodes.Value(1000)` to change it or `idealpostcodes.Null[int]()` to remove it. `new([]string{})` removes the URL restriction and `&idealpostcodes.UpdateKeyDetailsNotifications{Enabled: new(false)}` stops notification emails. See [`UpdateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/update-key-details) for every field.
+The nested settings (`DailyLimit`, `MonthlyLimit`, `IndividualLimit`, `Notifications`, `Datasets`) are structs, and a nil one is left out. Each `Limit` is a `Nullable[int]`: leave it unset to keep the current limit, set `idealpostcodes.Value(1000)` to change it or `idealpostcodes.Null[int]()` to remove it. `new([]string{})` removes the URL restriction and `&idealpostcodes.UpdateKeyDetailsNotifications{Enabled: new(false)}` stops notification emails. See [`UpdateKeyDetails()`](./endpoints/update-key-details.md) for every field.
 
 ## Usage export
 `KeyUsage()` returns totals and a daily breakdown. `KeyLogs()` returns each billable lookup as CSV text. Both take `Start` and `End` as `time.Time`.
@@ -130,7 +130,7 @@ func main() {
 }
 ```
 
-Set `Licensee` in the same params to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/go/licensees) usage.
+Set `Licensee` in the same params to report one [licensee's](./licensees.md) usage.
 
 ## Saved configs
-A config is a named JSON string stored against your key, such as the settings for a WooCommerce or Magento plugin. `ListConfigs()`, `CreateConfig()`, `UpdateConfig()` and `DeleteConfig()` need the Management Key. `RetrieveConfig()` needs no credentials, so an integration can read its own config at runtime. See [`CreateConfig()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/create-config) for the body.
+A config is a named JSON string stored against your key, such as the settings for a WooCommerce or Magento plugin. `ListConfigs()`, `CreateConfig()`, `UpdateConfig()` and `DeleteConfig()` need the Management Key. `RetrieveConfig()` needs no credentials, so an integration can read its own config at runtime. See [`CreateConfig()`](./endpoints/create-config.md) for the body.

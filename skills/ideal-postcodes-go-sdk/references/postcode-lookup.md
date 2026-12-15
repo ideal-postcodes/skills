@@ -53,11 +53,11 @@ Each address is an `AddressListItem`. The fields most forms need:
 | `PostTown` | `string` | Royal Mail post town, a routing instruction rather than the nearest town |
 | `Postcode` | `string` | Formatted postcode, e.g. `BR8 7RE` |
 | `UPRN` | `string` | Unique Property Reference Number. A string, since 12 digits need 64 bits. Empty when unavailable |
-| `UDPRN` | `Scalar` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. Read it with `String()` or `Int64()`; see [strings or numbers](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses#strings-or-numbers) |
+| `UDPRN` | `Scalar` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. Read it with `String()` or `Int64()`; see [strings or numbers](./responses.md#strings-or-numbers) |
 
 The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
 
-An unfound postcode costs no lookup. The closest matching postcodes come back in the error body, or none when the input is too far from a valid postcode. Other errors, such as an invalid key or an empty balance, also return `*APIError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+An unfound postcode costs no lookup. The closest matching postcodes come back in the error body, or none when the input is too far from a valid postcode. Other errors, such as an invalid key or an empty balance, also return `*APIError`. See [error handling](./errors.md).
 
 ## Multiple Residence pagination
 The API returns 100 addresses per page, from page `0`. Only a few large Multiple Residence postcodes need more than one page.
@@ -122,4 +122,4 @@ func main() {
 }
 ```
 
-Every parameter is on the [`Postcodes()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/postcodes) reference page.
+Every parameter is on the [`Postcodes()`](./endpoints/postcodes.md) reference page.

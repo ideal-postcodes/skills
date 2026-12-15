@@ -1,6 +1,6 @@
 # `retrieve_config`
 
-Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
+Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.
 
 ## Endpoint
 
@@ -37,7 +37,7 @@ from ideal_postcodes.types import RetrieveConfigResult
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

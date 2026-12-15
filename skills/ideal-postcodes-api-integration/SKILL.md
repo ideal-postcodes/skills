@@ -88,7 +88,7 @@ console.log(data.result); // AddressListItem[]
 - `POST /cleanse/addresses` - Match a freeform address string to a record, scored by `fit` and `confidence`
 - `GET /emails`, `GET /phone_numbers` - Email and phone validation
 
-See [`endpoints/`](./references/endpoints/) for one reference per operation.
+See [`endpoints/`](./references/endpoints/index.md) for one reference per operation.
 
 ## MCP Server
 
@@ -116,14 +116,14 @@ claude mcp add --transport http ideal-postcodes-docs https://docs.ideal-postcode
 - **`Address`** - returned by resolve, cleanse and every other single-address endpoint. Always carries `native`. See [`data/address.md`](./references/data/address.md)
 - **`AddressListItem`** - returned in the arrays from `/postcodes/{postcode}`. Same fields as `Address`, but `native` is absent for the Royal Mail PAF family (`paf`, `mr`, `nyb`, `pafa`, `pafw`) and present for AddressBase and every non-UK dataset. See [`data/address-list-item.md`](./references/data/address-list-item.md)
 - **`dataset`** - names the source of each address (`paf`, `abp`, `usps`, `kadaster`, ...). Read it before reading `native`
-- **`native`** - the raw record from that dataset, exactly as the source supplies it. Its shape depends on `dataset`: a `paf` address carries a [`PafAddress`](./references/data/paf-address.md), a `usps` address a [`UspsAddress`](./references/data/usps-address.md), and so on. Every record type has a reference under [`data/`](./references/data/), each with a field table and an example
+- **`native`** - the raw record from that dataset, exactly as the source supplies it. Its shape depends on `dataset`: a `paf` address carries a [`PafAddress`](./references/data/paf-address.md), a `usps` address a [`UspsAddress`](./references/data/usps-address.md), and so on. Every record type has a reference under [`data/`](./references/data/index.md), each with a field table and an example
 - **International addresses** use the UK layout: city maps to `post_town`, state or province to `county`, and up to three address lines. `udprn` and `umprn` are `0` on a UK dataset without one and `""` outside the UK; use `id` for an identifier present on every address
 
 ## Critical Gotchas
 
 - **Auth header format** - `Authorization: Bearer <your-key>`. Key management routes under `/keys/{key}` take the Management Key instead: `Authorization: Bearer uk_...`. Query-string `?api_key=...` also works. The older `Authorization: api_key="<your-key>"` form still works but is deprecated
 - **API key restrictions** - default keys are restricted to specific domains. Ensure your domain is in the key's allowed list
-- **Rate limits** - each IP is rate limited at 30 requests per second. Tripping the limit returns a 503. Autocomplete adds its own limit of 3,000 requests per 5 minutes per key and IP, reported in the `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers
+- **Rate limits** - each IP is rate limited at 30 requests per second. Tripping the limit returns a 429 with code `4292` and a `Retry-After` header in seconds. Autocomplete adds its own limit of 3,000 requests per 5 minutes per key and IP, reported in the `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers
 - **Free find, paid resolve** - autocomplete suggestions cost nothing; resolving a suggestion costs one lookup. Keys that find without ever resolving are rate limited, then suspended
 - **Resolve by `id`** - a suggestion's `id` is what you pass to the resolve endpoint. Its `urls` object can be ignored
 - **Unfound postcode is free** - `/postcodes/{postcode}` returns `404` with code `4040` and a `suggestions` array of up to 5 nearby postcodes. No lookup is charged
@@ -136,8 +136,8 @@ claude mcp add --transport http ideal-postcodes-docs https://docs.ideal-postcode
 - [`authentication.md`](./references/authentication.md) - header and query auth, key restrictions
 - [`mcp.md`](./references/mcp.md) - MCP server: requirements, tools, billing, errors
 - [`error-codes.md`](./references/error-codes.md) - error code catalogue with fixes
-- [`endpoints/`](./references/endpoints/) - one reference per API operation: parameters, request body, request samples in curl, JavaScript, Python, Ruby and PHP, response schema, response example, status codes
-- [`data/`](./references/data/) - one reference per data model (`Address`, `AddressListItem`, the cleanse match, every `native` dataset record, suggestions, key admin) with field tables, an example and "used by" cross-links
+- [`endpoints/`](./references/endpoints/index.md) - one reference per API operation: parameters, request body, request samples in curl, JavaScript, Python, Ruby and PHP, response schema, response example, status codes
+- [`data/`](./references/data/index.md) - one reference per data model (`Address`, `AddressListItem`, the cleanse match, every `native` dataset record, suggestions, key admin) with field tables, an example and "used by" cross-links
 
 ## Full Spec
 

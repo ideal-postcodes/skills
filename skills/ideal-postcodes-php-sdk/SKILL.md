@@ -70,6 +70,6 @@ Pass the API key to `IdealPostcodes::client()`. Key management (except `keyAvail
 - [Phone validation](./references/phone-validation.md)
 - [API keys](./references/keys.md)
 - [Licensees](./references/licensees.md)
-- [Responses](./references/responses.md): properties, array access, unions and testing with a mock client
+- [Responses](./references/responses.md): properties, array access and unions
 - [Error handling](./references/errors.md)
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

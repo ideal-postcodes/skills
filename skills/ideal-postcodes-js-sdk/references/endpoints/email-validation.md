@@ -2,11 +2,11 @@
 
 Validates an email address and reports whether it is deliverable.
 
-Requires an API Key licensed for email validation. A query over 320 characters is rejected.
+Requires an API key licensed for email validation. A query over 320 characters is rejected.
 
 A validated address decrements your lookup balance. An address the API cannot check returns `unknown` and costs no lookup. An address whose domain does not resolve, or publishes no MX records, returns `not_deliverable` and also costs no lookup. Only those two domain failures populate `suggestions`. Every other response returns an empty list.
 
-Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` response, costs no lookup and needs no email validation licence. The query is matched ignoring case and surrounding whitespace.
+Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` response, costs no lookup and works on a key without email validation. The query is matched ignoring case and surrounding whitespace.
 
 ## Endpoint
 
@@ -30,7 +30,7 @@ _None._
 | ---- | ---- | -------- | ----------- |
 | `api_key` | `string` | no | Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
 | `query` | `string` | yes | Specifies the email address to validate |
-| `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `tags` | `string` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. They appear in key logs, and key usage can be filtered by them. |
 
 ## Response type
 
@@ -44,17 +44,17 @@ import type { EmailValidationResponse } from "@ideal-postcodes/sdk";
 
 | Name | Description |
 | ---- | ----------- |
-| `result` | One of `deliverable`, `not_deliverable`, `unknown`. |
+| `result` | `not_deliverable` when the address was found not to accept email, otherwise `deliverable`. Agrees with `deliverable`. One of `deliverable`, `not_deliverable`, `unknown`. |
 | `deliverable` | Returns `true` if the email can be delivered. |
 | `disposable` | Returns `true` if email comes from a disposable email service like temp-mail. |
 | `free` | Returns `true` if the email originates from a free service like Outlook or Gmail. |
-| `role` | Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc. |
+| `role` | Returns `true` if the address belongs to a role rather than a person, such as `admin`, `support` or `postmaster`. |
 | `catchall` | Returns `true` if this domain accepts all emails regardless of username. |
 | `suggestions` | Returns an array of suggested email addresses if the email address is not deliverable. The suggested emails are not validated. |
 
 ## Errors
 
-HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` and `message`. Network failures and aborts reject with the runtime's native error. Pass `throwOnError: false` to get `{ data, error }` instead. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
+HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` and `message`. Network failures and aborts reject with the runtime's native error. Pass `throwOnError: false` to get `{ data, error }` instead. See [error handling](../errors.md).
 
 ## Example
 

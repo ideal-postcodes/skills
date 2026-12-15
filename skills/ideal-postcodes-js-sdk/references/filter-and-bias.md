@@ -1,6 +1,6 @@
 # Filter and bias
 
-Filters restrict address suggestions to matching addresses. Biases rank matching addresses first but still return the rest. Both are query parameters on [`findAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/find-address), and the [autocomplete helper](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/autocomplete) accepts them alongside `query` in `find`.
+Filters restrict address suggestions to matching addresses. Biases rank matching addresses first but still return the rest. Both are query parameters on [`findAddress`](./endpoints/find-address.md), and the [autocomplete helper](./autocomplete.md) accepts them alongside `query` in `find`.
 
 ## Filter to an area
 
@@ -82,4 +82,4 @@ Separate terms with commas to match any of them, such as `postcode_area: "SW,SE"
 
 The API accepts at most 8 filter terms and 5 bias terms per request. `uprn` takes one term, and `bias_lonlat` takes one circle.
 
-See [`findAddress`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/find-address) for every parameter and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.
+See [`findAddress`](./endpoints/find-address.md) for every parameter and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.

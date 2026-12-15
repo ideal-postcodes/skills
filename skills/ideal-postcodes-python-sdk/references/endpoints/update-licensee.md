@@ -8,7 +8,7 @@ Updates a licensee's address, postcode, allowed URLs and daily limit. Returns th
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-licensee) for this endpoint.
 
-This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup).
+This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -33,7 +33,6 @@ _None._
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `name` | `str` | no | Licensee individual or organisation name |
 | `address` | `str` | no | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode` | `str` | no | Licensee's postcode |
 | `whitelist` | `list[str]` | no | A list of allowed URLs. An empty list disables the check. A request is allowed when its `Origin` or `Referer` header matches an entry. Use one of these formats: - `https://www.example.com` allows one site. Scheme and host must match - `*.example.com` allows the domain and all its subdomains |
@@ -56,7 +55,7 @@ from ideal_postcodes.types import UpdateLicenseeResult
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

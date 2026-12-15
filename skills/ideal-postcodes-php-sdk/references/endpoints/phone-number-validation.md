@@ -1,12 +1,12 @@
 # `$client->phoneNumberValidation()`
 
-Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
+Validates a phone number and returns its country, its national and international formats and the network it was originally assigned to.
 
-Requires an API Key licensed for phone validation.
+Requires an API key licensed for phone validation.
 
 Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
 
-Use a test number to test your integration. Each always returns the same response, costs no lookup and needs no phone validation licence.
+Use a test number to test your integration. Each always returns the same response, costs no lookup and works on a key without phone validation.
 
 | Test number | Response |
 | --- | --- |
@@ -41,7 +41,7 @@ Pass these as keys of `$params`.
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
 | `current_carrier` | `'true'` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
-| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
+| `tags` | `string\|list<string>` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 
 ## Response
 
@@ -53,18 +53,18 @@ Pass these as keys of `$params`.
 
 | Name | Description |
 | ---- | ----------- |
-| `valid` | One of `true`, `false`. |
+| `valid` | `true`: the number is a valid phone number, described by the other fields. One of `true`, `false`. |
 | `national_format` | Phone number formatted to local standard. |
 | `international_format` | Phone number formatted to international standard. |
-| `iso_country` | Country code in 3 letter ISO format. |
-| `iso_country_2` | Country code in 2 letter ISO format. |
+| `iso_country` | Country code in 3-letter ISO format. |
+| `iso_country_2` | Country code in 2-letter ISO format. |
 | `country` | Full country name. |
 | `current_carrier` | Representation of current phone carrier information like network code, name, country, network type. |
 | `original_carrier` | Representation of original phone carrier information like network code, name, country, network type. |
 
 ## Errors
 
-An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](../errors.md).
 
 ## Example
 

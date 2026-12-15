@@ -33,7 +33,7 @@ const client = createIdpcClient({ apiKey: "ak_test" });
 
 ## Request timeout
 
-Set `timeoutMs` on the client. A request that runs longer rejects with a `DOMException` named `TimeoutError`, as described in [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors#timeout-or-cancellation). A per-call `signal` can still cancel the request sooner.
+Set `timeoutMs` on the client. A request that runs longer rejects with a `DOMException` named `TimeoutError`, as described in [error handling](./errors.md#timeout-or-cancellation). A per-call `signal` can still cancel the request sooner.
 
 ```ts title="timeout.ts"
 const client = createIdpcClient({ apiKey: "ak_test", timeoutMs: 30_000 });
@@ -54,7 +54,7 @@ const client = createIdpcClient({
 
 ## Management Key
 
-Set `userToken` to a Management Key only to call the account operations that need it: key details, usage and logs, licensees and configs. Each [operation page](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints) says whether it needs one. A Management Key begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. A Management Key controls your account, so keep it on your server and never use it in a client that runs in the browser. The SDK sends it in the `Authorization` header, and only to operations that accept it.
+Set `userToken` to a Management Key only to call the account operations that need it: key details, usage and logs, licensees and configs. Each [operation page](./endpoints/index.md) says whether it needs one. A Management Key begins `uk_`. Copy it from **User Token** on the Organisation page of [your Ideal Postcodes account](https://account.ideal-postcodes.co.uk/); account admins and developers can see it. A Management Key controls your account, so keep it on your server and never use it in a client that runs in the browser. The SDK sends it in the `Authorization` header, and only to operations that accept it.
 
 A client used only for key operations needs no `apiKey`:
 
@@ -108,7 +108,7 @@ export default {
 
 ## Dependencies
 
-The root package has no runtime dependencies. Install `@tanstack/react-query` or `@tanstack/preact-query` only when using the matching [adapter](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/react#tanstack-query).
+The root package has no runtime dependencies. Install `@tanstack/react-query` or `@tanstack/preact-query` only when using the matching [adapter](./react.md#tanstack-query).
 
 ## Module formats
 

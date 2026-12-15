@@ -1,6 +1,6 @@
 # AddressBase Core Address
 
-An address from Ordnance Survey's AddressBase Core, a flat cut of the approved addresses in Great Britain. Each record is one UPRN drawn from the local authority gazetteers: the National Land and Property Gazetteer for England and Wales, the One Scotland Address Gazetteer for Scotland. It carries the Royal Mail delivery point where one has been matched, property level coordinates, a classification (`classification_code`), the key identifiers (`uprn`, `parent_uprn`, `udprn`, `usrn`, `toid`), the contributing authority (`gss_code`), coordinate quality (`rpc`) and the change the latest supply applied (`change_code`). Ordnance Survey publishes around 35 million records and refreshes them weekly.
+An address from Ordnance Survey's AddressBase Core, a flat cut of the approved addresses in Great Britain. Each record is one UPRN drawn from the local authority gazetteers: the National Land and Property Gazetteer for England and Wales, the One Scotland Address Gazetteer for Scotland. It carries the Royal Mail delivery point where one has been matched, property-level coordinates, a classification (`classification_code`), the key identifiers (`uprn`, `parent_uprn`, `udprn`, `usrn`, `toid`), the contributing authority (`gss_code`), coordinate quality (`rpc`) and the change the latest supply applied (`change_code`). Ordnance Survey publishes around 35 million records and refreshes them weekly.
 
 How it differs from the neighbouring datasets:
 
@@ -15,9 +15,9 @@ How it differs from the neighbouring datasets:
 | Field | Required | Type | Description | Example |
 |---|---|---|---|---|
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
-| `country_iso` | yes | string | 3 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | string | 3-letter country code (ISO 3166-1) |  |
 | `dataset` | yes | `ab` | Indicates the provenance of an address |  |
-| `language` | yes | string | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | string | Language represented by 2-letter ISO Code (639-1) |  |
 | `line_1` | yes | string | First Address Line. Often contains premise and thoroughfare information. In the case of a commercial premise, the first line is always the full name of the registered organisation. Never empty. |  |
 | `line_2` | yes | string | Second Address Line. Often contains thoroughfare and locality information. May be empty |  |
 | `line_3` | yes | string | Third address line. Takes the address elements left after `line_1` and `line_2` are filled; where the address needs more than three lines the remaining elements are joined into `line_3`, comma separated. May be empty. |  |
@@ -34,7 +34,7 @@ How it differs from the neighbouring datasets:
 | `longitude` | yes | number | A value defining the Longitude location in accordance with the ETRS89 coordinate reference system. |  |
 | `single_address_line` | yes | string | A single attribute containing text concatenation of the address elements separated by a comma. |  |
 | `street_name` | yes | string | Street / Road name for the address record. |  |
-| `locality` | yes | string | A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify geographic area where there may be more than one within an administrative area. |  |
+| `locality` | yes | string | A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify a geographic area where there may be more than one within an administrative area. |  |
 | `town_name` | yes | string | Geographical town name assigned by the Local Authority. Note this can differ from the post town assigned by Royal Mail. |  |
 | `delivery_point_suffix` | yes | string | A two-character code uniquely identifying an individual delivery point within a postcode, assigned by Royal Mail. May be empty. |  |
 | `post_town` | yes | string | The town or city in which the Royal Mail sorting office servicing this address record is located. |  |
@@ -50,7 +50,7 @@ How it differs from the neighbouring datasets:
 | `po_box` | yes | string | Text concatenation of 'PO BOX' and the Post Office Box (PO Box) number or 'BFPO' and the British Forces Post Office number. May be empty. |  |
 | `organisation` | yes | string | The organisation name is the business name given, when appropriate, to an address record. May be empty. |  |
 | `country` | yes | string | Full country names (ISO 3166) |  |
-| `county` | yes | string | Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county present. |  |
+| `county` | yes | string | Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county is present. |  |
 | `district` | yes | string | The current district/unitary authority to which the postcode has been assigned. |  |
 | `ward` | yes | string | The current administrative/electoral area to which the postcode has been assigned. May be empty for a small number of addresses. |  |
 | `traditional_county` | yes | string | Traditional counties are provided by the Association of British Counties. It is historical data, and can date from the 1800s. May be empty. |  |

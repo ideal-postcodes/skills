@@ -22,7 +22,6 @@ Content-Type: `application/json` (required)
 
 | Field | Required | Type | Description |
 |---|---|---|---|
-| `name` | no | string | Licensee individual or organisation name |
 | `address` | no | string | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode` | no | string | Licensee's postcode |
 | `whitelist` | no | array<string> | A list of allowed URLs. An empty list disables the check. |
@@ -119,12 +118,54 @@ import (
 func main() {
 	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
 	res, err := client.UpdateLicensee(context.Background(), "ak_test", "sl_ijoiqsxeQgXW2gkiE0X94", idealpostcodes.UpdateLicenseeBody{
-		Daily: map[string]any{"limit": 20000},
+		Daily: &idealpostcodes.UpdateLicenseeDaily{Limit: idealpostcodes.Value(20000)},
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Printf("%+v\n", res.Result)
+}
+```
+
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.UpdateLicenseeAsync("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94", new UpdateLicenseeBody
+{
+    Daily = new UpdateLicenseeDaily { Limit = 20000 },
+});
+
+Console.WriteLine($"{response.Result.Name}: {response.Result.Key}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::{UpdateLicensee, UpdateLicenseeDaily};
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = UpdateLicensee::new("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94")
+        .daily(UpdateLicenseeDaily::new().limit(Some(20000)));
+    let licensee = client
+        .update_licensee(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!(
+        "{}: {}",
+        licensee.name.unwrap_or_default(),
+        licensee.key.unwrap_or_default()
+    );
+    Ok(())
 }
 ```
 
@@ -141,4 +182,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/update-licensee)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

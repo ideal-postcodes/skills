@@ -46,7 +46,7 @@ if ($result instanceof GbrCleanseMatch) {
 }
 ```
 
-A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/php/address-cleanse#match-or-no-match).
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](./address-cleanse.md#match-or-no-match).
 
 ## New API values
 

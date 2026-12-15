@@ -69,7 +69,7 @@ builder.Services.AddHttpClient<IIdealPostcodesClient, IdealPostcodesClient>(http
 Then inject `IIdealPostcodesClient`. It declares every method on the client, so it is also what to mock in tests.
 
 ## Request timeout and cancellation
-Set `Timeout` on the `HttpClient`. The SDK has no timeout of its own. Every method also takes a `CancellationToken` as its last argument, such as the request's `HttpContext.RequestAborted` in ASP.NET Core. A timeout throws `TaskCanceledException` and a cancellation throws `OperationCanceledException`, as described in [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/errors).
+Set `Timeout` on the `HttpClient`. The SDK has no timeout of its own. Every method also takes a `CancellationToken` as its last argument, such as the request's `HttpContext.RequestAborted` in ASP.NET Core. A timeout throws `TaskCanceledException` and a cancellation throws `OperationCanceledException`, as described in [error handling](./errors.md).
 
 ```csharp title="Cancellation.cs"
 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));

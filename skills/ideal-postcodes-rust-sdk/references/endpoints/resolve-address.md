@@ -33,16 +33,16 @@ Required parameters are arguments of the request's `new`; set the others with th
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `String` | no | A comma separated list of tags to query over. |
+| `tags` | `String` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 | `remove_organisation` | `bool` | no | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Response
 
-`models::GbrResolveAddressResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses).
+`models::GbrResolveAddressResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors).
+An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](../errors.md).
 
 ## Example
 

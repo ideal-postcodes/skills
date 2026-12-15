@@ -1,6 +1,6 @@
 # API keys
 
-The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `keyAvailability()` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup#management-key), passed as the second argument to `IdealPostcodes::client()` or through `Factory::withManagementKey()`.
+The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `keyAvailability()` need a [Management Key](./setup.md#management-key), passed as the second argument to `IdealPostcodes::client()` or through `Factory::withManagementKey()`.
 
 ## Key status
 Call `keyAvailability()`. It needs only the API key and costs nothing, so it suits a health check.
@@ -44,7 +44,7 @@ $client->updateKeyDetails('ak_test', [
 ]);
 ```
 
-The body uses the API's own field names, and its array shape types every nested key, so PHPStan and your IDE know `limit` is an `int` or `null`. A key left out keeps its setting; `null` becomes JSON `null`, so `['daily_limit' => ['limit' => null]]` removes the daily limit, `['allowed_urls' => []]` removes the URL restriction and `['notifications' => ['enabled' => false]]` stops notification emails. See [`updateKeyDetails()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/update-key-details) for every field.
+The body uses the API's own field names, and its array shape types every nested key, so PHPStan and your IDE know `limit` is an `int` or `null`. A key left out keeps its setting; `null` becomes JSON `null`, so `['daily_limit' => ['limit' => null]]` removes the daily limit, `['allowed_urls' => []]` removes the URL restriction and `['notifications' => ['enabled' => false]]` stops notification emails. See [`updateKeyDetails()`](./endpoints/update-key-details.md) for every field.
 
 ## Usage export
 `keyUsage()` returns totals and a daily breakdown. `keyLogs()` returns each billable lookup as a CSV string. Both take `start` and `end` as UNIX timestamps in milliseconds.
@@ -63,8 +63,8 @@ foreach ($usage->dailyCount as $day) {
 file_put_contents('lookups.csv', $client->keyLogs('ak_test', $range));
 ```
 
-Pass `licensee` in the same array to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/php/licensees) usage.
+Pass `licensee` in the same array to report one [licensee's](./licensees.md) usage.
 
 ## Saved configs
 
-A config is a named JSON string stored against your key, such as the settings for an e-commerce plugin. `listConfigs()`, `createConfig()`, `updateConfig()` and `deleteConfig()` need the Management Key. `retrieveConfig()` needs no credentials, so an integration can read its own config at runtime. See [`createConfig()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/create-config) for the body.
+A config is a named JSON string stored against your key, such as the settings for an e-commerce plugin. `listConfigs()`, `createConfig()`, `updateConfig()` and `deleteConfig()` need the Management Key. `retrieveConfig()` needs no credentials, so an integration can read its own config at runtime. See [`createConfig()`](./endpoints/create-config.md) for the body.

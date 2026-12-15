@@ -37,4 +37,4 @@ Send one request per UPRN: the `uprn()` filter takes a single value. A `Client` 
 ## Cost
 One lookup when the UPRN matches an address. Your key needs one of PAF, Multiple Residence, Not Yet Built, PAF Alias, PAF Welsh, AddressBase or AddressBase Premium.
 
-See [`addresses()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/addresses) for the other filters, such as `postcode_outward()` and `post_town()`.
+See [`addresses()`](./endpoints/addresses.md) for the other filters, such as `postcode_outward()` and `post_town()`.

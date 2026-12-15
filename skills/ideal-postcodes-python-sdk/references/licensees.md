@@ -2,7 +2,7 @@
 
 A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. The licensee methods create, list, update and cancel them.
 
-Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup#management-key). See the [sublicensing guide](https://docs.ideal-postcodes.co.uk/docs/guides/sublicensing) for how licensing and billing work.
+Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](./setup.md#management-key). See the [sublicensing guide](https://docs.ideal-postcodes.co.uk/docs/guides/sublicensing) for how licensing and billing work.
 
 ## Create a licensee
 
@@ -34,7 +34,7 @@ Your licensees must accept Royal Mail's terms of use. Including them in your own
 
 Pass your key and the licensee's `sl_` key:
 
-- `update_licensee` changes the address, postcode, allowed URLs (`whitelist`) or daily limit. The name is fixed at creation: the API ignores a new one
+- `update_licensee` changes the address, postcode, allowed URLs (`whitelist`) or daily limit. The name is fixed at creation
 - `regenerate_licensee_key` issues a new `sl_` key. The old one stops working at once
 - `delete_licensee` cancels the licensee. Its key stops working. Contact us to reverse it
 

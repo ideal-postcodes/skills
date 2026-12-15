@@ -12,7 +12,7 @@ Query at most three tags at once.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-usage) for this endpoint.
 
-This operation needs a Management Key. Set it with `Client::builder().management_key(...)`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/setup).
+This operation needs a Management Key. Set it with `Client::builder().management_key(...)`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -34,17 +34,17 @@ Required parameters are arguments of the request's `new`; set the others with th
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `start` | `i64` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `i64` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
-| `tags` | `String` | no | A comma separated list of tags to query over. |
+| `end` | `i64` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `tags` | `String` | no | A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`. |
 | `licensee` | `String` | no | Uniquely identifies a licensee. |
 
 ## Response
 
-`models::ApiKeyUsageResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses).
+`models::ApiKeyUsageResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors).
+An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](../errors.md).
 
 ## Example
 

@@ -43,9 +43,9 @@ A valid number returns `PhoneNumberResponseResult::PhoneNumber` with:
 An invalid number returns `InvalidPhoneNumber` with `valid` `Some(false)` and no other fields. It is not an error, so match on the variant before reading the formats.
 
 ## Current network
-Set `current_carrier(true)` on the request to fill `current_carrier` on the result as well. A number can move to another network, so `original_carrier` alone can be out of date. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/setup#client-options).
+Set `current_carrier(true)` on the request to fill `current_carrier` on the result as well. A number can move to another network, so `original_carrier` alone can be out of date. The extra check can be slow, depending on the network, so allow for it in your [request timeout](./setup.md#client-options).
 
 ## Cost
 One lookup per request, including numbers that are invalid or fail to parse.
 
-See [`phone_number_validation()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/phone-number-validation) for the parameters and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.
+See [`phone_number_validation()`](./endpoints/phone-number-validation.md) for the parameters and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.

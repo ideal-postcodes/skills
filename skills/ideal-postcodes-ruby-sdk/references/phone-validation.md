@@ -33,10 +33,10 @@ An invalid number returns an `InvalidPhoneNumber` with `valid` `false` and every
 
 ## Current network
 
-Add `current_carrier: true` alongside `query:` to fill `current_carrier` as well. A number can move to another network, so `original_carrier` alone can be out of date. Without the flag, `current_carrier` is still a `Carrier`, with every reader `nil`. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#request-timeout).
+Add `current_carrier: true` alongside `query:` to fill `current_carrier` as well. A number can move to another network, so `original_carrier` alone can be out of date. Without the flag, `current_carrier` is still a `Carrier`, with every reader `nil`. The extra check can be slow, depending on the network, so allow for it in your [request timeout](./setup.md#request-timeout).
 
 ## Cost
 
 One lookup per request, including numbers that are invalid or fail to parse.
 
-See [`phone_number_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/phone-number-validation) for the keywords and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.
+See [`phone_number_validation`](./endpoints/phone-number-validation.md) for the keywords and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.

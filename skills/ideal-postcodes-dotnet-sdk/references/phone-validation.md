@@ -31,7 +31,7 @@ A valid number returns a `PhoneNumber` with:
 An invalid number returns an `InvalidPhoneNumber` with `Valid` `false` and every other property null. It is not an error, so check the class before reading the formats. `Valid` is on `IPhoneNumberResponseResult`.
 
 ## Current network
-Set `CurrentCarrier = "true"` on the parameters to fill `CurrentCarrier` on the result as well. A number can move to another network, so `OriginalCarrier` alone can be out of date. The extra check can be slow, depending on the network, so allow for it in your [request timeout](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/setup#request-timeout-and-cancellation).
+Set `CurrentCarrier = "true"` on the parameters to fill `CurrentCarrier` on the result as well. A number can move to another network, so `OriginalCarrier` alone can be out of date. The extra check can be slow, depending on the network, so allow for it in your [request timeout](./setup.md#request-timeout-and-cancellation).
 
 ```csharp title="Carrier.cs"
 var result = (await client.PhoneNumberValidationAsync(new PhoneNumberValidationParams("+44 20 7112 8019") { CurrentCarrier = "true" })).Result;
@@ -40,4 +40,4 @@ var result = (await client.PhoneNumberValidationAsync(new PhoneNumberValidationP
 ## Cost
 One lookup per request, including numbers that are invalid or fail to parse.
 
-See [`PhoneNumberValidationAsync()`](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/endpoints/phone-number-validation) for the parameters and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.
+See [`PhoneNumberValidationAsync()`](./endpoints/phone-number-validation.md) for the parameters and the [phone validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/phone-validation) for how the checks work.

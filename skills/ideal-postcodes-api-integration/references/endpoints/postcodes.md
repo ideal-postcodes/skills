@@ -18,7 +18,7 @@ UK postcodes need PAF, Multiple Residence, Not Yet Built, PAF Alias, PAF Welsh, 
 
 An unfound postcode costs no lookup. A postcode that returns addresses costs one.
 
-## Postcode Not Found
+## Postcode not found
 
 Invalid postcodes do not affect your lookup balance. The API returns a `404` response with this body:
 
@@ -46,7 +46,7 @@ A small number of postcodes return more than 100 premises. The API returns 100 a
 
 With Multiple Residence on your key, each household in a shared building is its own row after the building's PAF row. The rows share the building's `udprn` and usually its `uprn`, and differ by `umprn`. Key each row on `umprn` where it is set, not `udprn`.
 
-## Welsh Addresses
+## Welsh addresses
 
 With PAF Welsh on your key, a premise in Wales that has a Welsh address appears twice: once in English and once in Welsh (e.g. post town `Newport` and `Casnewydd`). The two rows share `udprn` and `uprn`. `language` tells them apart (`en` or `cy`). Keep one row per `udprn` and `language` pair, or filter on the language you need.
 
@@ -55,9 +55,9 @@ With PAF Welsh on your key, a premise in Wales that has a Welsh address appears 
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
 | `postcode` | path | yes | string | Postcode to retrieve |
-| `filter` | query | no | string | Comma separated whitelist of address elements to return. |
+| `filter` | query | no | string | Comma-separated list of the address elements to return. |
 | `page` | query | no | integer | 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. |
-| `tags` | query | no | string | A comma separated list of tags to query over. |
+| `tags` | query | no | string | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 | `remove_organisation` | query | no | `true` | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `dataset` | query | no | array | Comma-separated list of datasets to search within. |
 | `context` | query | no | string | Limits search results, typically within a country. |
@@ -136,6 +136,45 @@ func main() {
 		log.Fatal(err)
 	}
 	fmt.Printf("%+v\n", res.Result)
+}
+```
+
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.PostcodesAsync("SW1A2AA");
+
+foreach (var address in response.Result)
+{
+    Console.WriteLine($"{address.Line1}, {address.PostTown}, {address.Postcode}");
+}
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::Postcodes;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let response = client.postcodes(Postcodes::new("SW1A2AA")).await?;
+    for address in response.result.unwrap_or_default() {
+        println!(
+            "{}, {}, {}",
+            address.line_1.unwrap_or_default(),
+            address.post_town.unwrap_or_default(),
+            address.postcode.unwrap_or_default()
+        );
+    }
+    Ok(())
 }
 ```
 
@@ -218,4 +257,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/postcodes)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

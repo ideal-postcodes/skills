@@ -25,7 +25,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `place` | `String` | yes | ID of place suggestion |
-| `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
+| `tags:` | `String, Array<String>` | no | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 
 ## Response
 
@@ -33,7 +33,7 @@ Path parameters are positional. Names ending in `:` are keyword arguments, sent 
 
 ## Errors
 
-An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/errors).
+An HTTP error raises `IdealPostcodes::ApiError` with the HTTP `status`, the API error `code` and the decoded `body`. A transport failure raises `IdealPostcodes::TransportError`. See [error handling](../errors.md).
 
 ## Example
 

@@ -13,10 +13,10 @@ Fields are grouped by the BAG object they originate from: the verblijfsobject (u
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `kadaster` | Dataset the address originates from. |  |
 | `country` | yes | `Netherlands` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `NLD` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `NL` | 2 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | `NLD` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `NL` | 2-letter country code (ISO 3166-1) |  |
 | `line_1` | yes | string | First address line: street name followed by house number. |  |
-| `language` | yes | `nl` | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | `nl` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | House number, uniquely identifying the address along the specified street. Combines huisnummer, huisletter and huisnummertoevoeging. |  |
 | `identificatie` | yes | string | The unique identifier of a BAG verblijfsobject. |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |

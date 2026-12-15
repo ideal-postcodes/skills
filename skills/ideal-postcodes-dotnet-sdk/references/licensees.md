@@ -2,7 +2,7 @@
 
 A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. The licensee methods create, list, update and cancel them.
 
-Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/setup#management-key).
+Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](./setup.md#management-key).
 
 ## Add a licensee
 Call `CreateLicenseeAsync()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `Key`. The other methods identify the licensee by that key.
@@ -50,13 +50,13 @@ do
 ## Change or cancel
 Pass your key and the licensee's `sl_` key:
 
-- `UpdateLicenseeAsync()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name is fixed at creation: the API ignores a new one
+- `UpdateLicenseeAsync()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name is fixed at creation
 - `RegenerateLicenseeKeyAsync()` issues a new `sl_` key. The old one stops working at once
 - `DeleteLicenseeAsync()` cancels the licensee. Its key stops working. Contact us to reverse it
 
 `RetrieveLicenseeAsync()` returns one licensee by its `sl_` key.
 
 ## Billing
-Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by setting `Licensee` on the parameters of `KeyUsageAsync()` or `KeyLogsAsync()`. See [API keys](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/keys).
+Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by setting `Licensee` on the parameters of `KeyUsageAsync()` or `KeyLogsAsync()`. See [API keys](./keys.md).
 
-See [`CreateLicenseeAsync()`](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/endpoints/create-licensee) and [`ListLicenseesAsync()`](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/endpoints/list-licensees) for the body and parameters.
+See [`CreateLicenseeAsync()`](./endpoints/create-licensee.md) and [`ListLicenseesAsync()`](./endpoints/list-licensees.md) for the body and parameters.

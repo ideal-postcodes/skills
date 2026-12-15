@@ -48,11 +48,11 @@ The fields most forms need on each `AddressListItem`. Every field is an `Option`
 | `post_town` | `String` | Royal Mail post town, a routing instruction rather than the nearest town |
 | `postcode` | `String` | Formatted postcode, e.g. `BR8 7RE` |
 | `uprn` | `String` | Unique Property Reference Number. Empty when unavailable |
-| `udprn` | `StringOrNumber` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. It implements `Display`; see [strings or numbers](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses#strings-or-numbers) |
+| `udprn` | `StringOrNumber` | Royal Mail Unique Delivery Point Reference Number. `0` when a UK dataset has none, `""` outside the UK. It implements `Display`; see [strings or numbers](./responses.md#strings-or-numbers) |
 
 The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
 
-An unfound postcode costs no lookup. `suggestions` is empty when the input is too far from a valid postcode. Other errors, such as an invalid key or an empty balance, return `Err`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors).
+An unfound postcode costs no lookup. `suggestions` is empty when the input is too far from a valid postcode. Other errors, such as an invalid key or an empty balance, return `Err`. See [error handling](./errors.md).
 
 ## Multiple Residence pagination
 The API returns 100 addresses per page, from page `0`. Only a few large Multiple Residence postcodes need more than one page. Set `page()` on the request and loop until you hold `total` addresses.
@@ -103,4 +103,4 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 }
 ```
 
-Every parameter is on the [`postcodes()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/postcodes) reference page.
+Every parameter is on the [`postcodes()`](./endpoints/postcodes.md) reference page.

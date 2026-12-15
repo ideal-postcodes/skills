@@ -72,4 +72,4 @@ The result also scores each element separately, in `OrganisationMatch`, `Premise
 ## Cost
 Every result with an address in `match` costs one lookup, whatever its confidence, so a junk row that comes back as a weak match is charged. A no-match costs nothing.
 
-See [`AddressCleanseAsync()`](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/endpoints/address-cleanse) for the body and parameters.
+See [`AddressCleanseAsync()`](./endpoints/address-cleanse.md) for the body and parameters.

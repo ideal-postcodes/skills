@@ -25,7 +25,7 @@ const client = createIdpcClient({ apiKey: "ak_test" });
 const { addresses } = await lookupPostcode({ client, postcode: "BR8 7RE" });
 ```
 
-Like the core version, the SDK's [`lookupPostcode`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/postcode-lookup) returns empty `addresses` for an unknown postcode instead of throwing, with the closest postcodes in `suggestions`. The lower-level `postcodes` throws an `ApiError` with code `4040`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
+Like the core version, the SDK's [`lookupPostcode`](./postcode-lookup.md) returns empty `addresses` for an unknown postcode instead of throwing, with the closest postcodes in `suggestions`. The lower-level `postcodes` throws an `ApiError` with code `4040`. See [error handling](./errors.md).
 
 ## Function mapping
 
@@ -34,10 +34,10 @@ Like the core version, the SDK's [`lookupPostcode`](https://docs.ideal-postcodes
 | `new Client({ api_key })` | `createIdpcClient({ apiKey })` |
 | `lookupPostcode({ client, postcode })` | `lookupPostcode({ client, postcode })`, then `addresses` |
 | `lookupAddress({ client, query })` | `addresses({ client, query: { query } })`, then `data.result.hits` |
-| `autocomplete.list` / `autocomplete.resolve` | `findAddress` / `resolveAddress`, or [`createAutocomplete`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/autocomplete) |
+| `autocomplete.list` / `autocomplete.resolve` | `findAddress` / `resolveAddress`, or [`createAutocomplete`](./autocomplete.md) |
 | `checkKeyUsability` / `keys.retrieve` | `keyAvailability({ client, path: { key } })` |
 | `IdpcRequestFailedError` and other error classes | `ApiError`, with `status`, `code` and `message` |
 
 `createIdpcClient` also takes `baseUrl`, `fetch`, `headers` and `timeoutMs`. Pass `throwOnError: false` to an operation to get `{ data, error }` instead of a rejection.
 
-Every operation has its own [reference page](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints).
+Every operation has its own [reference page](./endpoints/index.md).

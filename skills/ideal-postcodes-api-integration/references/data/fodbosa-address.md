@@ -20,9 +20,9 @@ Conventions:
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `fodbosa` | Dataset the address originates from. |  |
 | `country` | yes | `Belgium` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `BEL` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `BE` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `de` \| `fr` \| `nl` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `BEL` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `BE` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `de` \| `fr` \| `nl` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | House number, duplicated from `house_number` for consistency with other datasets. It does not identify the address on its own: boxes on the same number differ only by `box_number`. |  |
 | `line_1` | yes | string | First address line. Street name, house number and, where present, box number, rendered in the address language. |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |

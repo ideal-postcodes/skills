@@ -8,7 +8,7 @@ Updates a key's settings and returns its private details. Only the fields you se
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-key-details) for this endpoint.
 
-This operation needs a Management Key. Set it as `userToken` on the client, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/setup).
+This operation needs a Management Key. Set it as `userToken` on the client, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -46,7 +46,7 @@ import type { ApiKeyDetails } from "@ideal-postcodes/sdk";
 
 ## Errors
 
-HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` and `message`. Network failures and aborts reject with the runtime's native error. Pass `throwOnError: false` to get `{ data, error }` instead. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
+HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` and `message`. Network failures and aborts reject with the runtime's native error. Pass `throwOnError: false` to get `{ data, error }` instead. See [error handling](../errors.md).
 
 ## Example
 

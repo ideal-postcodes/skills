@@ -38,7 +38,7 @@ const { addresses, suggestions } = await lookupPostcode({
 if (addresses.length === 0) console.log("Did you mean", suggestions);
 ```
 
-Other errors, such as an invalid key, throw an [`ApiError`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors).
+Other errors, such as an invalid key, throw an [`ApiError`](./errors.md).
 
 ## Cost
 
@@ -65,7 +65,7 @@ Each page that returns addresses costs one lookup. A page past the end costs not
 
 ## Non-UK postcodes
 
-Pass `context`, for example `context: "NLD"`. `lookupPostcode` takes the same query parameters as [`postcodes`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/postcodes). The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) documents the response.
+Pass `context`, for example `context: "NLD"`. `lookupPostcode` takes the same query parameters as [`postcodes`](./endpoints/postcodes.md). The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) documents the response.
 
 ## Try it
 
@@ -90,7 +90,7 @@ Select **Look up** to run the lookup. Edit the postcode in the code to try anoth
 
 ## Low-level access
 
-`lookupPostcode` wraps `postcodes`, the generated endpoint function. Call `postcodes` directly for the full response. It throws an `ApiError` with status `404` and code `4040` on an unknown postcode, with the suggestions in the error body. See [result objects](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors#errors-without-throwing) to read them without a `try` block.
+`lookupPostcode` wraps `postcodes`, the generated endpoint function. Call `postcodes` directly for the full response. It throws an `ApiError` with status `404` and code `4040` on an unknown postcode, with the suggestions in the error body. See [result objects](./errors.md#errors-without-throwing) to read them without a `try` block.
 
 ```ts
 import { createIdpcClient, postcodes } from "@ideal-postcodes/sdk";

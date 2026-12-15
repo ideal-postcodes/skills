@@ -1,6 +1,6 @@
 # API keys
 
-The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability()` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/setup#management-key), set with `Client::builder()`.
+The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability()` need a [Management Key](./setup.md#management-key), set with `Client::builder()`.
 
 ## Key status
 Call `key_availability()`. It needs no credentials and costs nothing, so it suits a health check.
@@ -64,7 +64,7 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 }
 ```
 
-Each nested setting (`daily_limit()`, `monthly_limit()`, `individual_limit()`, `notifications()`, `datasets()`) takes its own request type, named after the request and the field: `UpdateKeyDetailsDailyLimit`, `UpdateKeyDetailsNotifications` and so on. Fields left unset are not sent. A limit takes an `Option`, so `limit(None)` removes it. `allowed_urls(Vec::<String>::new())` removes the URL restriction and `UpdateKeyDetailsNotifications::new().enabled(false)` turns off notification emails. See [`update_key_details()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/update-key-details) for every field.
+Each nested setting (`daily_limit()`, `monthly_limit()`, `individual_limit()`, `notifications()`, `datasets()`) takes its own request type, named after the request and the field: `UpdateKeyDetailsDailyLimit`, `UpdateKeyDetailsNotifications` and so on. Fields left unset are not sent. A limit takes an `Option`, so `limit(None)` removes it. `allowed_urls(Vec::<String>::new())` removes the URL restriction and `UpdateKeyDetailsNotifications::new().enabled(false)` turns off notification emails. See [`update_key_details()`](./endpoints/update-key-details.md) for every field.
 
 ## Usage export
 `key_usage()` returns totals and a daily breakdown. `key_logs()` returns each billable lookup as CSV text, in a `String`. Both take `start()` and `end()` in milliseconds since the Unix epoch.
@@ -96,7 +96,7 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 }
 ```
 
-Set `licensee()` on either request to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/licensees) usage.
+Set `licensee()` on either request to report one [licensee's](./licensees.md) usage.
 
 ## Saved configs
-A config is a named JSON string stored against your key, such as the settings for a WooCommerce or Magento plugin. `list_configs()`, `create_config()`, `update_config()` and `delete_config()` need the Management Key. `retrieve_config()` needs no credentials, so an integration can read its own config at runtime. See [`create_config()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/create-config) for the body.
+A config is a named JSON string stored against your key, such as the settings for a WooCommerce or Magento plugin. `list_configs()`, `create_config()`, `update_config()` and `delete_config()` need the Management Key. `retrieve_config()` needs no credentials, so an integration can read its own config at runtime. See [`create_config()`](./endpoints/create-config.md) for the body.

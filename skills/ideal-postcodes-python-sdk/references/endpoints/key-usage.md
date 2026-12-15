@@ -12,7 +12,7 @@ Query at most three tags at once.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-usage) for this endpoint.
 
-This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup).
+This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -34,7 +34,7 @@ Call `key_usage` on the `IdealPostcodes` client. Path parameters are positional;
 | ---- | ---- | -------- | ----------- |
 | `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
 | `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
-| `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `tags` | `str` | no | A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`. |
 | `licensee` | `str` | no | Uniquely identifies a licensee. |
 
 ## Response type
@@ -45,7 +45,7 @@ from ideal_postcodes.types import KeyUsageResult
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

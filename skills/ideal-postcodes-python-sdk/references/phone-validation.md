@@ -41,4 +41,4 @@ One lookup per request, including numbers that are invalid or fail to parse.
 
 Use `+447700900000` to test your integration. It always returns the same result, a valid UK mobile number on `Test Network`, costs no lookup and needs no phone validation licence.
 
-See [`phone_number_validation`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/phone-number-validation) for the parameters.
+See [`phone_number_validation`](./endpoints/phone-number-validation.md) for the parameters.

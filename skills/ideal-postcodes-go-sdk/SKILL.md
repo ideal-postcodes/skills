@@ -92,4 +92,4 @@ An HTTP error returns `*idealpostcodes.APIError` with `StatusCode`, the API erro
 - [Licensees](./references/licensees.md)
 - [Responses](./references/responses.md): pointers, unions, `Scalar`, raw JSON and native records
 - [Error handling](./references/errors.md)
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

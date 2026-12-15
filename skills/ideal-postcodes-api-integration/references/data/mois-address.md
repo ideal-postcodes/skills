@@ -15,9 +15,9 @@ Korean-named fields are empty strings when the source record does not carry a va
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `mois` | Dataset the address originates from. |  |
 | `country` | yes | `South Korea` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `KOR` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `KR` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `ko` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `KOR` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `KR` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `ko` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | Jibeon (land lot) number: `지번본번_번지` and `지번부번_호` joined by a hyphen. |  |
 | `line_1` | yes | string | First address line. |  |
 | `line_2` | yes | string | Second address line. |  |

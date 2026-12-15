@@ -82,4 +82,4 @@ Call the SDK from your server only; have the browser call an endpoint of yours, 
 - [Licensees](./references/licensees.md)
 - [Responses](./references/responses.md): interfaces and pattern matching, `Scalar`, `AdditionalProperties`, native records
 - [Error handling](./references/errors.md)
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

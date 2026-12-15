@@ -18,7 +18,7 @@ Conventions:
 | Field | Required | Type | Description | Example |
 |---|---|---|---|---|
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
-| `country_iso` | yes | string | Three character country code based on ISO Standard 3166. |  |
+| `country_iso` | yes | string | Three-character country code based on ISO Standard 3166. |  |
 | `dataset` | yes | string | HERE regional dataset the address was sourced from. |  |
 | `language` | yes | string | ISO 639-1 language code of the record, mapped down from HERE's three-letter code. Taken from the address point, the road for a range, the point of interest or the administrative place for a locality. |  |
 | `line_1` | yes | string | First address line. |  |
@@ -32,12 +32,12 @@ Conventions:
 | `building_name` | yes | string | Name of the Building to which the Point Address is associated. |  |
 | `latitude` | yes | string \| number |  |  |
 | `longitude` | yes | string \| number |  |  |
-| `street_name` | yes | string | The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type, and Direction on Sign. |  |
+| `street_name` | yes | string | The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type and Direction on Sign. |  |
 | `postal_code` | yes | string | Full postal code; could be numeric or alphanumeric postal code. |  |
 | `order1_name` | yes | string | Identifies the highest administrative level in which a country can be subdivided. |  |
 | `order2_name` | yes | string | Identifies an intermediate administrative level of a country and is a sub-division of an Order-1 area. Only countries with a five (or more) level administrative hierarchy have Order-2 administrative levels defined. This feature can be used for destination selection and map display. |  |
 | `order8_name` | yes | string | Identifies the lowest level of the country's administrative hierarchy that is present country-wide. (No gaps exist in the coverage.) |  |
-| `builtup_name` | yes | string | Identifies the lowest administrative level for a country. This level does not cover the entire country, (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display. |  |
+| `builtup_name` | yes | string | Identifies the lowest administrative level for a country. This level does not cover the entire country (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display. |  |
 | `poi_name` | yes | string | Name of the point of interest. Populated for point of interest records only. |  |
 | `building_unit_name` | yes | string | Name of the Building associated with a Micro Point Address. |  |
 | `level_name` | yes | string | Name of floor or level within a building associated with a Micro Point Address. |  |

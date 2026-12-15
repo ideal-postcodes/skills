@@ -1,6 +1,6 @@
 # Filter and bias
 
-A filter removes suggestions that do not match it. A bias is a preference: it can move matching addresses up the list, but it removes nothing, so other addresses still appear. Both are keys in the array you pass to [`findAddress()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/find-address), alongside `query`. See [autocomplete](https://docs.ideal-postcodes.co.uk/docs/sdks/php/autocomplete) for the rest of the flow.
+A filter removes suggestions that do not match it. A bias is a preference: it can move matching addresses up the list, but it removes nothing, so other addresses still appear. Both are keys in the array you pass to [`findAddress()`](./endpoints/find-address.md), alongside `query`. See [autocomplete](./autocomplete.md) for the rest of the flow.
 
 ## Filter to an area
 
@@ -78,4 +78,4 @@ The API accepts at most 8 filter terms and 5 bias terms per request. `uprn` take
 
 Filters and biases do not change the cost: suggestions are free, and each `resolveAddress()` costs one lookup.
 
-See [`findAddress()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/find-address) for every parameter and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.
+See [`findAddress()`](./endpoints/find-address.md) for every parameter and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.

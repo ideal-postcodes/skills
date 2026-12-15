@@ -4,7 +4,7 @@ An Australian address from the Geocoded National Address File (G-NAF), published
 
 Every attribute is always present. The API returns fields with no value as an empty string `""`.
 
-The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
+The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma-separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
 
 **Schema name:** `GnafAddress`
 
@@ -15,15 +15,15 @@ The API returns attributes sourced from a one-to-many table (address aliases, si
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `gnaf` |  |  |
 | `country` | yes | `Australia` \| `Cocos (Keeling) Islands` \| `Christmas Island` \| `Norfolk Island` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `AUS` \| `CCK` \| `CXR` \| `NFK` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `AU` \| `CC` \| `CX` \| `NF` | 2 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | `AUS` \| `CCK` \| `CXR` \| `NFK` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `AU` \| `CC` \| `CX` \| `NF` | 2-letter country code (ISO 3166-1) |  |
 | `line_1` | yes | string | First address line. The building name where one is recorded, otherwise the street line. |  |
 | `line_2` | yes | string | Second address line. The street line where `line_1` carries a building name. |  |
-| `language` | yes | `en` | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | `en` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | Address / House Number uniquely identifying the address along the specified street. For a ranged address this is the number matched from the query, not the whole range. |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |
 | `longitude` | yes | string \| number | The longitude of the address or postcode (WGS84). |  |
-| `address_detail_pid` | yes | string | The Persistent Identifier is unique to the real world feature this record represents. |  |
+| `address_detail_pid` | yes | string | The Persistent Identifier is unique to the real-world feature this record represents. |  |
 | `date_created` | yes | string | ISO 8601 date-time this record was created. |  |
 | `date_last_modified` | yes | string | ISO 8601 date-time this record was last modified (not retired/recreated in line with ICSM standard). |  |
 | `date_retired` | yes | string | ISO 8601 date-time this record was retired. |  |
@@ -49,11 +49,11 @@ The API returns attributes sourced from a one-to-many table (address aliases, si
 | `alias_principal` | yes | string | A = Alias record, P = Principal record. |  |
 | `postcode` | yes | string | Postcodes are optional as prescribed by AS4819 and AS4590:2006 5.13. |  |
 | `private_street` | yes | string | Private street information. This is not broken up into name/type/suffix. Field length: up to 75 alphanumeric characters. This is not currently populated. |  |
-| `legal_parcel_id` | yes | string | Generic parcel id field derived from the Geoscape Australia's Cadastre parcel where available. |  |
+| `legal_parcel_id` | yes | string | Generic parcel id field derived from Geoscape Australia's Cadastre parcel where available. |  |
 | `confidence` | yes | string \| integer |  |  |
 | `level_geocoded_code` | yes | integer | Binary indicator of the level of geocoding this address has. e.g. 0 = 000 = (No geocode), 1 = 001 = (No Locality geocode, No Street geocode, Address geocode), etc. |  |
 | `primary_secondary` | yes | string | Indicator that identifies if the address is P (Primary) or S (secondary). |  |
-| `alias_type_code` | yes | string | Comma separated alias types for this address (e.g. "Synonym"), one per alias record. |  |
+| `alias_type_code` | yes | string | Comma-separated alias types for this address (e.g. "Synonym"), one per alias record. |  |
 | `geocode_type_code` | yes | string | Unique abbreviation for the geocode type of the default geocode. |  |
 | `default_latitude` | yes | string \| number |  |  |
 | `default_longitude` | yes | string \| number |  |  |
@@ -62,29 +62,29 @@ The API returns attributes sourced from a one-to-many table (address aliases, si
 | `mb_2021_match_code` | yes | string | Code for the 2021 mesh block match e.g. 1. |  |
 | `address_type` | yes | string | Address type (e.g. "Postal", "Physical"). |  |
 | `address_site_name` | yes | string | Address site name. Field length: 200 alphanumeric characters. |  |
-| `geocode_site_name` | yes | string | Comma separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record. |  |
-| `site_geocode_type_code` | yes | string | Comma separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record. |  |
-| `reliability_code` | yes | string | Comma separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode). |  |
-| `site_boundary_extent` | yes | string | Comma separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier. |  |
-| `site_planimetric_accuracy` | yes | string | Comma separated planimetric accuracy of each site geocode. |  |
-| `elevation` | yes | string | Comma separated elevation of each site geocode. This field is not currently populated. |  |
-| `site_longitude` | yes | string | Comma separated longitude of each site geocode (GDA2020). |  |
-| `site_latitude` | yes | string | Comma separated latitude of each site geocode (GDA2020). |  |
+| `geocode_site_name` | yes | string | Comma-separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record. |  |
+| `site_geocode_type_code` | yes | string | Comma-separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record. |  |
+| `reliability_code` | yes | string | Comma-separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode). |  |
+| `site_boundary_extent` | yes | string | Comma-separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier. |  |
+| `site_planimetric_accuracy` | yes | string | Comma-separated planimetric accuracy of each site geocode. |  |
+| `elevation` | yes | string | Comma-separated elevation of each site geocode. This field is not currently populated. |  |
+| `site_longitude` | yes | string | Comma-separated longitude of each site geocode (GDA2020). |  |
+| `site_latitude` | yes | string | Comma-separated latitude of each site geocode (GDA2020). |  |
 | `geocode_type_priority_order` | yes | string \| integer |  |  |
-| `site_geocode_priority_order` | yes | string | Comma separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record. |  |
+| `site_geocode_priority_order` | yes | string | Comma-separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record. |  |
 | `locality_name` | yes | string | The name of the locality or suburb. |  |
 | `primary_postcode` | yes | string | Required to differentiate localities of the same name within a state. |  |
 | `locality_class_code` | yes | string | Describes the class of locality (e.g. Gazetted, topographic feature etc.). Lookup to locality class. |  |
 | `locality_gnaf_reliability_code` | yes | string \| integer |  |  |
-| `locality_alias_name` | yes | string | Comma separated alias names for the locality or suburb. |  |
-| `locality_alias_postcode` | yes | string | Comma separated postcodes, one per locality alias. |  |
-| `locality_alias_type_code` | yes | string | Comma separated alias type codes, one per locality alias. |  |
+| `locality_alias_name` | yes | string | Comma-separated alias names for the locality or suburb. |  |
+| `locality_alias_postcode` | yes | string | Comma-separated postcodes, one per locality alias. |  |
+| `locality_alias_type_code` | yes | string | Comma-separated alias type codes, one per locality alias. |  |
 | `locality_planimetric_accuracy` | yes | string \| integer |  |  |
 | `locality_latitude` | yes | string \| number |  |  |
 | `locality_longitude` | yes | string \| number |  |  |
 | `mb_2016_code` | yes | string | The 2016 mesh block code. |  |
 | `mb_2021_code` | yes | string | The 2021 mesh block code. |  |
-| `ps_join_type_code` | yes | string | Comma separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:- |  |
+| `ps_join_type_code` | yes | string | Comma-separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:- |  |
 | `state_name` | yes | string | The state or territory name, title cased. E.g. Tasmania. |  |
 | `state_abbreviation` | yes | string | The state or territory abbreviation. |  |
 | `street_class_code` | yes | string | Defines whether this street represents a confirmed or unconfirmed street. |  |
@@ -93,16 +93,16 @@ The API returns attributes sourced from a one-to-many table (address aliases, si
 | `street_suffix_code` | yes | string | The street suffix code. e.g. "West". |  |
 | `gnaf_street_confidence` | yes | string \| integer |  |  |
 | `street_locality_gnaf_reliability_code` | yes | string \| integer |  |  |
-| `street_locality_alias_street_name` | yes | string | Comma separated street alias names. e.g. "Poplar". |  |
-| `street_locality_alias_street_type_code` | yes | string | Comma separated street type codes, one per street alias. e.g. "Place". |  |
-| `street_locality_alias_street_suffix_code` | yes | string | Comma separated street suffix codes, one per street alias. e.g. "West". |  |
-| `street_locality_alias_type_code` | yes | string | Comma separated alias type codes, one per street alias. |  |
+| `street_locality_alias_street_name` | yes | string | Comma-separated street alias names. e.g. "Poplar". |  |
+| `street_locality_alias_street_type_code` | yes | string | Comma-separated street type codes, one per street alias. e.g. "Place". |  |
+| `street_locality_alias_street_suffix_code` | yes | string | Comma-separated street suffix codes, one per street alias. e.g. "West". |  |
+| `street_locality_alias_type_code` | yes | string | Comma-separated alias type codes, one per street alias. |  |
 | `street_locality_boundary_extent` | yes | string \| integer |  |  |
 | `street_locality_planimetric_accuracy` | yes | string \| integer |  |  |
 | `street_locality_latitude` | yes | string \| number |  |  |
 | `street_locality_longitude` | yes | string \| number |  |  |
 | `street_type_name` | yes | string | Abbreviation of the street type. e.g. "St". |  |
-| `street_locality_alias_street_type_name` | yes | string | Comma separated abbreviations of the street type, one per street alias. e.g. "St". |  |
+| `street_locality_alias_street_type_name` | yes | string | Comma-separated abbreviations of the street type, one per street alias. e.g. "St". |  |
 
 ## Example
 

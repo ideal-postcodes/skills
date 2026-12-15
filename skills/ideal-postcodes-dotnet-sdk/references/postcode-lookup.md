@@ -32,7 +32,7 @@ A `PostcodeLookup`.
 | `Suggestions` | Up to five closest matching postcodes when not found, otherwise empty |
 | `Total` | Addresses at the postcode across all pages. `0` when not found |
 
-An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still throw `ApiException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/errors).
+An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still throw `ApiException`. See [error handling](./errors.md).
 
 ## PostcodesAsync()
 `PostcodesAsync()` returns the full `PostcodeResponse`, with `Page`, `Limit` and `Total`, and throws `ApiException` with `Code` `4040` when the postcode is not found. Use it when you page through a large postcode or want the whole response.
@@ -66,4 +66,4 @@ Set `Filter` to a comma-separated list of the API's field names. Fields left out
 var lookup = await client.LookupAsync("BR8 7RE", new PostcodesParams { Filter = "line_1,line_2,post_town,postcode" });
 ```
 
-Every parameter is on the [`PostcodesAsync()`](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/endpoints/postcodes) reference page.
+Every parameter is on the [`PostcodesAsync()`](./endpoints/postcodes.md) reference page.

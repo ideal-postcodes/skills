@@ -4,7 +4,7 @@ Every operation resolves to `{ data, request, response }`, accepts an `AbortSign
 
 ## Return values
 
-A successful JSON response is in `data`. `keyLogs` returns CSV text instead. `request` and `response` are the fetch `Request` and `Response`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/errors) for failures.
+A successful JSON response is in `data`. `keyLogs` returns CSV text instead. `request` and `response` are the fetch `Request` and `Response`. See [error handling](./errors.md) for failures.
 
 ## Cancel a request
 
@@ -21,7 +21,7 @@ controller.abort();
 await pending.catch(console.error);
 ```
 
-To cap how long every request may run, set [`timeoutMs`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/setup#request-timeout) on the client.
+To cap how long every request may run, set [`timeoutMs`](./setup.md#request-timeout) on the client.
 
 ## Types
 

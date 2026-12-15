@@ -21,7 +21,7 @@ Content-Type: `application/json` (required)
 
 | Field | Required | Type | Description |
 |---|---|---|---|
-| `name` | no | string | Licensee individual or organisation name |
+| `name` | no | string | Licensee individual or company name |
 | `address` | no | string | Licensee's first, second and third line address as well as post town concatenated by commas |
 | `postcode` | no | string | Licensee's postcode |
 | `whitelist` | no | array<string> | A list of allowed URLs. An empty list disables the check. |
@@ -140,12 +140,58 @@ func main() {
 		Address:   new("12 High Street, Manchester"),
 		Postcode:  new("BR8 7RE"),
 		Whitelist: new([]string{}),
-		Daily:     map[string]any{"limit": 10000},
+		Daily:     &idealpostcodes.CreateLicenseeDaily{Limit: idealpostcodes.Value(10000)},
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Printf("%+v\n", res.Result)
+}
+```
+
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.CreateLicenseeAsync("ak_test", new CreateLicenseeBody
+{
+    Name = "Qwerty Widgets Limited",
+    Address = "12 High Street, Manchester",
+    Postcode = "BR8 7RE",
+    Whitelist = [],
+    Daily = new CreateLicenseeDaily { Limit = 10000 },
+});
+
+Console.WriteLine($"Licensee key: {response.Result.Key}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::{CreateLicensee, CreateLicenseeDaily};
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = CreateLicensee::new("ak_test")
+        .name("Qwerty Widgets Limited")
+        .address("12 High Street, Manchester")
+        .postcode("BR8 7RE")
+        .whitelist(Vec::<String>::new())
+        .daily(CreateLicenseeDaily::new().limit(Some(10000)));
+    let licensee = client
+        .create_licensee(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("Licensee key: {}", licensee.key.unwrap_or_default());
+    Ok(())
 }
 ```
 
@@ -162,4 +208,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/create-licensee)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

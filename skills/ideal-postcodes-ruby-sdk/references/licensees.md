@@ -2,7 +2,7 @@
 
 A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. The licensee methods create, list, update and cancel them.
 
-Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#management-key).
+Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](./setup.md#management-key).
 
 ## Add a licensee
 
@@ -45,7 +45,7 @@ end
 
 Pass your key and the licensee's `sl_` key:
 
-- `update_licensee` changes the `address:`, `postcode:`, allowed URLs (`whitelist:`) or `daily:` limit. The name is fixed at creation: the API ignores a new one
+- `update_licensee` changes the `address:`, `postcode:`, allowed URLs (`whitelist:`) or `daily:` limit. The name is fixed at creation
 - `regenerate_licensee_key` issues a new `sl_` key. The old one stops working at once
 - `delete_licensee` cancels the licensee. Its key stops working. Contact us to reverse it
 
@@ -53,8 +53,8 @@ Pass your key and the licensee's `sl_` key:
 
 ## Billing
 
-Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by passing `licensee:` to `key_usage` or `key_logs`. See [API keys](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/keys).
+Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by passing `licensee:` to `key_usage` or `key_logs`. See [API keys](./keys.md).
 
 To make requests on a licensee's behalf, create a client with its `sl_` key as `api_key:`.
 
-See [`create_licensee`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/create-licensee) and [`list_licensees`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/list-licensees) for every keyword.
+See [`create_licensee`](./endpoints/create-licensee.md) and [`list_licensees`](./endpoints/list-licensees.md) for every keyword.

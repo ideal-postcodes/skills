@@ -8,18 +8,18 @@
 
 Validates an email address and reports whether it is deliverable.
 
-Requires an API Key licensed for email validation. A query over 320 characters is rejected.
+Requires an API key licensed for email validation. A query over 320 characters is rejected.
 
 A validated address decrements your lookup balance. An address the API cannot check returns `unknown` and costs no lookup. An address whose domain does not resolve, or publishes no MX records, returns `not_deliverable` and also costs no lookup. Only those two domain failures populate `suggestions`. Every other response returns an empty list.
 
-Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` response, costs no lookup and needs no email validation licence. The query is matched ignoring case and surrounding whitespace.
+Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` response, costs no lookup and works on a key without email validation. The query is matched ignoring case and surrounding whitespace.
 
 ## Parameters
 
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
 | `query` | query | yes | string | Specifies the email address to validate |
-| `tags` | query | no | string | A comma separated list of tags to query over. |
+| `tags` | query | no | string | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 
 ## Request Samples
 
@@ -99,6 +99,49 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.EmailValidationAsync(new EmailValidationParams("foo@domain.com"));
+
+if (response.Result is Email result)
+{
+    Console.WriteLine($"{result.Result}, deliverable: {result.Deliverable}");
+}
+else
+{
+    Console.WriteLine("Deliverability unknown");
+}
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::models::EmailResponseResult;
+use ideal_postcodes::requests::EmailValidation;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let request = EmailValidation::new("foo@domain.com");
+    let response = client.email_validation(request).await?;
+    match response.result {
+        Some(EmailResponseResult::Email(email)) => {
+            println!("Deliverable: {}", email.deliverable.unwrap_or_default());
+        }
+        _ => println!("Deliverability unknown"),
+    }
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -130,4 +173,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/email-validation)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

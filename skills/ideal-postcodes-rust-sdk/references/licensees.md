@@ -2,7 +2,7 @@
 
 A licensee is a client of yours that uses Ideal Postcodes data under your key. Sublicensing lets a platform serve many clients from one account and one bill, with each client's usage kept separate. The licensee methods create, list, update and cancel them.
 
-Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/setup#management-key).
+Your key must be a sublicensing key; [contact us](https://ideal-postcodes.co.uk/contact-us) to convert one. Every method needs a [Management Key](./setup.md#management-key).
 
 ## Add a licensee
 Call `create_licensee()` with the client's legal name and address. The result carries the licensee's own key, beginning `sl_`, in `key`, and its `id` for the other methods.
@@ -64,15 +64,15 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 ## Change or cancel
 Pass the key and the licensee's `id`:
 
-- `update_licensee()` changes the `name()`, `address()`, `postcode()`, allowed URLs (`whitelist()`) or `daily()` limit
+- `update_licensee()` changes the `address()`, `postcode()`, allowed URLs (`whitelist()`) or `daily()` limit. The name is fixed at creation
 - `regenerate_licensee_key()` issues a new `sl_` key. The old one stops working at once
 - `delete_licensee()` cancels the licensee. Its key stops working. Contact us to reverse it
 
 `retrieve_licensee()` returns one licensee by `id`.
 
 ## Billing
-Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by setting `licensee()` on `KeyUsage` or `KeyLogs`. See [API keys](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/keys).
+Each licensee buys lookups in blocks of 100, so a client who uses 60 lookups is billed for 100 and the next 40 cost nothing. Report one licensee's usage by setting `licensee()` on `KeyUsage` or `KeyLogs`. See [API keys](./keys.md).
 
 To send requests on a licensee's behalf, create a client with its `sl_` key in place of your API key.
 
-See [`create_licensee()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/create-licensee) and [`list_licensees()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/list-licensees) for the body and parameters.
+See [`create_licensee()`](./endpoints/create-licensee.md) and [`list_licensees()`](./endpoints/list-licensees.md) for the body and parameters.

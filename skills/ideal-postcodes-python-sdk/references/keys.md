@@ -1,6 +1,6 @@
 # API keys
 
-The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup#management-key).
+The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability` need a [Management Key](./setup.md#management-key).
 
 ## Key availability
 
@@ -69,4 +69,4 @@ with IdealPostcodes(os.environ["IDEAL_POSTCODES_API_KEY"]) as client:
     csv = client.key_logs("ak_test", user_token=token, start=start, end=end)
 ```
 
-Pass `licensee` to either method to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/python/licensees) usage.
+Pass `licensee` to either method to report one [licensee's](./licensees.md) usage.

@@ -1,6 +1,6 @@
 # API keys
 
-The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#management-key), passed to `IdealPostcodes::Client.new` as `management_key:`.
+The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `key_availability` need a [Management Key](./setup.md#management-key), passed to `IdealPostcodes::Client.new` as `management_key:`.
 
 ## Key status
 
@@ -43,7 +43,7 @@ client.update_key_details(
 )
 ```
 
-Nested settings use the API's own field names, as string or symbol keys, and the RBS signatures type every one: `limit` is an `Integer` or `nil`. A keyword left out, or passed as `nil`, is not sent. Inside a nested setting `nil` becomes JSON `null`, so `daily_limit: { "limit" => nil }` removes the daily limit, `allowed_urls: []` removes the URL restriction and `notifications: { "enabled" => false }` stops notification emails. See [`update_key_details`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/update-key-details) for every field.
+Nested settings use the API's own field names, as string or symbol keys, and the RBS signatures type every one: `limit` is an `Integer` or `nil`. A keyword left out, or passed as `nil`, is not sent. Inside a nested setting `nil` becomes JSON `null`, so `daily_limit: { "limit" => nil }` removes the daily limit, `allowed_urls: []` removes the URL restriction and `notifications: { "enabled" => false }` stops notification emails. See [`update_key_details`](./endpoints/update-key-details.md) for every field.
 
 ## Usage export
 
@@ -62,8 +62,8 @@ usage.daily_count.each { |day| puts "#{day.date}: #{day.count}" }
 File.write("lookups.csv", client.key_logs("ak_test", start: week_ago, end: now))
 ```
 
-`end:` works as a keyword argument even though `end` is a Ruby keyword. Pass `licensee:` as well to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/licensees) usage.
+`end:` works as a keyword argument even though `end` is a Ruby keyword. Pass `licensee:` as well to report one [licensee's](./licensees.md) usage.
 
 ## Saved configs
 
-A config is a named JSON string stored against your key, such as the settings for an e-commerce plugin. `list_configs`, `create_config`, `update_config` and `delete_config` need the Management Key. `retrieve_config` needs no credentials, so an integration can read its own config at runtime. See [`create_config`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/create-config) for the keywords.
+A config is a named JSON string stored against your key, such as the settings for an e-commerce plugin. `list_configs`, `create_config`, `update_config` and `delete_config` need the Management Key. `retrieve_config` needs no credentials, so an integration can read its own config at runtime. See [`create_config`](./endpoints/create-config.md) for the keywords.

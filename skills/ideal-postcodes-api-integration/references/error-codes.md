@@ -64,6 +64,7 @@ With a JSONP `callback` parameter the API returns every error with HTTP 200, so 
 | [4150](#4150) | 415 | Unsupported media type |
 | [4290](#4290) | 429 | Request timed out |
 | [4291](#4291) | 429 | Too many requests |
+| [4292](#4292) | 429 | Rate limited |
 | [5001](#5001) | 500 | Uncatalogued error |
 | [5002](#5002) | 500 | Internal timeout |
 
@@ -353,6 +354,12 @@ A POST, PUT or PATCH request arrived without `Content-Type: application/json`. S
 **HTTP 429.** Message: `Too many requests. Please contact support`
 
 The request was flagged as high risk and the key is less than two days old. This protects new accounts from abuse. Contact support if it blocks a legitimate integration.
+
+### 4292 - Rate Limited {#4292}
+
+**HTTP 429.** Message: `Too many requests. Please wait and try again`
+
+The IP address sent more than 30 requests per second. The response carries a `Retry-After` header giving the seconds to wait. Resend after that delay and spread requests across time. To raise the limit, see [Rate Limiting](https://docs.ideal-postcodes.co.uk/docs/api/api-reference#rate-limiting).
 
 ### 5001 - Uncatalogued Error {#5001}
 

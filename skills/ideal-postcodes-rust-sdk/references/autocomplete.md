@@ -36,7 +36,7 @@ Call `find_address()` with the partial address in `query()`. The response holds 
 
 A hit is an `AutocompleteResultHit`. `UkAddressSuggestion` is a UK suggestion, with a `udprn`. `AddressSuggestion` is a suggestion outside the UK. Each has an `id` to resolve and a `suggestion` to show. A hit of neither shape is read as `AddressSuggestion`, and the enum is `#[non_exhaustive]`, so a match needs a `_` arm.
 
-`FindAddress` takes every other [`find_address()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/find-address) parameter as a setter: `limit()`, `context()` to search another country, and the filters and biases. See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for each one.
+`FindAddress` takes every other [`find_address()`](./endpoints/find-address.md) parameter as a setter: `limit()`, `context()` to search another country, and the filters and biases. See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for each one.
 
 The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `find_address()`, so your key never leaves the server.
 
@@ -72,7 +72,7 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 Each entry in `contexts` has `iso_3` (the `context()` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the IP address the request came from, or `None` when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
 
 ## Resolve a suggestion
-Pass the hit's `id` to `ResolveAddress::new()`. The result is an `Address` with `line_1`, `line_2`, `line_3`, `post_town`, `postcode`, `uprn` and the other standard fields. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses) for how to read them.
+Pass the hit's `id` to `ResolveAddress::new()`. The result is an `Address` with `line_1`, `line_2`, `line_3`, `post_town`, `postcode`, `uprn` and the other standard fields. See [responses](./responses.md) for how to read them.
 
 `native` holds the raw record from the address's source dataset, when the API returns one, as a `NativeRecord` with one variant per dataset.
 
@@ -97,4 +97,4 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 Suggestions are free. Each `resolve_address()` costs one lookup. The API rate limits, then suspends, integrations that request suggestions without resolving any. The default limit is 3,000 suggestion requests per 5 minutes for each key and IP address.
 
 ## Errors
-An HTTP error is `Error::Api`. A failed connection is `Error::Transport`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors) and [`resolve_address()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/resolve-address) for the parameters.
+An HTTP error is `Error::Api`. A failed connection is `Error::Transport`. See [error handling](./errors.md) and [`resolve_address()`](./endpoints/resolve-address.md) for the parameters.

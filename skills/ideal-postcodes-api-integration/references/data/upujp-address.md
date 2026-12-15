@@ -25,9 +25,9 @@ Conventions:
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `upujp` | Indicates the provenance of an address |  |
 | `country` | yes | `Japan` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `JPN` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `JP` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `ja` \| `en` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `JPN` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `JP` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `ja` \| `en` | Language represented by 2-letter ISO Code (639-1) |  |
 | `script` | yes | `Hani` \| `Hira` \| `Latn` | ISO 15924 script of the address elements. |  |
 | `address` | yes | string | Address / House Number uniquely identifying the address along the specified street. |  |
 | `line_1` | yes | string | The block or house number alone, identical to `address`. There is no `line_2` or `line_3`; build the rest of the address from `prefecture`, `city`, `district`, `neighbourhood` and `building_name`. |  |
@@ -88,7 +88,7 @@ Conventions:
 | `str_to_num` | yes | string \| number | Highest address number on the street. |  |
 | `str_to_unit` | yes | string | Highest unit number on the street. |  |
 | `str_to_alph` | yes | string | Extension of the highest address number on the street. |  |
-| `str_evenodd` | yes | string \| number | Indicates whether the address range for this street contains even numbers, odd numbers, or both. |  |
+| `str_evenodd` | yes | string \| number | Indicates whether the address range for this street contains even numbers, odd numbers or both. |  |
 | `str_dsc` | yes | string | Additional information about the street. |  |
 | `str_dsc_trans` | yes | string | Translated additional information about the street in Latin script. |  |
 | `str_blg_id` | yes | string | Identifier of the building for the street. |  |

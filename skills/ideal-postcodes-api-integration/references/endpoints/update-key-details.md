@@ -135,13 +135,57 @@ func main() {
 	client := idealpostcodes.NewClient("ak_test", idealpostcodes.WithManagementKey("uk_secret"))
 	res, err := client.UpdateKeyDetails(context.Background(), "ak_test", idealpostcodes.UpdateKeyDetailsBody{
 		Name:          new("My Updated Key"),
-		DailyLimit:    map[string]any{"limit": 1000},
-		Notifications: map[string]any{"enabled": true},
+		DailyLimit:    &idealpostcodes.UpdateKeyDetailsDailyLimit{Limit: idealpostcodes.Value(1000)},
+		Notifications: &idealpostcodes.UpdateKeyDetailsNotifications{Enabled: new(true)},
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Printf("%+v\n", res.Result)
+}
+```
+
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.UpdateKeyDetailsAsync("ak_test", new UpdateKeyDetailsBody
+{
+    Name = "My Updated Key",
+    DailyLimit = new UpdateKeyDetailsDailyLimit { Limit = 1000 },
+    Notifications = new UpdateKeyDetailsNotifications { Enabled = true },
+});
+
+Console.WriteLine(response.Result.Name);
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::{
+    UpdateKeyDetails, UpdateKeyDetailsDailyLimit, UpdateKeyDetailsNotifications,
+};
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = UpdateKeyDetails::new("ak_test")
+        .name("My Updated Key")
+        .daily_limit(UpdateKeyDetailsDailyLimit::new().limit(Some(1000)))
+        .notifications(UpdateKeyDetailsNotifications::new().enabled(true));
+    let key = client
+        .update_key_details(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("{}", key.name.unwrap_or_default());
+    Ok(())
 }
 ```
 
@@ -164,4 +208,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/update-key-details)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

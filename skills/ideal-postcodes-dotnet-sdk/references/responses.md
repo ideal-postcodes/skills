@@ -41,7 +41,7 @@ if (result is GbrCleanseMatch match)
 }
 ```
 
-A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/address-cleanse#match-or-no-match).
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](./address-cleanse.md#match-or-no-match).
 
 ## Values of more than one type
 A few fields can arrive as more than one JSON type, such as a number or a string. They are `Scalar`, which keeps the value as sent. Read it with `AsString()`, `TryGetInt64()`, `TryGetDouble()` or `TryGetBoolean()`, and check `Kind` for the JSON type. In a request body, a `Scalar` takes a number, string or boolean directly, and `Scalar.Null` sends `null`.
@@ -59,7 +59,7 @@ Your integration keeps working when the API adds something.
 - **New fields** land in `AdditionalProperties` on the object that holds them, as `JsonElement`s, and are written back if you serialise the object.
 - **A new form of a result**, such as a native record for a new dataset, arrives as an `Unknown…` class that keeps the raw JSON in `Value`.
 
-A field the API sends with a different shape from the one this SDK version expects does not fail the response either. A number sent as a string, or a string sent as a number, is converted. Any other wrong value, such as a fraction where a whole number belongs, reads as `null`, or `0` or `false` for a property that cannot be null, and a list the API leaves out, sends as `null` or sends as something else comes back empty. Only a body that is not JSON at all throws `UnserializableResponseException`, with the raw `Body`. See [errors](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/errors).
+A field the API sends with a different shape from the one this SDK version expects does not fail the response either. A number sent as a string, or a string sent as a number, is converted. Any other wrong value, such as a fraction where a whole number belongs, reads as `null`, or `0` or `false` for a property that cannot be null, and a list the API leaves out, sends as `null` or sends as something else comes back empty. Only a body that is not JSON at all throws `UnserializableResponseException`, with the raw `Body`. See [errors](./errors.md).
 
 ## Native record
 `Native` on an `Address` is the raw record from the address's source dataset, as a class named for the dataset: `PafAddress` for Royal Mail PAF, `AbpAddress` for AddressBase Premium, `UspsAddress` for the United States and so on. The `Dataset` property on the address says which. A dataset the SDK does not know yet comes back as `UnknownNativeRecord`, so a new dataset never breaks your integration. `Native` is `null` when the API sends no record.

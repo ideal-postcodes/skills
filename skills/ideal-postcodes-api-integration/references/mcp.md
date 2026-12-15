@@ -5,7 +5,7 @@ The API is a Model Context Protocol server at `https://api.ideal-postcodes.co.uk
 ## When to use MCP, when to use HTTP
 
 - **MCP** - a model needs to look up, find or verify an address, email or phone number while it works: a support agent checking a customer's address, a data-cleaning agent, an assistant filling a form.
-- **HTTP** - you are writing application code that calls the API. Use the endpoints in [`endpoints/`](./endpoints/), or an SDK.
+- **HTTP** - you are writing application code that calls the API. Use the endpoints in [`endpoints/`](./endpoints/index.md), or an SDK.
 - **Widget** - end users type an address into a web form. Use Address Finder or Postcode Lookup.
 
 ## Requirements

@@ -95,6 +95,49 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.ListLicenseesAsync("ak_test");
+
+foreach (var licensee in response.Result.Licensees)
+{
+    Console.WriteLine($"{licensee.Name}: {licensee.Key}");
+}
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::ListLicensees;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = ListLicensees::new("ak_test");
+    let result = client
+        .list_licensees(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    for licensee in result.licensees.unwrap_or_default() {
+        println!(
+            "{}: {}",
+            licensee.name.unwrap_or_default(),
+            licensee.key.unwrap_or_default()
+        );
+    }
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -108,4 +151,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/list-licensees)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

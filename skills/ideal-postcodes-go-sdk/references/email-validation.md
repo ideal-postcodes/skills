@@ -53,4 +53,4 @@ When the domain does not resolve or publishes no MX records, `Suggestions` can h
 ## Cost
 One lookup for a checked address. An `unknown` result costs nothing, and neither does a domain that does not resolve or has no MX records. The API rejects an address over 320 characters with an `*APIError`.
 
-See [`EmailValidation()`](https://docs.ideal-postcodes.co.uk/docs/sdks/go/endpoints/email-validation) for the parameters and the [email validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/email-validation) for how the checks work.
+See [`EmailValidation()`](./endpoints/email-validation.md) for the parameters and the [email validation guide](https://docs.ideal-postcodes.co.uk/docs/guides/email-validation) for how the checks work.

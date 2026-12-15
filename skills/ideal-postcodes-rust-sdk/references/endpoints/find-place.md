@@ -1,8 +1,8 @@
 # `client.find_place()`
 
-Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats.
+Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas at every level (such as states, counties and districts), capitals and towns that are the seat of an administrative area. Other towns and villages are not covered, nor are districts within a town or city: a county seat matches, a district inside it does not. Historical places are excluded.
 
-## Implementing Place Autocomplete
+## Implementing place autocomplete
 
 Retrieving a full place takes two requests:
 
@@ -11,7 +11,7 @@ Retrieving a full place takes two requests:
 
 A query returns at most 10 suggestions. An empty query returns an empty result set. Show users the `descriptive_name`. The API drops suggestions that share one, so each name in a response identifies a single place.
 
-## Rate Limiting and Cost
+## Rate limiting and cost
 
 The rate limit is 3,000 requests per 5 minutes.
 
@@ -42,18 +42,18 @@ Required parameters are arguments of the request's `new`; set the others with th
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `String` | no | Specifies the place to query. `q` is accepted as an alias. |
-| `country_iso` | `String` | no | Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. |
-| `bias_country_iso` | `String` | no | Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`. |
+| `country_iso` | `String` | no | Filter by country ISO code. Uses 3-letter country code (ISO 3166-1) standard. |
+| `bias_country_iso` | `String` | no | Boost addresses in the given country, as a 3-letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`. |
 | `bias_lonlat` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided. |
 | `bias_ip` | `bool` | no | Biases search based on approximate geolocation of IP address. |
 
 ## Response
 
-`models::PlaceResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses).
+`models::PlaceResponse`. Every field is an `Option`, and a value of an unexpected type is kept in the type's `extra` map, so a change in the API never fails a call. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors).
+An HTTP error returns `Error::Api` with the status, the API's error code, its message and the raw body. A connection or timeout failure returns `Error::Transport`. An operation that needs a credential the client lacks returns `Error::MissingApiKey` or `Error::MissingManagementKey` before any request. See [error handling](../errors.md).
 
 ## Example
 

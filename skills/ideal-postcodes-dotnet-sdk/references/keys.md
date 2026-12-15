@@ -1,6 +1,6 @@
 # API keys
 
-The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `KeyAvailabilityAsync()` need a [Management Key](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/setup#management-key), passed as the second constructor argument or as `IdealPostcodesOptions.ManagementKey`.
+The key methods report whether a key can take requests, read or change its limits and export its usage. All of them except `KeyAvailabilityAsync()` need a [Management Key](./setup.md#management-key), passed as the second constructor argument or as `IdealPostcodesOptions.ManagementKey`.
 
 ## Key status
 Call `KeyAvailabilityAsync()`. It needs only the API key and costs nothing, so it suits a health check.
@@ -49,7 +49,7 @@ await client.UpdateKeyDetailsAsync("ak_test", new UpdateKeyDetailsBody
 });
 ```
 
-A setting the API clears with `null`, such as a daily limit or a balance threshold, is a `Scalar?`. Leave it unset to keep the setting; set it to `Scalar.Null` to send `null` and clear it. So `new UpdateKeyDetailsDailyLimit { Limit = Scalar.Null }` removes the daily limit, `AllowedUrls = []` removes the URL restriction and `Notifications = new UpdateKeyDetailsNotifications { Enabled = false }` stops notification emails. See [`UpdateKeyDetailsAsync()`](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/endpoints/update-key-details) for every field.
+A setting the API clears with `null`, such as a daily limit or a balance threshold, is a `Scalar?`. Leave it unset to keep the setting; set it to `Scalar.Null` to send `null` and clear it. So `new UpdateKeyDetailsDailyLimit { Limit = Scalar.Null }` removes the daily limit, `AllowedUrls = []` removes the URL restriction and `Notifications = new UpdateKeyDetailsNotifications { Enabled = false }` stops notification emails. See [`UpdateKeyDetailsAsync()`](./endpoints/update-key-details.md) for every field.
 
 ## Usage export
 `KeyUsageAsync()` returns totals and a daily breakdown. `KeyLogsAsync()` returns each billable lookup as a CSV string. Both take `Start` and `End` as UNIX timestamps in milliseconds.
@@ -71,4 +71,4 @@ var csv = await client.KeyLogsAsync("ak_test", new KeyLogsParams { Start = start
 await File.WriteAllTextAsync("lookups.csv", csv);
 ```
 
-Set `Licensee` on the same parameters to report one [licensee's](https://docs.ideal-postcodes.co.uk/docs/sdks/dotnet/licensees) usage.
+Set `Licensee` on the same parameters to report one [licensee's](./licensees.md) usage.

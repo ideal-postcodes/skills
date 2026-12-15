@@ -56,4 +56,4 @@ Set `apiKey` on the client. Private account operations take a Management Key ins
 - [Error handling](./references/errors.md)
 - [Common behaviour](./references/common.md)
 - [Migrate from the core clients](./references/migrate-from-core.md): replacing core-node, core-axios, core-browser and core-interface
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

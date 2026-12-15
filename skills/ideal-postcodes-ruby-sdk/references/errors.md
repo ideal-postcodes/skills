@@ -30,7 +30,7 @@ rescue IdealPostcodes::ApiError => e
 end
 ```
 
-The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup` handles the `4040` case for you and returns the suggestions instead of raising. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/postcode-lookup).
+The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup` handles the `4040` case for you and returns the suggestions instead of raising. See [postcode lookup](./postcode-lookup.md).
 
 ## Other errors
 
@@ -58,9 +58,18 @@ end
 
 The SDK adds no retries of its own, but Net::HTTP, which sends its requests, re-sends an idempotent request (`GET`, `PUT` or `DELETE`) once after a connection or read failure, including a read timeout. Billable lookups such as `lookup` and `resolve_address` are `GET` requests, so one that timed out after the server processed it can be sent, and charged, twice. `POST` requests such as `address_cleanse` are never re-sent.
 
-Any further retry is yours. Retry an `ApiError` with status `429` or `5xx`, and a `TransportError`, with a bounded number of attempts.
+Any further retry is yours. Decide from the `ApiError`'s `status` and `code`:
 
-To turn the Net::HTTP retry off, pass a [transport](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/setup#custom-transport) that sets `max_retries: 0`:
+| Status | `code` | Cause | Retry |
+| --- | --- | --- | --- |
+| `429` | `4292` | Too many requests from your IP address | Yes, after its `Retry-After` delay (1 second) |
+| `429` | `4290` | Address cleanse or phone validation ran past its time limit | Once, after a short pause |
+| `429` | `4291` | A key under two days old was flagged as high risk | Never. See [4291](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4291) |
+| `5xx` | any | Server or gateway error | Yes, a bounded number of times |
+
+Retry a `TransportError` like a `5xx`. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4292) explains each code.
+
+To turn the Net::HTTP retry off, pass a [transport](./setup.md#custom-transport) that sets `max_retries: 0`:
 
 ```ruby title="no_retry.rb"
 require "ideal_postcodes"

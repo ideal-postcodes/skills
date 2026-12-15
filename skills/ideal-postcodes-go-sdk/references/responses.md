@@ -97,7 +97,7 @@ func main() {
 }
 ```
 
-A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/go/address-cleanse#match-or-no-match).
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](./address-cleanse.md#match-or-no-match).
 
 ## Strings or numbers
 A few fields arrive as a string from one dataset and a number from another, such as `Longitude`, `Latitude` and `UDPRN` on some types. These are `idealpostcodes.Scalar`, which has four methods:
@@ -107,12 +107,12 @@ A few fields arrive as a string from one dataset and a number from another, such
 - `Int64() (int64, bool)` parses it as an integer, with the same `ok`.
 - `IsNull() bool` reports a null or missing value.
 
-Neither parser returns an error, so check `ok`: `lat, ok := hit.Latitude.Float64()`. [UPRN lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/go/uprn-lookup) shows it in a full program.
+Neither parser returns an error, so check `ok`: `lat, ok := hit.Latitude.Float64()`. [UPRN lookup](./uprn-lookup.md) shows it in a full program.
 
 ## New API values
 A new value does not break your integration. Fields with a fixed set of values, such as `PremiseMatch` on a cleanse result, are plain strings, and their doc comments list the values known when the SDK was built. A value added later arrives unchanged, so compare against the values you handle and fall through for the rest.
 
-Decoding never fails on shape. A field the API adds is ignored but kept in `RawJSON()`. A field of the wrong type, or a missing one, is left at its zero value. Errors come from HTTP and the network only. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+Decoding never fails on shape. A field the API adds is ignored but kept in `RawJSON()`. A field of the wrong type, or a missing one, is left at its zero value. Errors come from HTTP and the network only. See [error handling](./errors.md).
 
 ## Native records
 `Native` on an address is the raw record from the address's source dataset, with a type named for the dataset: `PafAddress` for Royal Mail PAF, `AbpAddress` for AddressBase Premium, `UspsAddress` for the United States and so on. The `Dataset` field on the address says which. `Native` is nil when the API sends no record. A dataset the SDK does not know yet has a nil `Variant()`, and `Raw()` still holds the record, so a new dataset never breaks your integration.

@@ -21,9 +21,9 @@ Conventions:
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `cannar` |  |  |
 | `country` | yes | `Canada` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `CAN` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `CA` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `en` \| `fr` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `CAN` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `CA` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `en` \| `fr` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | House number, prefixed with the apartment or suite number and a hyphen where one is present. E.g. `1425` or `10-123 1/2`. |  |
 | `line_1` | yes | string | First address line. House number and street. |  |
 | `line_2` | yes | string | Second address line. Carries the PO Box or Rural Route delivery information where present. |  |

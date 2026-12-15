@@ -70,4 +70,4 @@ The result also scores each element separately, in `organisation_match`, `premis
 
 Every result with an address in `match` costs one lookup, whatever its confidence, so a junk row that comes back as a weak match is charged. A no-match costs nothing.
 
-See [`address_cleanse`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/address-cleanse) for every keyword.
+See [`address_cleanse`](./endpoints/address-cleanse.md) for every keyword.

@@ -15,9 +15,9 @@ Records marked as multilingual upstream are split into one address per street na
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `swt` |  |  |
 | `country` | yes | `Switzerland` \| `Liechtenstein` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `CHE` \| `LIE` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `CH` \| `LI` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `de` \| `fr` \| `it` \| `rm` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `CHE` \| `LIE` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `CH` \| `LI` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `de` \| `fr` \| `it` \| `rm` | Language represented by 2-letter ISO Code (639-1) |  |
 | `canton` | yes | string | Canton name, in the language of the address (e.g. `"Basel-Stadt"`, `"Grigioni"`, `"Grischun"`). For Liechtenstein addresses this is the district. |  |
 | `address` | yes | string | House number. Same value as `adr_number`. |  |
 | `line_1` | yes | string | First address line. The building name where present, otherwise the street name and house number. |  |

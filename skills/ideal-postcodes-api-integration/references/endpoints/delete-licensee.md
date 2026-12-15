@@ -92,6 +92,40 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.DeleteLicenseeAsync("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94");
+
+Console.WriteLine($"Deleted: {response.Result.Deleted}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::DeleteLicensee;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = DeleteLicensee::new("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94");
+    let result = client
+        .delete_licensee(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("Deleted: {}", result.deleted.unwrap_or_default());
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -105,4 +139,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/delete-licensee)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

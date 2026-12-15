@@ -56,7 +56,7 @@ Responses have `code`, `message` and `result`. Readers use the API's field names
 
 Pass `api_key:` to `IdealPostcodes::Client.new`. Key management (except `key_availability`), licensee and config methods also need `management_key:` (`uk_...`). The SDK sends credentials in the `Authorization` header; load the Management Key from a secret store and never ship it to a browser. To bill a licensee, build a client with its `sl_` key as `api_key:`.
 
-An HTTP error raises `IdealPostcodes::ApiError` with `status`, the API error `code`, `message` and the parsed `body`. Network failures raise `TransportError` (the original exception is `cause`), a non-JSON success raises `UnserializableResponseError`, and a Management Key operation without a key raises `MissingManagementKeyError` before any request. All inherit from `IdealPostcodes::Error`. The SDK never retries: a timed-out lookup may already be charged. See [error handling](./references/errors.md).
+An HTTP error raises `IdealPostcodes::ApiError` with `status`, the API error `code`, `message` and the parsed `body`. Network failures raise `TransportError` (the original exception is `cause`), a non-JSON success raises `UnserializableResponseError`, and a Management Key operation without a key raises `MissingManagementKeyError` before any request. All inherit from `IdealPostcodes::Error`. The SDK adds no retries of its own and a timed-out lookup may already be charged. See [error handling](./references/errors.md).
 
 ## Testing
 
@@ -76,4 +76,4 @@ Pass `transport:` any object with `call(request)` returning `IdealPostcodes::Res
 - [Licensees](./references/licensees.md)
 - [Responses](./references/responses.md): readers, `[]`, `to_h`, unions and native records
 - [Error handling](./references/errors.md)
-- [Operations](./references/endpoints/)
+- [Operations](./references/endpoints/index.md)

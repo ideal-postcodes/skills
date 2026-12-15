@@ -47,7 +47,7 @@ Confidence alone does not separate a wrong address from a right one given with l
 
 The result also scores each element separately, in `organisation_match`, `premise_match`, `thoroughfare_match`, `locality_match`, `post_town_match` and `postcode_match`: `FULL`, `PARTIAL` (abbreviated or misspelt), `INCORRECT` (only a trace of it in the input), `MISSING` (not in the input) or `NA` (the address has no such element). The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
 
-See [`addressCleanse`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/address-cleanse) for the request fields.
+See [`addressCleanse`](./endpoints/address-cleanse.md) for the request fields.
 
 ## Try it
 

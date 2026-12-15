@@ -81,7 +81,7 @@ fn describe(dataset: &Dataset) -> &str {
 }
 ```
 
-Decoding never fails on shape. A missing field is `None`, a wrong-typed one is `None` with the value kept in `extra`, and a whole number sent as a float, such as `2.0`, fills an integer field; `2.7` does not and stays in `extra`. Errors come from HTTP and the network only. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/errors).
+Decoding never fails on shape. A missing field is `None`, a wrong-typed one is `None` with the value kept in `extra`, and a whole number sent as a float, such as `2.0`, fills an integer field; `2.7` does not and stays in `extra`. Errors come from HTTP and the network only. See [error handling](./errors.md).
 
 ## Native record
 `native` on an address is the raw record from the address's source dataset, as a `NativeRecord` variant named for the dataset: `PafAddress` for Royal Mail PAF, `AbpAddress` for AddressBase Premium, `UspsAddress` for the United States and so on. The `dataset` field on the address says which. `native` is `None` when the API sends no record. A dataset the SDK does not know yet is `NativeRecord::Raw`, holding the record as JSON, so a new dataset never breaks your integration.

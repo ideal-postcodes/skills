@@ -19,7 +19,7 @@ An ID that matches no address returns `404`.
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
 | `address` | path | yes | string | ID of address suggestion provided by the API to fully resolve. |
-| `tags` | query | no | string | A comma separated list of tags to query over. |
+| `tags` | query | no | string | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 | `remove_organisation` | query | no | `true` | Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Request Samples
@@ -116,6 +116,46 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.ResolveAddressAsync("paf_23747771");
+
+var address = response.Result;
+Console.WriteLine($"{address.Line1}, {address.PostTown}, {address.Postcode}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::ResolveAddress;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let request = ResolveAddress::new("paf_23747771");
+    let address = client
+        .resolve_address(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!(
+        "{}, {}, {}",
+        address.line_1.unwrap_or_default(),
+        address.post_town.unwrap_or_default(),
+        address.postcode.unwrap_or_default()
+    );
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -206,4 +246,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/resolve-address)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

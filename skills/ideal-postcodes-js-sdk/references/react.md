@@ -8,7 +8,7 @@ To add address search to a form, use [Address Finder for React](https://docs.ide
 
 ## Without dependencies
 
-Use the [autocomplete helper](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/autocomplete) in a hook. It debounces keystrokes and drops stale requests, so you need no data-fetching library.
+Use the [autocomplete helper](./autocomplete.md) in a hook. It debounces keystrokes and drops stale requests, so you need no data-fetching library.
 
 ```bash
 npm install @ideal-postcodes/sdk

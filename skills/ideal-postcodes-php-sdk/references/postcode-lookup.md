@@ -39,7 +39,7 @@ Each address is an `AddressListItem`. The properties most forms need:
 
 The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/postcodes) lists every field.
 
-An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still throw `ApiException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An unfound postcode costs no lookup. Other errors, such as an invalid key or an empty balance, still throw `ApiException`. See [error handling](./errors.md).
 
 ## postcodes()
 `postcodes()` returns the full `PostcodeResponse`, with `page`, `limit` and `total`, and throws `ApiException` with code `4040` when the postcode is not found. Use it when you want the raw response.
@@ -76,4 +76,4 @@ Pass `filter` with the fields you need, as a comma-separated string or a list. F
 $lookup = $client->lookup('BR8 7RE', ['filter' => ['line_1', 'line_2', 'post_town', 'postcode']]);
 ```
 
-Every parameter is on the [`postcodes()`](https://docs.ideal-postcodes.co.uk/docs/sdks/php/endpoints/postcodes) reference page.
+Every parameter is on the [`postcodes()`](./endpoints/postcodes.md) reference page.

@@ -83,9 +83,9 @@ async fn main() -> Result<(), ideal_postcodes::Error> {
 ## Confidence score
 The right threshold depends on your data. Each wrong, missing or misspelt element lowers the score, and one source tends to repeat the same mistakes. Cleanse a sample, sort it by `confidence` and set your threshold where the matches start to go wrong.
 
-The result also scores each element separately, in `organisation_match`, `premise_match`, `thoroughfare_match`, `locality_match`, `post_town_match` and `postcode_match`. Each is an open enum such as `PremiseMatch::Full`; see [new API values](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/responses#new-api-values). The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
+The result also scores each element separately, in `organisation_match`, `premise_match`, `thoroughfare_match`, `locality_match`, `post_town_match` and `postcode_match`. Each is an open enum such as `PremiseMatch::Full`; see [new API values](./responses.md#new-api-values). The [API reference](https://docs.ideal-postcodes.co.uk/docs/api/address-cleanse) explains each level.
 
 ## Cost
 One lookup for a match. A no-match costs nothing.
 
-See [`address_cleanse()`](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/endpoints/address-cleanse) for the body and parameters.
+See [`address_cleanse()`](./endpoints/address-cleanse.md) for the body and parameters.

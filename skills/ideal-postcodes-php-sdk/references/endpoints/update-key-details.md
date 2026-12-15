@@ -8,7 +8,7 @@ Updates a key's settings and returns its private details. Only the fields you se
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/update-key-details) for this endpoint.
 
-This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup).
+This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -41,7 +41,7 @@ Pass these as keys of `$body`.
 | `redact_days` | `int` | no | Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage |
 | `notifications` | `array{emails?: list<string>, enabled?: bool, balance_threshold?: int\|null, no_balance?: bool, limit_reached?: bool}` | no |  |
 | `ip_forwarding` | `bool` | no | Accept IP addresses forwarded in the `IDPC-Source-IP` header |
-| `datasets` | `array{pafa?: bool, pafw?: bool, usps?: bool, hereap?: bool, herehk?: bool, herei?: bool, herem?: bool, heremea?: bool, heremeas?: bool, herena?: bool, hereo?: bool, heresa?: bool, heret?: bool, hereee?: bool, herewe?: bool, phone?: bool, email?: bool, gnaf?: bool, kadaster?: bool, kartverket?: bool, sdfi?: bool, cannar?: bool, fodbosa?: bool, mois?: bool, upujp?: bool, bev?: bool, ban?: bool, swt?: bool, ab?: bool, abp?: bool, nip?: bool, gbrcleanse?: bool, uspscleanse?: bool}` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
+| `datasets` | `array{pafa?: bool, pafw?: bool, usps?: bool, hereap?: bool, herehk?: bool, herei?: bool, herem?: bool, heremea?: bool, heremeas?: bool, herena?: bool, hereo?: bool, heresa?: bool, heret?: bool, hereee?: bool, herewe?: bool, phone?: bool, email?: bool, gnaf?: bool, kadaster?: bool, kartverket?: bool, sdfi?: bool, cannar?: bool, fodbosa?: bool, mois?: bool, upujp?: bool, bev?: bool, ban?: bool, swt?: bool, ab?: bool, abp?: bool, nip?: bool, gbrcleanse?: bool, uspscleanse?: bool, serp?: bool}` | no | Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400. |
 
 ## Response
 
@@ -49,7 +49,7 @@ Pass these as keys of `$body`.
 
 ## Errors
 
-An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](../errors.md).
 
 ## Example
 

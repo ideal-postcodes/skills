@@ -12,10 +12,10 @@ Unavailable elements are returned as an empty string, never `null`. ECAF carries
 |---|---|---|---|---|
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `ecaf` | Source of address |  |
-| `country_iso` | yes | `IRL` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `IE` | 2 letter country code (ISO 3166-1) |  |
+| `country_iso` | yes | `IRL` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `IE` | 2-letter country code (ISO 3166-1) |  |
 | `country` | yes | `Ireland` | Full country names (ISO 3166) |  |
-| `language` | yes | `en` \| `ga` | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | `en` \| `ga` | Language represented by 2-letter ISO Code (639-1) |  |
 | `line_1` | yes | string | Address Line 1 |  |
 | `line_2` | yes | string | Address Line 2 |  |
 | `line_3` | yes | string | Address Line 3 |  |
@@ -37,11 +37,11 @@ Unavailable elements are returned as an empty string, never `null`. ECAF carries
 | `secondary_locality` | yes | string | Never present without a primary locality. The secondary locality has a wider geographic scope than the primary locality. |  |
 | `tertiary_locality` | yes | string | Also known as the Post Town. |  |
 | `post_county` | yes | string | One of the 26 Counties in the Republic of Ireland. These counties are sub-national divisions used for the purposes of administrative, geographical and political demarcation. Post County is the County associated with the Post Town, not the geographic county in which the building is located. The Post County is normally used as part of the Postal Address with some exceptions e.g. Dublin Postal Districts where the Post County is not used and some Post Towns (e.g. Tipperary, Kildare, etc.) that have the same name as the Post County. |  |
-| `eircode` | yes | string | The seven character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`. |  |
+| `eircode` | yes | string | The seven-character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`. |  |
 | `address_reference` | yes | string | The address reference is the An Post GeoDirectory address reference identifier used by the Universal Service Provider. |  |
 | `longitude` | yes | string \| number | The longitude of the address or postcode (WGS84). |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |
-| `ecaf_id` | yes | string | The unique identifier in the ECAF is the `ecaf_id`. This unique identifier allows each address in the ECAF to be uniquely identified. It can also be used as index once the data has been imported into a relational database. This is a numeric field that can store values from 0 to 2,147,483,647. It is represented as a number up to 10 digits long. All other fields in ECAF are alphanumeric. |  |
+| `ecaf_id` | yes | string | The unique identifier in the ECAF is the `ecaf_id`. This unique identifier allows each address in the ECAF to be uniquely identified. It can also be used as an index once the data has been imported into a relational database. This is a numeric field that can store values from 0 to 2,147,483,647. It is represented as a number up to 10 digits long. All other fields in ECAF are alphanumeric. |  |
 
 ## Example
 

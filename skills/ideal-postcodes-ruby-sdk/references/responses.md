@@ -38,6 +38,17 @@ Two objects are `==` when they are the same class and hold the same body.
 
 The gem's `sig/` directory has an RBS signature for every class, reader and method, so Steep, Ruby LSP and other RBS tools check the keywords you pass and the readers you call.
 
+To check your code with Steep, add `steep` to your Gemfile's development group and name the gem as a `library` in a `Steepfile`:
+
+```ruby title="Steepfile"
+target :app do
+  check "app"
+  library "ideal_postcodes"
+end
+```
+
+Run `bundle exec steep check`. A misspelt keyword, a missing argument or a reader the result does not have fails the check.
+
 ## Union results
 
 Some results come in one of several forms, and the SDK picks the class that matches. Check with `is_a?` or `case`.
@@ -58,7 +69,7 @@ when IdealPostcodes::Types::GbrCleanseNoMatch
 end
 ```
 
-A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/address-cleanse#match-or-no-match).
+A `GbrCleanseMatch` comes back for weak or nonsense input too, so check its scores before you use it. See [match or no match](./address-cleanse.md#match-or-no-match).
 
 ## New values
 

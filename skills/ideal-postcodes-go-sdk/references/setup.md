@@ -74,7 +74,7 @@ A client without a Management Key returns `idealpostcodes.ErrMissingManagementKe
 | `WithUserAgent(string)` | A product sent ahead of the SDK and Go versions in `User-Agent`, for example `my-app/1.0 ideal-postcodes-go-sdk/0.1.0 go/1.27.4` |
 
 ## Request timeout
-Set a deadline on the context for one call, or a `Timeout` on the HTTP client for every call. A request that runs past either returns an error that `errors.Is` matches to `context.DeadlineExceeded`, as described in [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+Set a deadline on the context for one call, or a `Timeout` on the HTTP client for every call. A request that runs past either returns an error that `errors.Is` matches to `context.DeadlineExceeded`, as described in [error handling](./errors.md).
 
 ```go title="timeout.go"
 package main
@@ -108,7 +108,7 @@ func main() {
 
 Create one client when the server starts and share it across handlers. Pass the request's context, so a call stops when the browser drops the request.
 
-This `net/http` server returns an empty list for an unknown postcode and a `502` for any other API error. For suggestions as the user types, see [server-side typeahead](https://docs.ideal-postcodes.co.uk/docs/sdks/go/autocomplete#server-side-typeahead).
+This `net/http` server returns an empty list for an unknown postcode and a `502` for any other API error. For suggestions as the user types, see [server-side typeahead](./autocomplete.md#server-side-typeahead).
 
 ```go title="main.go"
 package main
@@ -149,7 +149,7 @@ func addresses(w http.ResponseWriter, r *http.Request) {
 ## Credentials
 The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. `KeyAvailability()` and `RetrieveConfig()` send no credentials.
 
-To bill requests to a [licensee](https://docs.ideal-postcodes.co.uk/docs/sdks/go/licensees), create a client with the licensee's key, which begins `sl_`, in place of your API key.
+To bill requests to a [licensee](./licensees.md), create a client with the licensee's key, which begins `sl_`, in place of your API key.
 
 ## User-Agent
 Every request carries `User-Agent: ideal-postcodes-go-sdk/<version> go/<Go version>`, such as `ideal-postcodes-go-sdk/0.1.3 go/1.26.4`. `WithUserAgent()` puts your own product in front. The header holds no credentials or address data.

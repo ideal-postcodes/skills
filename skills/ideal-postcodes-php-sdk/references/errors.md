@@ -31,7 +31,7 @@ try {
 }
 ```
 
-The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup()` handles the `4040` case for you and returns the suggestions instead of throwing. See [postcode lookup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/postcode-lookup).
+The message and body can echo the address or postcode you sent, so treat them as personal data when you log them. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes) lists each code and how to fix it. For postcode lookups, `lookup()` handles the `4040` case for you and returns the suggestions instead of throwing. See [postcode lookup](./postcode-lookup.md).
 
 ## Other exceptions
 | Exception | When |
@@ -57,7 +57,16 @@ try {
 
 ## Retries
 
-The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Retry an `ApiException` with status `429` or `5xx`, and a `TransporterException`, with a bounded number of attempts.
+The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Decide from the `ApiException`'s status and code:
+
+| Status | `getCode()` | Cause | Retry |
+| --- | --- | --- | --- |
+| `429` | `4292` | Too many requests from your IP address | Yes, after its `Retry-After` delay (1 second) |
+| `429` | `4290` | Address cleanse or phone validation ran past its time limit | Once, after a short pause |
+| `429` | `4291` | A key under two days old was flagged as high risk | Never. See [4291](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4291) |
+| `5xx` | any | Server or gateway error | Yes, a bounded number of times |
+
+Retry a `TransporterException` like a `5xx`. `getResponse()` holds the `Retry-After` header. The [error codes guide](https://docs.ideal-postcodes.co.uk/docs/guides/error-codes#4292) explains each code.
 
 ## Timeouts and connection failures
 Both throw `TransporterException`. The cause is the HTTP client's own exception in `getPrevious()`. With Guzzle, a timeout and a refused connection both arrive as `GuzzleHttp\Exception\ConnectException`, with the detail in its message.

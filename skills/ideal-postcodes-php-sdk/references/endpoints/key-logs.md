@@ -8,7 +8,7 @@ You can request a maximum interval of 90 days. Without a start or end date, the 
 
 The `Content-Type` returned is CSV (text/csv). For a non-200 response it reverts to JSON, with the error code and message in the body.
 
-## CSV Format
+## CSV format
 
 The CSV has no header row. Columns, in order:
 
@@ -24,7 +24,7 @@ The CSV has no header row. Columns, in order:
 
 The source IP column carries the address forwarded in the `IDPC-Source-IP` header. It is only recorded for keys with IP address forwarding enabled, and only when the header holds a valid IP address. It is empty otherwise.
 
-## Data Redaction
+## Data redaction
 
 We redact Personally Identifiable Information (PII) in your usage log (including IP, source IP, search term and URL data) weekly.
 
@@ -38,7 +38,7 @@ Set the interval to `0` days to prevent PII collection altogether.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-logs) for this endpoint.
 
-This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/php/setup).
+This operation needs a Management Key. Pass it as the second argument to `IdealPostcodes::client()`, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -60,7 +60,7 @@ Pass these as keys of `$params`.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
 | `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
@@ -69,7 +69,7 @@ The CSV text, as a `string`.
 
 ## Errors
 
-An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+An HTTP error throws `ApiException` with the HTTP status, the API error code from `getCode()` and the decoded body. A transport failure throws `TransporterException`. See [error handling](../errors.md).
 
 ## Example
 

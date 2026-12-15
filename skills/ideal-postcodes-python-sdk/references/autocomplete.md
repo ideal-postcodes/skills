@@ -29,7 +29,7 @@ Call `find_address` with the partial address as `query`. The result holds `hits`
 
 `id` (`str`) is what `resolve_address` takes. `suggestion` (`str`) is the text to show the user. Show it as it is: the API may change its format, so do not parse it. `udprn` (`int`) is Royal Mail's Unique Delivery Point Reference Number. Hits outside the UK are `AddressSuggestion` models, with `id`, `suggestion` and an empty `urls` but no `udprn`.
 
-It takes every other [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/find-address) keyword too: `limit`, `context` to search another country and the filters and biases in [filter and bias](https://docs.ideal-postcodes.co.uk/docs/sdks/python/filter-and-bias), such as `postcode_outward` or `bias_post_town`.
+It takes every other [`find_address`](./endpoints/find-address.md) keyword too: `limit`, `context` to search another country and the filters and biases in [filter and bias](./filter-and-bias.md), such as `postcode_outward` or `bias_post_town`.
 
 The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `find_address`, so your key never leaves the server. The SDK neither debounces nor caches, so wait for a short pause in typing before you call it.
 
@@ -62,4 +62,4 @@ Suggestions are free. Each `resolve_address` costs one lookup. The API rate limi
 
 ## Errors
 
-An HTTP error raises `APIError` or a subclass, and a failed connection raises `TransportError`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors). See [`resolve_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/python/endpoints/resolve-address) for its parameters.
+An HTTP error raises `APIError` or a subclass, and a failed connection raises `TransportError`. See [error handling](./errors.md). See [`resolve_address`](./endpoints/resolve-address.md) for its parameters.

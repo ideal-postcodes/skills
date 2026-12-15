@@ -103,4 +103,4 @@ fn main() -> Result<(), ideal_postcodes::Error> {
 ## Credentials
 The API key goes in the `Authorization` header of every address, place, email and phone request. The Management Key goes in the same header of every key, licensee and configuration request, and nowhere else. `key_availability()` and `retrieve_config()` send no credentials.
 
-To bill requests to a [licensee](https://docs.ideal-postcodes.co.uk/docs/sdks/rust/licensees), create a client with the licensee's key, which begins `sl_`, in place of your API key.
+To bill requests to a [licensee](./licensees.md), create a client with the licensee's key, which begins `sl_`, in place of your API key.

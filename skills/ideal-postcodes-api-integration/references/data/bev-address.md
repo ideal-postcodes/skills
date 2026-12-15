@@ -15,9 +15,9 @@ Field names follow the German source. House numbers are decomposed into up to fo
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `bev` |  |  |
 | `country` | yes | `Austria` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `AUT` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `AT` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `de` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `AUT` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `AT` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `de` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | Complete house number: `hnr_adr_zusammen` combined with `hnr_geb_zusammen`. |  |
 | `line_1` | yes | string | First address line. The building or farmstead name (`hofname`) where one is present, otherwise the street line (street name plus `address`). |  |
 | `line_2` | yes | string | Second address line. The street line (street name plus `address`) where `line_1` holds the building name. |  |

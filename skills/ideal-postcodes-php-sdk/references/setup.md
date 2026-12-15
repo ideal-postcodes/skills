@@ -84,7 +84,7 @@ $client = IdealPostcodes::factory()
 | `withHttpHeader(string, string)` | A header sent with every request. A `User-Agent` you set is sent ahead of the SDK and PHP versions, for example `my-app/1.0 ideal-postcodes-php-sdk/0.1.0 php/8.4.1` |
 
 ## Request timeout
-Set it on the HTTP client. The SDK has no timeout of its own, so the client's rules apply. A request that runs past the limit throws `TransporterException`, as described in [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/php/errors).
+Set it on the HTTP client. The SDK has no timeout of its own, so the client's rules apply. A request that runs past the limit throws `TransporterException`, as described in [error handling](./errors.md).
 
 ```php title="timeout.php"
 $client = IdealPostcodes::factory()

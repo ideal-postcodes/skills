@@ -93,6 +93,44 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.RetrieveLicenseeAsync("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94");
+
+Console.WriteLine($"{response.Result.Name}: {response.Result.Key}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::RetrieveLicensee;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = RetrieveLicensee::new("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94");
+    let licensee = client
+        .retrieve_licensee(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!(
+        "{}: {}",
+        licensee.name.unwrap_or_default(),
+        licensee.key.unwrap_or_default()
+    );
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -106,4 +144,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/retrieve-licensee)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

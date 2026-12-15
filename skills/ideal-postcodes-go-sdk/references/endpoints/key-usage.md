@@ -12,7 +12,7 @@ Query at most three tags at once.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-usage) for this endpoint.
 
-This operation needs a Management Key. Pass it with `idealpostcodes.WithManagementKey(...)` when you create the client, which sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/go/setup).
+This operation needs a Management Key. Pass it with `idealpostcodes.WithManagementKey(...)` when you create the client, which sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Signature
 
@@ -35,17 +35,17 @@ A required parameter is a method argument. Set the rest as fields of `params`, n
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `start` | `time.Time` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `time.Time` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
-| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `end` | `time.Time` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `tags` | `string` | no | A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`. |
 | `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
 
-`*idealpostcodes.APIKeyUsageResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.ideal-postcodes.co.uk/docs/sdks/go/responses).
+`*idealpostcodes.APIKeyUsageResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](../responses.md).
 
 ## Errors
 
-An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/go/errors).
+An HTTP error returns `*idealpostcodes.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](../errors.md).
 
 ## Example
 

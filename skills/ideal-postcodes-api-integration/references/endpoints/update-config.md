@@ -122,6 +122,48 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.UpdateConfigAsync("ak_test", "woocommerce", new UpdateConfigBody
+{
+    Payload = """{"removeOrganisation": true}""",
+});
+
+Console.WriteLine($"{response.Result.Name} updated {response.Result.UpdatedAt}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::UpdateConfig;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request =
+        UpdateConfig::new("ak_test", "woocommerce").payload(r#"{"removeOrganisation": true}"#);
+    let config = client
+        .update_config(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!(
+        "{} updated {}",
+        config.name.unwrap_or_default(),
+        config.updated_at.unwrap_or_default()
+    );
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -141,4 +183,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/update-config)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

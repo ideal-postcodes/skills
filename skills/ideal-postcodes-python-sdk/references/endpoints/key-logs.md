@@ -8,7 +8,7 @@ You can request a maximum interval of 90 days. Without a start or end date, the 
 
 The `Content-Type` returned is CSV (text/csv). For a non-200 response it reverts to JSON, with the error code and message in the body.
 
-## CSV Format
+## CSV format
 
 The CSV has no header row. Columns, in order:
 
@@ -24,7 +24,7 @@ The CSV has no header row. Columns, in order:
 
 The source IP column carries the address forwarded in the `IDPC-Source-IP` header. It is only recorded for keys with IP address forwarding enabled, and only when the header holds a valid IP address. It is empty otherwise.
 
-## Data Redaction
+## Data redaction
 
 We redact Personally Identifiable Information (PII) in your usage log (including IP, source IP, search term and URL data) weekly.
 
@@ -38,7 +38,7 @@ Set the interval to `0` days to prevent PII collection altogether.
 
 See the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/key-logs) for this endpoint.
 
-This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](https://docs.ideal-postcodes.co.uk/docs/sdks/python/setup).
+This operation needs a Management Key. Pass it as the required `user_token` keyword argument; the client sends it in the `Authorization` header. See [setup](../setup.md).
 
 ## Import
 
@@ -68,7 +68,7 @@ Returns the CSV text as a `str`.
 
 ## Errors
 
-Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.ideal-postcodes.co.uk/docs/sdks/python/errors).
+Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](../errors.md).
 
 ## Example
 

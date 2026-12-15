@@ -126,6 +126,46 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test", "uk_secret");
+
+var response = await client.CreateConfigAsync("ak_test", new CreateConfigBody(
+    name: "woocommerce",
+    payload: """{"removeOrganisation": false}"""));
+
+Console.WriteLine($"{response.Result.Name} created {response.Result.CreatedAt}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::CreateConfig;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::builder().management_key("uk_secret").build()?;
+    let request = CreateConfig::new("ak_test", "woocommerce", r#"{"removeOrganisation": false}"#);
+    let config = client
+        .create_config(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!(
+        "{} created {}",
+        config.name.unwrap_or_default(),
+        config.created_at.unwrap_or_default()
+    );
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -139,4 +179,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/create-config)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

@@ -15,11 +15,11 @@ no sub-premise (unit, floor, building) data.
 | `id` | yes | string | Globally unique internally generated identifier for an address |  |
 | `dataset` | yes | `ban` |  |  |
 | `country` | yes | `France` | Full country names (ISO 3166) |  |
-| `country_iso` | yes | `FRA` | 3 letter country code (ISO 3166-1) |  |
-| `country_iso_2` | yes | `FR` | 2 letter country code (ISO 3166-1) |  |
-| `language` | yes | `fr` | Language represented by 2 letter ISO Code (639-1) |  |
+| `country_iso` | yes | `FRA` | 3-letter country code (ISO 3166-1) |  |
+| `country_iso_2` | yes | `FR` | 2-letter country code (ISO 3166-1) |  |
+| `language` | yes | `fr` | Language represented by 2-letter ISO Code (639-1) |  |
 | `address` | yes | string | The house number of the address (`numero`), without any suffix. |  |
-| `line_1` | yes | string | First address line (house number, suffix, and street name). |  |
+| `line_1` | yes | string | First address line (house number, suffix and street name). |  |
 | `line_2` | yes | string | Second address line (postcode and municipality name). |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |
 | `longitude` | yes | string \| number | The longitude of the address or postcode (WGS84). |  |

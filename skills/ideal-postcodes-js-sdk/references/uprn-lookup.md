@@ -84,4 +84,4 @@ UK addresses carry a UPRN, taken from Ordnance Survey AddressBase. A small numbe
 
 A request that returns an address costs one lookup. An empty result costs nothing. Your key needs at least one of PAF, Multiple Residence, Not Yet Built, PAF Alias, PAF Welsh, AddressBase or AddressBase Premium, or the API rejects the request.
 
-See [`addresses`](https://docs.ideal-postcodes.co.uk/docs/sdks/typescript/endpoints/addresses) for every parameter and the response type.
+See [`addresses`](./endpoints/addresses.md) for every parameter and the response type.

@@ -17,7 +17,7 @@ Each request decrements your lookup balance. An unknown ID returns `404`.
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
 | `place` | path | yes | string | ID of place suggestion |
-| `tags` | query | no | string | A comma separated list of tags to query over. |
+| `tags` | query | no | string | A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from. |
 
 ## Request Samples
 
@@ -96,6 +96,44 @@ func main() {
 }
 ```
 
+**C#**
+
+```c#
+// dotnet add package IdealPostcodes
+using IdealPostcodes;
+
+using var client = new IdealPostcodesClient("ak_test");
+
+var response = await client.ResolvePlaceAsync("geonames_2643743");
+
+var place = response.Result;
+Console.WriteLine($"{place.DescriptiveName}: {place.Latitude}, {place.Longitude}");
+```
+
+**Rust**
+
+```rust
+// cargo add ideal-postcodes tokio --features tokio/full
+use ideal_postcodes::Client;
+use ideal_postcodes::requests::ResolvePlace;
+
+#[tokio::main]
+async fn main() -> Result<(), ideal_postcodes::Error> {
+    let client = Client::new("ak_test");
+    let request = ResolvePlace::new("geonames_2643743");
+    let place = client
+        .resolve_place(request)
+        .await?
+        .result
+        .unwrap_or_default();
+    println!("{}", place.descriptive_name.unwrap_or_default());
+    if let (Some(latitude), Some(longitude)) = (place.latitude, place.longitude) {
+        println!("{latitude}, {longitude}");
+    }
+    Ok(())
+}
+```
+
 ## Response Schema (200)
 
 | Field | Required | Type | Description |
@@ -166,4 +204,4 @@ func main() {
 - [Live docs](https://docs.ideal-postcodes.co.uk/docs/api/resolve-place)
 - [Authentication](../authentication.md)
 - [Error Codes](../error-codes.md)
-- [Data Models](../data/)
+- [Data Models](../data/index.md)

@@ -1,6 +1,6 @@
 # Filter and bias
 
-A filter removes suggestions that do not match it. A bias is a preference: it can move matching addresses up the list, but it removes nothing, so other addresses still appear. Both are keywords to [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/find-address), alongside `query:`. See [autocomplete](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/autocomplete) for the rest of the flow.
+A filter removes suggestions that do not match it. A bias is a preference: it can move matching addresses up the list, but it removes nothing, so other addresses still appear. Both are keywords to [`find_address`](./endpoints/find-address.md), alongside `query:`. See [autocomplete](./autocomplete.md) for the rest of the flow.
 
 ## Filter to an area
 
@@ -76,4 +76,4 @@ The API accepts at most 8 filter terms and 5 bias terms per request. `uprn:` tak
 
 Filters and biases do not change the cost: suggestions are free, and each `resolve_address` costs one lookup.
 
-See [`find_address`](https://docs.ideal-postcodes.co.uk/docs/sdks/ruby/endpoints/find-address) for every keyword and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.
+See [`find_address`](./endpoints/find-address.md) for every keyword and the [API reference](https://docs.ideal-postcodes.co.uk/docs/api/find-address) for the underlying request.

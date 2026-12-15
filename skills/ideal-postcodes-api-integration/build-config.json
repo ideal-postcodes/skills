@@ -39,6 +39,8 @@
       "BevAddress",
       "BanAddress",
       "SwtAddress",
+      "SerpAddress",
+      "SerpCode",
       "GeonamesPlace",
       "AddressSuggestion",
       "UkAddressSuggestion",

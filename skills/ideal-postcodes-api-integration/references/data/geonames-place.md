@@ -16,13 +16,13 @@ Only administrative divisions (feature class `A`) and capital or seat-of-adminis
 | `name` | yes | string | Place name (UTF8) |  |
 | `asciiname` | yes | string | Place name (ASCII). Empty string if not available |  |
 | `alternatenames` | yes | array<string> | List of alternate names for the place |  |
-| `language` | yes | string | Language represented by 2 letter ISO Code (639-1) |  |
+| `language` | yes | string | Language represented by 2-letter ISO Code (639-1) |  |
 | `latitude` | yes | string \| number | The latitude of the address or postcode (WGS84). |  |
 | `longitude` | yes | string \| number | The longitude of the address or postcode (WGS84). |  |
-| `feature_class` | yes | `A` \| `P` | GeoNames single letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed |  |
+| `feature_class` | yes | `A` \| `P` | GeoNames single-letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed |  |
 | `feature_code` | yes | string | Full GeoNames feature code (http://www.geonames.org/export/codes.html) |  |
-| `country_code` | yes | string | 2 letter ISO country code. Empty string if not available |  |
-| `country_iso` | yes | string | 3 letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved |  |
+| `country_code` | yes | string | 2-letter ISO country code. Empty string if not available |  |
+| `country_iso` | yes | string | 3-letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved |  |
 | `cc2` | yes | array<string> | List of other country codes mapping to this place |  |
 | `admin1_name` | yes | string | Name of first administrative area. Empty string if not available |  |
 | `admin1_geonameid` | yes | integer | GeoName ID for first administrative area |  |
@@ -32,7 +32,7 @@ Only administrative divisions (feature class `A`) and capital or seat-of-adminis
 | `admin2_code` | yes | string | Code for the second administrative division |  |
 | `admin3_code` | yes | string | Code for third level administrative division |  |
 | `admin4_code` | yes | string | Code for fourth level administrative division |  |
-| `population` | yes | string | Population at place. Represented as a string as it can be larger than a 32 bit integer |  |
+| `population` | yes | string | Population at place. Represented as a string as it can be larger than a 32-bit integer |  |
 | `elevation` | yes | integer | Elevation in metres. `null` if not available |  |
 | `dem` | yes | integer | Digital elevation model (srtm3 or gtopo30), average elevation in metres |  |
 | `timezone` | yes | string | The IANA timezone ID. Empty string if not available |  |
